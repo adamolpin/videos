@@ -13,3 +13,4 @@ Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
 Config.overrideBundlerConfig(enableTailwind);
+Config.setBrowserExecutable("/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome");
