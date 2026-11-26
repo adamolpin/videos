@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "setupDate": "2026-11-26",
+  "styles": {
+    "stickman": {
+      "name": "Stickman Explainer",
+      "fps": 24,
+      "letterbox": "2:1",
+      "sfx": "public/sfx/stickman",
+      "kit": "src/stickman/kit.js",
+      "broll": "src/stickman/broll.js",
+      "demo": "DemoStickman",
+      "example": "ExampleFly"
+    }
+  },
+  "defaults": {
+    "width": 1920,
+    "height": 1080,
+    "outputs": [
+      "mp4"
+    ],
+    "loudness": -14,
+    "music": "only when the user asks (original, composed in code)"
+  },
+  "voiceGeneration": {
+    "provider": "none",
+    "tool": "",
+    "model": "",
+    "voices": {},
+    "params": {},
+    "notes": "Voiceover and script come from Sollo (downloaded MP3/WAV), dragged in per video. Set up in a Claude Code cloud session; renders use the preinstalled Chromium via REMOTION_BROWSER_EXECUTABLE."
+  }
+}

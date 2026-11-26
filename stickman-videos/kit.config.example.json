@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "setupDate": "YYYY-MM-DD",
+  "styles": {
+    "stickman": { "name": "Stickman Explainer", "fps": 24, "letterbox": "2:1", "sfx": "public/sfx/stickman", "kit": "src/stickman/kit.js", "broll": "src/stickman/broll.js", "demo": "DemoStickman", "example": "ExampleFly" }
+  },
+  "defaults": { "width": 1920, "height": 1080, "outputs": ["mp4"], "loudness": -14, "music": "only when the user asks (original, composed in code)" },
+  "voiceGeneration": {
+    "provider": "none",
+    "tool": "",
+    "model": "",
+    "voices": {},
+    "params": {},
+    "notes": "most users bring their own voiceover file (e.g. an ElevenLabs download); a connected text-to-speech tool is optional (stickman-explainer/references/VOICE.md §2)"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "stickman-explainer-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stickman Explainer videos made with code, as B-roll over your own voiceover or from a script: Remotion + Canvas 2D, real photos where they help, code-made sound.",
+  "scripts": {
+    "studio": "remotion studio",
+    "doctor": "node tools/doctor.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.497",
+    "@remotion/cli": "4.0.497",
+    "@remotion/google-fonts": "4.0.497",
+    "@remotion/renderer": "4.0.497",
+    "esbuild": "0.28.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remotion": "4.0.497"
+  }
+}
