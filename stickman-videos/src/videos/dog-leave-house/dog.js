@@ -453,3 +453,48 @@ export const headline = (x, str, cx, cy, k, o = {}) =>
       text(x, str, 0, 0, { size: o.size ?? 96, weight: 800, fill: o.fill ?? "#f4b748", align: "center", track: 0.04, glow: o.glow ?? ["#ff9a3c", 2, 14, 0.6] }),
     ),
   );
+
+// ── video 2 sets: the street walk and the bowl test room ──────────────────────────────────────────────────────────
+export const STREET_Y = 880;
+/** a quiet street: sky, house fronts, sidewalk, a lamppost at o.lamp, a grass patch at o.grass, a gate at o.gate; o.eve warms the sky */
+export const street = (x, t, o = {}) => {
+  const eve = o.eve ?? 0;
+  x.fillStyle = linGrad(x, 0, -200, 0, 700, [[0, eve ? "#f0a66a" : "#a9d3ef"], [1, eve ? "#f6d3a0" : "#e3f1f8"]]);
+  x.fillRect(-600, -300, 3120, 1100);
+  for (let i = 0; i < 3; i++) alpha(x, 0.85, () => ellipse(x, ((i * 760 + t * 12) % 3000) - 500, 160 + i * 50, 120, 34, "#ffffff"));
+  // house fronts
+  const cols = ["#d9b99b", "#c7d3c0", "#e2c9a8", "#b9c7d6", "#d8b3a6", "#cbbfa6"];
+  for (let i = -2; i < 9; i++) {
+    const hx = i * 420 + (o.shift ?? 0);
+    rect(x, hx, 300, 380, 420, cols[((i % 6) + 6) % 6]);
+    path(x, `M ${hx - 20} 300 L ${hx + 190} 170 L ${hx + 400} 300 Z`, "#8a5a48");
+    rect(x, hx + 50, 380, 90, 90, "#f4efe2");
+    rect(x, hx + 240, 380, 90, 90, "#f4efe2");
+    rect(x, hx + 160, 560, 70, 160, "#6e3f2a");
+  }
+  // hedge + sidewalk + road
+  rect(x, -600, 700, 3120, 60, "#5f8a4e", 20);
+  rect(x, -600, 760, 3120, 140, "#cfc9bd");
+  for (let i = -6; i < 30; i++) line(x, i * 160, 760, i * 160 - 30, 900, 3, "#b9b2a5", "butt");
+  rect(x, -600, 900, 3120, 300, "#5a5f68");
+  for (let i = -6; i < 30; i++) rect(x, i * 220, 1010, 110, 12, "#e9e3d4");
+  if (o.grass != null) { ellipse(x, o.grass, 868, 140, 22, "#6fa35a"); for (let i = 0; i < 12; i++) line(x, o.grass - 110 + i * 20, 872, o.grass - 116 + i * 20 + Math.sin(t * 2 + i) * 3, 846 - (i % 3) * 8, 5, "#5d9149"); }
+  if (o.gate != null) { const g = o.gate; for (let i = 0; i < 6; i++) rect(x, g + i * 34, 640, 12, 240, "#efe8da", 4); rect(x, g - 6, 680, 196, 12, "#efe8da"); rect(x, g - 6, 790, 196, 12, "#efe8da"); }
+  if (o.lamp != null) { const l = o.lamp; rect(x, l - 10, 380, 20, 500, "#2b2f3a"); rect(x, l - 28, 860, 56, 20, "#2b2f3a", 6); rect(x, l - 34, 350, 68, 40, "#2b2f3a", 8); glow(x, l, 380, 90, "#ffe7b5", eve ? 0.6 : 0.15); }
+};
+
+/** a simple room for the bowl test, with three bowl spots */
+export const testRoom = (x) => {
+  x.fillStyle = linGrad(x, 0, -100, 0, 860, [[0, "#d7dbe2"], [1, "#c4c9d2"]]);
+  x.fillRect(-400, -200, 2720, 1100);
+  x.fillStyle = linGrad(x, 0, 860, 0, 1200, [[0, "#b9a38a"], [1, "#9c876f"]]);
+  x.fillRect(-400, 860, 2720, 500);
+  rect(x, -400, 852, 2720, 10, "#efeae2");
+};
+/** a bowl at (cx, cy); full 0..1 shows food */
+export const bowl = (x, cx, cy, full = 0, color = "#3a7bd5") => {
+  ellipse(x, cx, cy, 90, 22, rgba("#000000", 0.15));
+  path(x, `M ${cx - 80} ${cy - 40} L ${cx + 80} ${cy - 40} L ${cx + 60} ${cy} L ${cx - 60} ${cy} Z`, color);
+  ellipse(x, cx, cy - 40, 80, 16, "#1d3f73");
+  if (full > 0) alpha(x, full, () => { for (let i = 0; i < 7; i++) circle(x, cx - 48 + i * 16, cy - 44 - (i % 2) * 8, 12, "#a5642f"); });
+};
