@@ -196,3 +196,13 @@ Numbers on screen, exactly as spoken: TWO HOURS · 30 MINUTES · 3 HOURS (as "th
 | 155 | 8:22.42 | all day. They've been waiting for you. | The dog by the door at dusk; pill THEY'VE BEEN WAITING |
 | 156 | 8:25.67 | The least you can do is actually arrive. | Final: the owner walks in and kneels, the dog leans in; the camera pulls back; fade out on "arrive" |
 
+
+## Export and QC (2026-11-30)
+- File: out/DogLeaveHouse/DogLeaveHouse.mp4 (383.2 MB), copied to Adam's Mac: ~/Desktop/Films/What Your Dog Actually Thinks When You Leave the House.mp4 (sha256 d37a6a8d…120d0e, matches)
+- Video: h264 High, 1920×1080, 24 fps, 12,235 frames, 509.79 s (8:29.8)
+- Audio: AAC 48 kHz stereo, 509.78 s · voiceover untouched + code-made effects, no music
+- Loudness: −14.1 LUFS integrated, true peak −1.9 dBTP (target −14 LUFS, ≤ −1.5 dBTP)
+- Voice clarity: median 40 dB (target ≥ 12 dB) · 10th percentile 11.2 dB
+- Black: only the 0.13 s fade-in and the final 0.46 s fade-out · Freezes: none ≥ 0.6 s
+- Changes after Pod's still review: shots 112 (no "1 MIN"), 119 (hand on head), 133 (timeline + calendar), 148–150 (pills on first word, moved left)
+- Nobody has listened to the final mix yet: measured only.
