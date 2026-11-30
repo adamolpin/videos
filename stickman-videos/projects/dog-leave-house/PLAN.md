@@ -206,3 +206,9 @@ Numbers on screen, exactly as spoken: TWO HOURS · 30 MINUTES · 3 HOURS (as "th
 - Black: only the 0.13 s fade-in and the final 0.46 s fade-out · Freezes: none ≥ 0.6 s
 - Changes after Pod's still review: shots 112 (no "1 MIN"), 119 (hand on head), 133 (timeline + calendar), 148–150 (pills on first word, moved left)
 - Nobody has listened to the final mix yet: measured only.
+
+## Re-export v2 (2026-11-30, after Pod's final pass)
+- Shots 86–87: 30 MINUTES lands on "30" (4:49.1); the two-panel greeting with both labels holds through "Dogs are affected by how long they're left alone" (to ~4:53).
+- Shot 42: the main dog's colours, stress particles on top.
+- QC: 1920×1080, 24 fps, 12,235 frames, 509.79 s · −14.1 LUFS, true peak −1.9 dBTP · voice clarity median 40 dB · black only at the fades · no freezes · 379.3 MB
+- Films copy replaced: ~/Desktop/Films/What Your Dog Actually Thinks When You Leave the House.mp4 (sha256 a55d1972…c28b12, matches)
