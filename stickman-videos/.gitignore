@@ -4,3 +4,8 @@ out/
 __pycache__/
 .uv/
 .claude/settings.local.json
+
+# large audio regenerated from the voiceover MP3
+projects/*/audio.wav
+projects/*/transcribe.log
+public/videos/*/voice.wav
