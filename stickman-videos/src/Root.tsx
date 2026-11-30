@@ -5,6 +5,7 @@ import React from "react";
 import { Composition, Folder } from "remotion";
 import * as DS from "./demos/DemoStickman";
 import * as XF from "./examples/ExampleFly";
+import * as V_dog_leave_house from "./videos/dog-leave-house/DogLeaveHouse";
 // @videos-imports
 
 export const RemotionRoot: React.FC = () => (
@@ -16,6 +17,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="ExampleFly" component={XF.ExampleFly} durationInFrames={XF.FRAMES} fps={XF.FPS} width={XF.WIDTH} height={XF.HEIGHT} />
     </Folder>
     <Folder name="Videos">
+      <Composition id="DogLeaveHouse" component={V_dog_leave_house.DogLeaveHouse} durationInFrames={V_dog_leave_house.FRAMES} fps={V_dog_leave_house.FPS} width={V_dog_leave_house.WIDTH} height={V_dog_leave_house.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>
   </>

@@ -2,4 +2,5 @@
 // final mix. tools/new-video.mjs adds a line per video below the marker.
 export { SOUND as DemoStickman } from "./demos/DemoStickman";
 export { SOUND as ExampleFly } from "./examples/ExampleFly";
+export { SOUND as DogLeaveHouse } from "./videos/dog-leave-house/DogLeaveHouse";
 // @videos-soundtracks
