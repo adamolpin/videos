@@ -1,7 +1,7 @@
 # If You Talk to Your Dog Every Day, This Is What It Does to Their Brain
 
 Video 3 · slug `dog-talk` · Sollo voiceover, 4:22.7 (262.66 s), used untouched (`audio/`).
-Status: **beat sheet waiting for Pod's review.**
+Status: **rendered, QC passed, in Films. Waiting for Adam's watch.**
 
 ## Look and rules
 Same dog, same hoodie owner, faceless figures; no chart or data look (the 2×2 in shots 35–43 is four labelled tiles, no axes or values).
@@ -112,3 +112,12 @@ You talk to your dog every day. Good morning? Who's a good boy? Want to go out? 
 | 81 | 4:11.04 | And they can tell when both are true. | Same composition: both dials gold over the dog |
 | 82 | 4:14.12 | Like and subscribe so you don't miss the next one. | END CARD (right third empty): the dog sits on the left third, looks at the viewer; LIKE and SUBSCRIBE (red) pop on the words |
 | 83 | 4:16.79 | And tap the video on screen to see what a daily walk actually does to their brain. | END CARD continues: a small arrow points to the empty right third on "tap the video on screen" (where Adam adds the Video 2 tile) |
+
+## Export and QC (2026-12-01)
+- File: out/DogTalk/DogTalk.mp4 (155.5 MB), copied to ~/Desktop/Films/If You Talk to Your Dog Every Day, This Is What It Does to Their Brain.mp4 (sha256 c5ba168e…f3a1ee, matches)
+- Video: h264 High, 1920×1080, 24 fps, 6,314 frames, 263.08 s (4:23.1) · Audio AAC 48 kHz stereo, 263.08 s
+- The first export's video ended 3 frames (0.12 s) before its audio; the audio's silent tail after the fade was trimmed to match (the voiceover ends at 262.1 s, untouched).
+- Loudness −14.2 LUFS, true peak −1.5 dBTP · voice clarity median 40 dB · black only at the fades · no freezes
+- End-screen check: the right third (x 1280–1920) is plain background from 4:04.9 to the end (identical pixel statistics in frames at 245.5 / 250 / 256 / 261 s).
+- Pod's still notes applied: 22 loose squiggle (no axes), 65–66 faceless silhouettes (owner quiff + blue hoodie vs stranger bun + grey), 79–83 right-third safe zone, 44 "blah blah blah!" nonsense.
+- Nobody has listened to the final mix yet: measured only.
