@@ -2,9 +2,20 @@
   "permissions": {
     "allow": [
       "mcp__OpenPod",
+      "mcp__claude-code-remote",
       "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
       "WebSearch",
-      "WebFetch"
+      "WebFetch",
+      "Skill",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "ToolSearch"
     ]
   }
 }
