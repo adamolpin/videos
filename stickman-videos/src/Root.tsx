@@ -9,6 +9,7 @@ import * as V_dog_leave_house from "./videos/dog-leave-house/DogLeaveHouse";
 import * as V_dog_walks from "./videos/dog-walks/DogWalks";
 import * as V_dog_talk from "./videos/dog-talk/DogTalk";
 import * as TH from "./videos/thumbs/Thumbs";
+import * as V_dog_bed from "./videos/dog-bed/DogBed";
 // @videos-imports
 
 export const RemotionRoot: React.FC = () => (
@@ -24,6 +25,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="DogWalks" component={V_dog_walks.DogWalks} durationInFrames={V_dog_walks.FRAMES} fps={V_dog_walks.FPS} width={V_dog_walks.WIDTH} height={V_dog_walks.HEIGHT} />
       <Composition id="DogTalk" component={V_dog_talk.DogTalk} durationInFrames={V_dog_talk.FRAMES} fps={V_dog_talk.FPS} width={V_dog_talk.WIDTH} height={V_dog_talk.HEIGHT} />
       <Composition id="Thumbs" component={TH.Thumbs} durationInFrames={TH.FRAMES} fps={TH.FPS} width={TH.WIDTH} height={TH.HEIGHT} />
+      <Composition id="DogBed" component={V_dog_bed.DogBed} durationInFrames={V_dog_bed.FRAMES} fps={V_dog_bed.FPS} width={V_dog_bed.WIDTH} height={V_dog_bed.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>
   </>

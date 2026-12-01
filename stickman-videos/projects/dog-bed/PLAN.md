@@ -20,7 +20,7 @@ Your dog has a whole house to sleep in, a couch, a dog bed you paid good money f
 | Dogs persisted longer at a puzzle with the silent owner present; a stranger didn't restore it | as spoken | Horn, Huber & Range 2013, PLoS ONE | ✓ |
 | Budapest: more attached dogs, more NREM, lower alpha ("less on guard") | as spoken | Carreiro et al. 2022, Animals 12(7):895 (ELTE) | ✓ |
 | 2025: owner vs friendly stranger nap; faster sleep onset, better efficiency, more deep sleep | as spoken | Baranyai, Iotchev, Gombos & Kis 2025, Animals 15(21):3182 | ✓ |
-| "Nine dogs" in the 2025 study | "nine" | secondary summary only; not confirmed in the abstract I could read | ⚠ shown as spoken (NINE), flagged |
+| "Nine dogs" in the 2025 study | "nine" | Baranyai et al. 2025 abstract: "Subjects (N = 9)" (confirmed by Pod) | ✓ |
 | Five women, one week, activity trackers; dog movement linked to waking; mild | as spoken | Smith et al. 2018, Anthrozoös (pilot), per Hoffman et al. 2020 | ✓ |
 | Mayo Clinic, 40 adults, slightly lower sleep efficiency with the dog on the bed | as spoken | Patel et al. 2017, Mayo Clin. Proc. | ✓ |
 | 2026: huskies/malamutes, four weeks, bed-sharing no change in duration or efficiency | as spoken | Univ. of Toronto, PLOS ONE (Oct 2026) | ✓ |
