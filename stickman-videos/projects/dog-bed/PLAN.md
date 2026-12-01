@@ -1,7 +1,7 @@
 # If Your Dog Sleeps in Your Bed, This Is What It Actually Does to Their Brain
 
 Video 4 · slug `dog-bed` · Sollo voiceover, 4:03.6 (243.58 s), used untouched (`audio/`). The transcript is clean (607 words).
-Status: **beat sheet waiting for Pod's review.**
+Status: **rendered, QC passed, in Films with its thumbnail. Waiting for Adam's watch.**
 
 ## Look and rules
 Same dog, same hoodie owner, faceless figures. The owner is only ever "you": one figure in the bed, no partner.
@@ -102,3 +102,12 @@ Your dog has a whole house to sleep in, a couch, a dog bed you paid good money f
 | 71 | 3:45.50 | It's about where they feel safe enough to let go. | END-SCREEN SAFE (right third empty): the dog lets go, eyes closing, soft light (left two-thirds) |
 | 72 | 3:48.75 | And for your dog, that place is you. | END-SCREEN SAFE: the dog curled against the sleeping owner's legs under a blanket; pill THAT PLACE IS YOU (left two-thirds) |
 | 73 | 3:52.62 | Like and subscribe so you don't miss the next one and tap the video on screen to see what talking to your dog actually does to their brain. | END CARD (right third empty): the dog sits on the left third, looks at the viewer; LIKE + red SUBSCRIBE on the words; an arrow toward the right third on "tap the video on screen" (Video 3 tile) |
+
+## Export and QC (2026-12-01)
+- File: out/DogBed/DogBed.mp4 (135.5 MB), copied to ~/Desktop/Films/If Your Dog Sleeps in Your Bed, This Is What It Actually Does to Their Brain.mp4 (sha256 6ff138d1…, matches)
+- Thumbnail: ~/Desktop/Films/thumb - If Your Dog Sleeps in Your Bed, This Is What It Actually Does to Their Brain.png (sha256 c60dfbc1…, matches)
+- Video: h264 High, 1920×1080, 24 fps, 5,858 frames, 244.08 s (4:04.1) · Audio AAC 48 kHz stereo, 244.07 s
+- Loudness −14.1 LUFS, true peak −1.9 dBTP · voice clarity median 40 dB · black only at the fades · no freezes
+- End-screen check: right third plain from 3:45.5 to the end (identical pixel statistics at 226 / 231 / 236 / 241 s).
+- Pod's still notes applied: no crown (only a crossed-out BOSS?), $ only on the price tag, a week block with no dates, tiny faceless icons, a single "you" figure, the payoff in the left two-thirds.
+- Nobody has listened to the final mix yet: measured only.
