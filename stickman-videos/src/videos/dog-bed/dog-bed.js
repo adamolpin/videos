@@ -201,7 +201,7 @@ const shotAt = (t) => {
   }
   return lo;
 };
-export const draw = (x, t, frame) => {
+export const draw = (x, t, frame, o = {}) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.fillStyle = "#000";
   x.fillRect(0, 0, W, H);
@@ -209,9 +209,9 @@ export const draw = (x, t, frame) => {
   const u = t - T[i];
   const d = (i + 1 < T.length ? T[i + 1] : END) - T[i];
   SH[i].f(x, t, u, d);
-  layer(x, {}, (x) => PILLS[i].forEach((p) => pill(x, p.str, p.px, p.py, ramp(u, p.at, p.at + 0.25, E.out), { accent: p.acc, size: 34, ...(p.str === "SUBSCRIBE" ? { bg: "#7a1d24" } : {}) })));
+  if (!o.noPills) layer(x, {}, (x) => PILLS[i].forEach((p) => pill(x, p.str, p.px, p.py, ramp(u, p.at, p.at + 0.25, E.out), { accent: p.acc, size: 34, ...(p.str === "SUBSCRIBE" ? { bg: "#7a1d24" } : {}) })));
   finish(x, frame, 0.55, 0.035);
   const fin = ramp(t, END - 1.2, END - 0.2);
   const open = 1 - ramp(t, 0, 0.4);
-  if (fin > 0 || open > 0) alpha(x, Math.max(fin, open), () => rect(x, 0, 0, W, H, "#000"));
+  if (!o.noFade && (fin > 0 || open > 0)) alpha(x, Math.max(fin, open), () => rect(x, 0, 0, W, H, "#000"));
 };

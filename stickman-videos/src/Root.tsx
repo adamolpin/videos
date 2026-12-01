@@ -10,6 +10,7 @@ import * as V_dog_walks from "./videos/dog-walks/DogWalks";
 import * as V_dog_talk from "./videos/dog-talk/DogTalk";
 import * as TH from "./videos/thumbs/Thumbs";
 import * as V_dog_bed from "./videos/dog-bed/DogBed";
+import * as SHORTS from "./videos/shorts/Shorts";
 // @videos-imports
 
 export const RemotionRoot: React.FC = () => (
@@ -27,6 +28,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Thumbs" component={TH.Thumbs} durationInFrames={TH.FRAMES} fps={TH.FPS} width={TH.WIDTH} height={TH.HEIGHT} />
       <Composition id="DogBed" component={V_dog_bed.DogBed} durationInFrames={V_dog_bed.FRAMES} fps={V_dog_bed.FPS} width={V_dog_bed.WIDTH} height={V_dog_bed.HEIGHT} />
       {/* @videos-compositions */}
+    </Folder>
+    <Folder name="Shorts">
+      {SHORTS.LIST.map((s) => (
+        <Composition key={s.id} id={s.id} component={s.Component} durationInFrames={s.frames} fps={SHORTS.FPS} width={SHORTS.WIDTH} height={SHORTS.HEIGHT} />
+      ))}
     </Folder>
   </>
 );

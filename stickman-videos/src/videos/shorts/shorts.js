@@ -1,0 +1,288 @@
+// shorts.js — YouTube Shorts recycled from the four dog videos (1080×1920, 24 fps).
+// Each Short is one continuous stretch of a video's untouched voiceover, re-rendered from the same scenes:
+// the source scene is drawn off-screen at 1920×1080 (its label pills switched off), and a window of it, re-framed per
+// shot on where the action is, sits over a blurred, darkened copy of the same frame. Bold word-by-word captions
+// (from the word timings) sit in the center-lower third, clear of the bottom 20 % and the right edge. A 2.5 s
+// "Full video on the channel" card ends each Short, with no extra voice.
+import { E, alpha, clamp, ramp, rect, text } from "../../stickman/kit.js";
+import { GOLD } from "../../stickman/broll.js";
+import { dog, WARM } from "../dog-leave-house/dog.js";
+import * as V1 from "../dog-leave-house/dog-leave-house.js";
+import * as V2 from "../dog-walks/dog-walks.js";
+import * as V3 from "../dog-talk/dog-talk.js";
+import * as V4 from "../dog-bed/dog-bed.js";
+import { T as T1 } from "../dog-leave-house/times.js";
+import { T as T2 } from "../dog-walks/times.js";
+import { T as T3 } from "../dog-talk/times.js";
+import { T as T4 } from "../dog-bed/times.js";
+import { WORDS as W1 } from "../dog-leave-house/words.js";
+import { WORDS as W2 } from "../dog-walks/words.js";
+import { WORDS as W3 } from "../dog-talk/words.js";
+import { WORDS as W4 } from "../dog-bed/words.js";
+
+export const FPS = 24;
+export const WIDTH = 1080;
+export const HEIGHT = 1920;
+export const CARD = 2.5; // the end card, after the voice
+
+const SRC = {
+  "dog-leave-house": { mod: V1, T: T1, WORDS: W1, title: "What Your Dog Actually Thinks When You Leave the House" },
+  "dog-walks": { mod: V2, T: T2, WORDS: W2, title: "If You Walk Your Dog Every Day, This Is What It Does to Their Brain" },
+  "dog-talk": { mod: V3, T: T3, WORDS: W3, title: "If You Talk to Your Dog Every Day, This Is What It Does to Their Brain" },
+  "dog-bed": { mod: V4, T: T4, WORDS: W4, title: "If Your Dog Sleeps in Your Bed, This Is What It Actually Does to Their Brain" },
+};
+
+// id · source · part number · voice window [s0, s1) in the source's seconds
+export const SHORTS = [
+  { id: "ShortLeave1", slug: "dog-leave-house", n: 1, s0: 0.08, s1: 38.22 },
+  { id: "ShortLeave2", slug: "dog-leave-house", n: 2, s0: 163.0, s1: 199.98 },
+  { id: "ShortLeave3", slug: "dog-leave-house", n: 3, s0: 344.38, s1: 394.2 },
+  { id: "ShortWalks1", slug: "dog-walks", n: 1, s0: 57.1, s1: 107.42 },
+  { id: "ShortWalks2", slug: "dog-walks", n: 2, s0: 139.88, s1: 190.58 },
+  { id: "ShortTalk1", slug: "dog-talk", n: 1, s0: 30.0, s1: 71.56 },
+  { id: "ShortTalk2", slug: "dog-talk", n: 2, s0: 120.94, s1: 151.6 },
+  { id: "ShortTalk3", slug: "dog-talk", n: 3, s0: 151.96, s1: 198.58 },
+  { id: "ShortBed1", slug: "dog-bed", n: 1, s0: 45.38, s1: 79.08 },
+  { id: "ShortBed2", slug: "dog-bed", n: 2, s0: 119.88, s1: 160.5 },
+  { id: "ShortBed3", slug: "dog-bed", n: 3, s0: 202.28, s1: 232.12 },
+].map((s) => ({ ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0, seconds: +(s.s1 - s.s0 + CARD).toFixed(3) }));
+
+// caption spellings where the word list (lower case, no punctuation) needs help; keyed "slug:index"
+const FIX = {};
+
+// ── the scene window ─────────────────────────────────────────────────────────────────────────────────────────────
+const BAR = 62; // the source's letterbox
+const CH = 1080 - 2 * BAR; // 956: the picture between the bars
+const WW = 1080; // the window is full width; its height follows the shot's framing (1040–1800 source px across)
+const WCY = 786; // window center
+const CAP_Y = 1415; // caption block center (bottom 20 % starts at 1536)
+
+let src = null, small = null, probe = null;
+const canvases = () => {
+  if (src) return;
+  src = document.createElement("canvas");
+  src.width = 1920;
+  src.height = 1080;
+  small = document.createElement("canvas");
+  small.width = 96;
+  small.height = 54;
+  probe = document.createElement("canvas");
+  probe.width = 192;
+  probe.height = 108;
+};
+
+const shotAt = (T, t) => {
+  let lo = 0, hi = T.length - 1;
+  while (lo < hi) {
+    const m = (lo + hi + 1) >> 1;
+    if (T[m] <= t) lo = m;
+    else hi = m - 1;
+  }
+  return lo;
+};
+
+// where the action is in a shot: horizontal detail + colour, sampled at three moments, window chosen to hold most
+const FOCUS = {};
+const focusOf = (sh, i, a, b) => {
+  const key = `${sh.id}:${i}`;
+  if (FOCUS[key] != null) return FOCUS[key];
+  const { mod } = SRC[sh.slug];
+  const sx = src.getContext("2d");
+  const px = probe.getContext("2d");
+  const col = new Float64Array(192);
+  for (const k of [0.2, 0.5, 0.8]) {
+    const t = a + (b - a) * k;
+    mod.draw(sx, t, Math.round(t * FPS), { noPills: true, noFade: true });
+    px.drawImage(src, 0, 0, 192, 108);
+    const d = px.getImageData(0, 7, 192, 94).data; // inside the bars
+    for (let y = 0; y < 94; y++)
+      for (let x = 1; x < 192; x++) {
+        const o = (y * 192 + x) * 4, p = o - 4;
+        const g = Math.abs(d[o] - d[p]) + Math.abs(d[o + 1] - d[p + 1]) + Math.abs(d[o + 2] - d[p + 2]);
+        col[x] += g;
+      }
+  }
+  const total = col.reduce((a, b) => a + b, 0) || 1;
+  // the narrowest window (biggest picture) that still holds most of the detail
+  let pick = null;
+  for (const cw of [1040, 1180, 1340, 1500]) {
+    const win = Math.round((cw / 1920) * 192);
+    let best = 960, bestScore = -1, bestRaw = 0;
+    for (let c0 = 0; c0 + win <= 192; c0++) {
+      let s = 0;
+      for (let x = c0; x < c0 + win; x++) s += col[x];
+      const cx = ((c0 + win / 2) / 192) * 1920;
+      const sc = s * (1 - (0.18 * Math.abs(cx - 960)) / 960); // a gentle pull to the middle
+      if (sc > bestScore) (bestScore = sc), (best = cx), (bestRaw = s);
+    }
+    pick = { cw, cx: clamp(best, cw / 2, 1920 - cw / 2) };
+    if (bestRaw / total >= 0.86) break;
+  }
+  return (FOCUS[key] = pick);
+};
+
+// ── captions ─────────────────────────────────────────────────────────────────────────────────────────────────────
+const CAP_SIZE = 78;
+const CAP_MAX = 860;
+const CAP_FONT = `800 ${CAP_SIZE}px "Open Sans"`;
+const chunksOf = (sh) => {
+  const { WORDS } = SRC[sh.slug];
+  const ws = [];
+  WORDS.forEach(([w, t], j) => {
+    if (t >= sh.s0 - 0.05 && t < sh.s1) ws.push({ w: (FIX[`${sh.slug}:${j}`] ?? w).toUpperCase(), t: t - sh.s0, next: j + 1 < WORDS.length ? WORDS[j + 1][1] - sh.s0 : sh.voice });
+  });
+  return ws;
+};
+const CHUNKS = {};
+const layout = (x, sh) => {
+  if (CHUNKS[sh.id]) return CHUNKS[sh.id];
+  x.save();
+  x.font = CAP_FONT;
+  const space = x.measureText(" ").width;
+  const ws = chunksOf(sh).map((w) => ({ ...w, wd: x.measureText(w.w).width }));
+  x.restore();
+  const out = [];
+  let cur = [];
+  const width = (arr) => arr.reduce((s, w) => s + w.wd, 0) + space * (arr.length - 1);
+  ws.forEach((w, j) => {
+    const prev = ws[j - 1];
+    const gap = prev ? w.t - prev.t : 0;
+    if (cur.length && (cur.length >= 3 || width([...cur, w]) > CAP_MAX || gap > 0.75)) (out.push(cur), (cur = []));
+    cur.push(w);
+  });
+  if (cur.length) out.push(cur);
+  out.forEach((c, k) => {
+    const wd = width(c);
+    let px = 540 - wd / 2;
+    c.forEach((w) => ((w.x = px + w.wd / 2), (px += w.wd + space)));
+    c.a = c[0].t;
+    const lastEnd = Math.min(c[c.length - 1].next, c[c.length - 1].t + 0.9);
+    c.b = k + 1 < out.length ? Math.min(out[k + 1][0].t, lastEnd + 0.5) : Math.min(sh.voice, lastEnd + 0.4);
+  });
+  return (CHUNKS[sh.id] = out);
+};
+const captions = (x, sh, t) => {
+  const cs = layout(x, sh);
+  const c = cs.find((c) => t >= c.a - 0.02 && t < c.b);
+  if (!c) return;
+  const k = E.out(ramp(t, c.a - 0.02, c.a + 0.1));
+  x.save();
+  x.translate(540, CAP_Y);
+  x.scale(0.92 + 0.08 * k, 0.92 + 0.08 * k);
+  x.translate(-540, -CAP_Y);
+  x.font = CAP_FONT;
+  x.textAlign = "center";
+  x.textBaseline = "middle";
+  x.lineJoin = "round";
+  x.letterSpacing = "1px";
+  let curJ = -1;
+  c.forEach((w, j) => {
+    if (t >= w.t - 0.02) curJ = j;
+  });
+  c.forEach((w, j) => {
+    if (j > curJ) return;
+    const pop = E.out(ramp(t, w.t - 0.02, w.t + 0.08));
+    x.save();
+    x.globalAlpha = 0.4 + 0.6 * pop;
+    x.lineWidth = 14;
+    x.strokeStyle = "rgba(0,0,0,0.92)";
+    x.strokeText(w.w, w.x, CAP_Y + 4);
+    x.fillStyle = j === curJ ? GOLD : "#ffffff";
+    x.fillText(w.w, w.x, CAP_Y + 4);
+    x.restore();
+  });
+  x.restore();
+};
+
+// ── the end card ─────────────────────────────────────────────────────────────────────────────────────────────────
+const wrap = (x, str, max) => {
+  const out = [];
+  let line = "";
+  str.split(" ").forEach((w) => {
+    const next = line ? `${line} ${w}` : w;
+    if (line && x.measureText(next).width > max) (out.push(line), (line = w));
+    else line = next;
+  });
+  if (line) out.push(line);
+  return out;
+};
+const card = (x, sh, u) => {
+  const bg = x.createLinearGradient(0, 0, 0, 1920);
+  bg.addColorStop(0, "#1b2433");
+  bg.addColorStop(1, "#0c1018");
+  x.fillStyle = bg;
+  x.fillRect(0, 0, 1080, 1920);
+  const g = x.createRadialGradient(540, 820, 0, 540, 820, 520);
+  g.addColorStop(0, "rgba(244,183,72,0.22)");
+  g.addColorStop(1, "rgba(244,183,72,0)");
+  x.fillStyle = g;
+  x.fillRect(0, 0, 1080, 1920);
+  const k = E.out(ramp(u, 0, 0.45));
+  dog(x, { x: 540, y: 1010 + 30 * (1 - k), s: 1.55, sit: 1, rim: WARM, tail: 30 + 28 * Math.sin(u * 13), head: 4 * Math.sin(u * 3), eyes: "happy", look: 0 });
+  rect(x, 290, 1012, 500, 6, "rgba(255,255,255,0.12)", 3);
+  alpha(x, E.out(ramp(u, 0.15, 0.5)), () => {
+    text(x, "FULL VIDEO", 540, 1180, { size: 104, fill: "#ffffff", align: "center", track: 0.02 });
+    text(x, "ON THE CHANNEL", 540, 1290, { size: 74, fill: GOLD, align: "center", track: 0.04 });
+  });
+  alpha(x, 0.85 * E.out(ramp(u, 0.35, 0.75)), () => {
+    x.save();
+    x.font = `700 40px "Open Sans"`;
+    const lines = wrap(x, sh.title, 820);
+    x.restore();
+    lines.forEach((l, j) => text(x, l, 540, 1390 + j * 54, { size: 40, weight: 700, fill: "#c9d1dc", align: "center" }));
+  });
+};
+
+// ── the frame ────────────────────────────────────────────────────────────────────────────────────────────────────
+export const makeDraw = (sh) => (x, t, frame) => {
+  canvases();
+  const { mod, T } = SRC[sh.slug];
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  if (t >= sh.voice) {
+    card(x, sh, t - sh.voice);
+    const fadeIn = 1 - ramp(t, sh.voice, sh.voice + 0.3);
+    if (fadeIn > 0) alpha(x, fadeIn, () => rect(x, 0, 0, 1080, 1920, "#000"));
+    return;
+  }
+  const st = sh.s0 + t;
+  const i = shotAt(T, st);
+  const a = Math.max(T[i], sh.s0), b = Math.min(i + 1 < T.length ? T[i + 1] : 1e9, sh.s1);
+  const { cw, cx } = focusOf(sh, i, a, b);
+  const sx = src.getContext("2d");
+  mod.draw(sx, st, Math.round(st * FPS), { noPills: true, noFade: true });
+  // blurred, darkened backdrop of the same frame
+  const sm = small.getContext("2d");
+  sm.drawImage(src, 0, BAR, 1920, CH, 0, 0, 96, 54);
+  x.imageSmoothingEnabled = true;
+  x.imageSmoothingQuality = "high";
+  x.save();
+  x.filter = "blur(18px)";
+  const bw = (1920 / 1080) * 1980;
+  x.drawImage(small, (1080 - bw) / 2, -30, bw, 1980);
+  x.restore();
+  rect(x, 0, 0, 1080, 1920, "rgba(6,8,12,0.72)");
+  // the scene window
+  const sx0 = clamp(cx - cw / 2, 0, 1920 - cw);
+  const WH = Math.round((WW * CH) / cw), WY = Math.round(WCY - WH / 2);
+  x.save();
+  x.shadowColor = "rgba(0,0,0,0.6)";
+  x.shadowBlur = 40;
+  x.fillStyle = "#000";
+  x.fillRect(0, WY, WW, WH);
+  x.restore();
+  x.drawImage(src, sx0, BAR, cw, CH, 0, WY, WW, WH);
+  captions(x, sh, t);
+  // fades: a 0.15 s rise at the top, and into the card
+  const open = 1 - ramp(t, 0, 0.15);
+  const end = ramp(t, sh.voice - 0.25, sh.voice);
+  if (open > 0 || end > 0) alpha(x, Math.max(open, end), () => rect(x, 0, 0, 1080, 1920, "#000"));
+};
+
+// sound: the source's effect cues inside the window (the pill tags go with the pills), shifted to start at 0
+export const cuesFor = (sh) =>
+  SRC[sh.slug].mod.CUES.filter((c) => !c.n.startsWith("tag-") && c.t >= sh.s0 - 0.01 && c.t < sh.s1 - 0.1).map((c) => {
+    const t = Math.max(0, +(c.t - sh.s0).toFixed(3));
+    const d = c.d ? Math.min(c.d, sh.voice - t) : sh.voice - t + 0.3;
+    return { n: c.n, t, g: c.g, d: +d.toFixed(3) };
+  });
+export const captionText = (sh) => chunksOf(sh).map((w) => w.w).join(" ");

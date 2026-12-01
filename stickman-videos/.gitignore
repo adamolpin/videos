@@ -9,3 +9,4 @@ __pycache__/
 projects/*/audio.wav
 projects/*/transcribe.log
 public/videos/*/voice.wav
+public/shorts/*.voice.wav

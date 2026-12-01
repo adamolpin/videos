@@ -6,4 +6,16 @@ export { SOUND as DogLeaveHouse } from "./videos/dog-leave-house/DogLeaveHouse";
 export { SOUND as DogWalks } from "./videos/dog-walks/DogWalks";
 export { SOUND as DogTalk } from "./videos/dog-talk/DogTalk";
 export { SOUND as DogBed } from "./videos/dog-bed/DogBed";
+import { SOUNDS as SHORT_SOUNDS } from "./videos/shorts/Shorts";
+export const ShortLeave1 = SHORT_SOUNDS.ShortLeave1;
+export const ShortLeave2 = SHORT_SOUNDS.ShortLeave2;
+export const ShortLeave3 = SHORT_SOUNDS.ShortLeave3;
+export const ShortWalks1 = SHORT_SOUNDS.ShortWalks1;
+export const ShortWalks2 = SHORT_SOUNDS.ShortWalks2;
+export const ShortTalk1 = SHORT_SOUNDS.ShortTalk1;
+export const ShortTalk2 = SHORT_SOUNDS.ShortTalk2;
+export const ShortTalk3 = SHORT_SOUNDS.ShortTalk3;
+export const ShortBed1 = SHORT_SOUNDS.ShortBed1;
+export const ShortBed2 = SHORT_SOUNDS.ShortBed2;
+export const ShortBed3 = SHORT_SOUNDS.ShortBed3;
 // @videos-soundtracks
