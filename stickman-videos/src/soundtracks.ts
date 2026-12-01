@@ -4,4 +4,5 @@ export { SOUND as DemoStickman } from "./demos/DemoStickman";
 export { SOUND as ExampleFly } from "./examples/ExampleFly";
 export { SOUND as DogLeaveHouse } from "./videos/dog-leave-house/DogLeaveHouse";
 export { SOUND as DogWalks } from "./videos/dog-walks/DogWalks";
+export { SOUND as DogTalk } from "./videos/dog-talk/DogTalk";
 // @videos-soundtracks

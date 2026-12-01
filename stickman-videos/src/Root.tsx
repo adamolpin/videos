@@ -7,6 +7,7 @@ import * as DS from "./demos/DemoStickman";
 import * as XF from "./examples/ExampleFly";
 import * as V_dog_leave_house from "./videos/dog-leave-house/DogLeaveHouse";
 import * as V_dog_walks from "./videos/dog-walks/DogWalks";
+import * as V_dog_talk from "./videos/dog-talk/DogTalk";
 // @videos-imports
 
 export const RemotionRoot: React.FC = () => (
@@ -20,6 +21,7 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Videos">
       <Composition id="DogLeaveHouse" component={V_dog_leave_house.DogLeaveHouse} durationInFrames={V_dog_leave_house.FRAMES} fps={V_dog_leave_house.FPS} width={V_dog_leave_house.WIDTH} height={V_dog_leave_house.HEIGHT} />
       <Composition id="DogWalks" component={V_dog_walks.DogWalks} durationInFrames={V_dog_walks.FRAMES} fps={V_dog_walks.FPS} width={V_dog_walks.WIDTH} height={V_dog_walks.HEIGHT} />
+      <Composition id="DogTalk" component={V_dog_talk.DogTalk} durationInFrames={V_dog_talk.FRAMES} fps={V_dog_talk.FPS} width={V_dog_talk.WIDTH} height={V_dog_talk.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>
   </>
