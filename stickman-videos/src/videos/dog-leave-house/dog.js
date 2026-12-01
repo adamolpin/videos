@@ -532,9 +532,10 @@ export const sleeper = (x, t, o = {}) => {
   // body lump under the blanket: shoulders → hips → bent knees toward the foot of the bed
   path(x, `M ${bx + 160} ${640} Q ${bx + 200} ${540 - breathe} ${bx + 360} ${560 - breathe} Q ${bx + 520} ${560} ${bx + 600} ${590} Q ${bx + 700} ${540} ${bx + 780} ${600} Q ${bx + 830} ${640} ${bx + 840} ${650} L ${bx + 160} ${650} Z`, o.blanket ?? "#4a6fb0");
   alpha(x, 0.25, () => path(x, `M ${bx + 220} ${600} Q ${bx + 400} ${575 - breathe} ${bx + 580} ${600}`, null, "#e8eef8", 6));
-  // head
-  circle(x, bx + 120, 580, 56, C.ink);
-  path(x, `M ${bx + 72} ${560} Q ${bx + 80} ${500} ${bx + 140} ${508} Q ${bx + 190} ${520} ${bx + 176} ${560} Q ${bx + 150} ${530} ${bx + 110} ${536} Z`, C.ink);
+  // head (o.head: a softer silhouette colour for close-ups)
+  const hc = o.head ?? C.ink;
+  circle(x, bx + 120, 580, 56, hc);
+  path(x, `M ${bx + 72} ${560} Q ${bx + 80} ${500} ${bx + 140} ${508} Q ${bx + 190} ${520} ${bx + 176} ${560} Q ${bx + 150} ${530} ${bx + 110} ${536} Z`, o.hair ?? hc);
   x.save();
   x.strokeStyle = "#f4ecd8";
   x.lineWidth = 5;

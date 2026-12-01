@@ -30,17 +30,28 @@ const T1 = (x) => {
   vignette(x);
   title(x, "WHERE'D", "YOU GO?", "#f4b748", 80, 230, 200);
 };
+const goldBrain = (x, cx, cy, s) =>
+  at(x, cx, cy, 0, s, s, () => {
+    glow(x, 0, 0, 220, "#ffd25a", 0.55);
+    ellipse(x, 0, 0, 150, 110, "#ffd25a");
+    line(x, 0, -100, 0, 100, 10, "#c9922a");
+    x.save();
+    x.strokeStyle = "#c9922a";
+    x.lineWidth = 10;
+    x.lineCap = "round";
+    [[-70, -40], [-90, 20], [-50, 60], [60, -50], [90, 10], [50, 60]].forEach(([px, py]) => { x.beginPath(); x.arc(px, py, 26, 0.3, Math.PI * 1.4); x.stroke(); });
+    x.restore();
+  });
 const T2 = (x) => {
-  // LET ME SNIFF — nose down on a glowing trail, a glowing brain above
+  // LET ME SNIFF — nose down on a glowing trail, a gold brain icon above
   layer(x, { cam: { cx: 1100, cy: 600, s: 1.45 } }, (x) => {
     street(x, 0, { grass: 1240, eve: 1 });
-    alpha(x, 0.35, () => rect(x, -600, -300, 3120, 1600, "#0c1222"));
+    alpha(x, 0.55, () => rect(x, -600, -300, 3120, 1600, "#0c1222"));
     scent(x, 2, 1250, 800, 520, 120, 1, 3, "#ffd25a");
-    glow(x, 1200, 820, 300, "#ffd25a", 0.35);
+    glow(x, 1200, 820, 300, "#ffd25a", 0.4);
     dog(x, { x: 1000, y: STREET_Y, s: 1.1, look: -1, head: 18, ear: 0.3, eyes: "closed", tail: 50, rim: WARM });
   });
-  at(x, 1500, 260, 0, 0.42, 0.42, () => brainHead(x, 0, 0, 1, 1, "#ffd25a"));
-  glow(x, 1480, 230, 260, "#ffd25a", 0.45);
+  goldBrain(x, 1500, 250, 0.9);
   vignette(x);
   title(x, "LET ME", "SNIFF", "#f4b748", 80, 230, 210);
 };
@@ -62,11 +73,11 @@ const T3 = (x) => {
 };
 const T4 = (x) => {
   // STAY CLOSE — curled against the sleeping owner's legs under a blanket
-  layer(x, { cam: { cx: 980, cy: 600, s: 1.5 } }, (x) => {
+  layer(x, { cam: { cx: 1000, cy: 600, s: 1.5 } }, (x) => {
     bedroom(x, 0, { bx: 400 });
-    sleeper(x, 0, { bx: 400 });
-    glow(x, 1050, 600, 360, "#ffd9a6", 0.3);
-    dog(x, { x: 1130, y: 655, s: 0.62, lie: 1, chin: 1, eyes: "closed", ear: 0.2, tail: 10, flip: true, rim: WARM });
+    sleeper(x, 0, { bx: 400, head: "#5a6788", hair: "#4a5674" });
+    glow(x, 1120, 610, 380, "#ffd9a6", 0.35);
+    dog(x, { x: 1215, y: 668, s: 0.9, lie: 1, chin: 1, eyes: "closed", ear: 0.2, tail: 10, flip: true, rim: WARM });
   });
   vignette(x);
   title(x, "STAY", "CLOSE", "#ffd9a6", 80, 230, 210);
