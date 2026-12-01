@@ -75,7 +75,7 @@ const T4 = (x) => {
   // STAY CLOSE — curled against the sleeping owner's legs under a blanket
   layer(x, { cam: { cx: 1000, cy: 600, s: 1.5 } }, (x) => {
     bedroom(x, 0, { bx: 400 });
-    sleeper(x, 0, { bx: 400, head: "#5a6788", hair: "#4a5674" });
+    sleeper(x, 0, { bx: 400, head: "#5a6788", hair: "#4a5674", eyes: false });
     glow(x, 1120, 610, 380, "#ffd9a6", 0.35);
     dog(x, { x: 1215, y: 668, s: 0.9, lie: 1, chin: 1, eyes: "closed", ear: 0.2, tail: 10, flip: true, rim: WARM });
   });

@@ -536,14 +536,16 @@ export const sleeper = (x, t, o = {}) => {
   const hc = o.head ?? C.ink;
   circle(x, bx + 120, 580, 56, hc);
   path(x, `M ${bx + 72} ${560} Q ${bx + 80} ${500} ${bx + 140} ${508} Q ${bx + 190} ${520} ${bx + 176} ${560} Q ${bx + 150} ${530} ${bx + 110} ${536} Z`, o.hair ?? hc);
-  x.save();
-  x.strokeStyle = "#f4ecd8";
-  x.lineWidth = 5;
-  x.lineCap = "round";
-  x.beginPath();
-  x.arc(bx + 140, 582, 9, 0.2, Math.PI - 0.2);
-  x.stroke();
-  x.restore();
+  if (o.eyes !== false) {
+x.save();
+    x.strokeStyle = "#f4ecd8";
+    x.lineWidth = 5;
+    x.lineCap = "round";
+    x.beginPath();
+    x.arc(bx + 140, 582, 9, 0.2, Math.PI - 0.2);
+    x.stroke();
+    x.restore();
+  }
   // blanket edge over the shoulder
   path(x, `M ${bx + 150} ${650} Q ${bx + 160} ${600} ${bx + 210} ${590} L ${bx + 230} ${650} Z`, o.blanket ?? "#4a6fb0");
 };
