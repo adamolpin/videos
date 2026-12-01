@@ -1,7 +1,7 @@
 # If You Walk Your Dog Every Day, This Is What It Does to Their Brain
 
 Video 2 · slug `dog-walks` · Sollo voiceover, 4:00.6 (240.56 s), used untouched (in `audio/`, sha256 c1a64544d719271f…).
-Status: **beat sheet waiting for Pod's review.**
+Status: **rendered, QC passed, in Films. Waiting for Adam's watch.**
 
 ## Characters and look
 Same as Video 1: the main dog, the hoodie owner, faceless figures. New sets: a street (sidewalk, lamppost, grass, gate) and a plain
@@ -103,3 +103,10 @@ Your dog can come home from a walk completely spent and ready to sleep or still 
 | 75 | 3:49.62 | the moment they get to use their nose, | Close on the nose, scent wisps |
 | 76 | 3:52.25 | read the world, and move through it beside you. | The owner and dog walk side by side into the light |
 | 77 | 3:55.50 | The only thing that's changed is now you know what's happening when you go. | Pull back: the two walking on together; fade out on "go" |
+
+## Export and QC (2026-12-01)
+- File: out/DogWalks/DogWalks.mp4 (173.3 MB), copied to ~/Desktop/Films/If You Walk Your Dog Every Day, This Is What It Does to Their Brain.mp4 (sha256 c4afaf41…490b06, matches)
+- Video: h264 High, 1920×1080, 24 fps, 5,786 frames, 241.08 s (4:01.1) · Audio AAC 48 kHz stereo, 241.07 s
+- Loudness −14.1 LUFS, true peak −1.9 dBTP · voice clarity median 40 dB · black only at the fades · no freezes
+- Changes after Pod's reviews: shots 3, 54–58, 72 (beat sheet notes); 54–56 two-lane bowl test (stills notes)
+- Nobody has listened to the final mix yet: measured only.
