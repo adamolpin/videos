@@ -498,3 +498,51 @@ export const bowl = (x, cx, cy, full = 0, color = "#3a7bd5") => {
   ellipse(x, cx, cy - 40, 80, 16, "#1d3f73");
   if (full > 0) alpha(x, full, () => { for (let i = 0; i < 7; i++) circle(x, cx - 48 + i * 16, cy - 44 - (i % 2) * 8, 12, "#a5642f"); });
 };
+
+// ── video 4: the bedroom at night and the sleeping owner ─────────────────────────────────────────────────────────
+/** a bedroom at night: wall, window with moon, floor, a bed whose mattress top is at y = 640 (x from bx to bx + 900) */
+export const bedroom = (x, t, o = {}) => {
+  const bx = o.bx ?? 300;
+  x.fillStyle = linGrad(x, 0, -100, 0, FLOOR, [[0, "#26304a"], [1, "#1d2538"]]);
+  x.fillRect(-400, -200, 2720, FLOOR + 200);
+  // window + moon
+  rect(x, 1260, 150, 380, 300, "#3a4766");
+  rect(x, 1280, 170, 340, 260, "#0f1a33");
+  circle(x, 1520, 250, 46, "#f4ecd8");
+  circle(x, 1540, 240, 40, "#0f1a33");
+  line(x, 1450, 170, 1450, 430, 8, "#3a4766", "butt");
+  glow(x, 1450, 300, 360, "#9fb8e8", 0.12);
+  // floor
+  x.fillStyle = linGrad(x, 0, FLOOR, 0, 1200, [[0, "#3a2c22"], [1, "#2a1f18"]]);
+  x.fillRect(-400, FLOOR, 2720, 500);
+  // moonlight patch
+  alpha(x, 0.12, () => path(x, "M 1180 870 L 1520 870 L 1700 1080 L 1000 1080 Z", "#cfe0ff"));
+  // bed
+  rect(x, bx - 40, 420, 60, 460, "#5a3f2c", 12); // headboard
+  rect(x, bx, 640, 900, 150, "#e9e4da", 16);    // mattress
+  rect(x, bx, 780, 900, 30, "#5a3f2c", 8);
+  rect(x, bx, 810, 30, 70, "#4a3324");
+  rect(x, bx + 870, 810, 30, 70, "#4a3324");
+  ellipse(x, bx + 110, 625, 110, 40, "#f6f2ea"); // pillow
+};
+/** the owner asleep on their side under a blanket (faceless sleep: eyes closed), head on the pillow at (bx + 110) */
+export const sleeper = (x, t, o = {}) => {
+  const bx = o.bx ?? 300;
+  const breathe = Math.sin(t * 1.6) * 4;
+  // body lump under the blanket: shoulders → hips → bent knees toward the foot of the bed
+  path(x, `M ${bx + 160} ${640} Q ${bx + 200} ${540 - breathe} ${bx + 360} ${560 - breathe} Q ${bx + 520} ${560} ${bx + 600} ${590} Q ${bx + 700} ${540} ${bx + 780} ${600} Q ${bx + 830} ${640} ${bx + 840} ${650} L ${bx + 160} ${650} Z`, o.blanket ?? "#4a6fb0");
+  alpha(x, 0.25, () => path(x, `M ${bx + 220} ${600} Q ${bx + 400} ${575 - breathe} ${bx + 580} ${600}`, null, "#e8eef8", 6));
+  // head
+  circle(x, bx + 120, 580, 56, C.ink);
+  path(x, `M ${bx + 72} ${560} Q ${bx + 80} ${500} ${bx + 140} ${508} Q ${bx + 190} ${520} ${bx + 176} ${560} Q ${bx + 150} ${530} ${bx + 110} ${536} Z`, C.ink);
+  x.save();
+  x.strokeStyle = "#f4ecd8";
+  x.lineWidth = 5;
+  x.lineCap = "round";
+  x.beginPath();
+  x.arc(bx + 140, 582, 9, 0.2, Math.PI - 0.2);
+  x.stroke();
+  x.restore();
+  // blanket edge over the shoulder
+  path(x, `M ${bx + 150} ${650} Q ${bx + 160} ${600} ${bx + 210} ${590} L ${bx + 230} ${650} Z`, o.blanket ?? "#4a6fb0");
+};
