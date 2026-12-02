@@ -18,4 +18,5 @@ export const ShortTalk3 = SHORT_SOUNDS.ShortTalk3;
 export const ShortBed1 = SHORT_SOUNDS.ShortBed1;
 export const ShortBed2 = SHORT_SOUNDS.ShortBed2;
 export const ShortBed3 = SHORT_SOUNDS.ShortBed3;
+export { SOUND as DogFavorite } from "./videos/dog-favorite/DogFavorite";
 // @videos-soundtracks

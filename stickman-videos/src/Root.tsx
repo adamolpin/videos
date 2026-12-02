@@ -14,6 +14,7 @@ import * as SHORTS from "./videos/shorts/Shorts";
 import { Avatar } from "./videos/thumbs/Avatar";
 import { Banner } from "./videos/thumbs/Banner";
 import * as TH2 from "./videos/thumbs/Thumbs2";
+import * as V_dog_favorite from "./videos/dog-favorite/DogFavorite";
 // @videos-imports
 
 export const RemotionRoot: React.FC = () => (
@@ -33,6 +34,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Avatar" component={Avatar} durationInFrames={3} fps={24} width={800} height={800} />
       <Composition id="Banner" component={Banner} durationInFrames={2} fps={24} width={2560} height={1440} />
       <Composition id="Thumbs2" component={TH2.Thumbs2} durationInFrames={TH2.FRAMES} fps={TH2.FPS} width={1920} height={1080} />
+      <Composition id="DogFavorite" component={V_dog_favorite.DogFavorite} durationInFrames={V_dog_favorite.FRAMES} fps={V_dog_favorite.FPS} width={V_dog_favorite.WIDTH} height={V_dog_favorite.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>
     <Folder name="Shorts">

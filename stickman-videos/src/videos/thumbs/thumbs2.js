@@ -195,7 +195,7 @@ const V3 = (x) => {
   rect(x, 0, 900, 1920, 180, "#e9c294");
   rect(x, 0, 892, 1920, 12, "#d6a874");
   floorShadow(x, 1300, 960, 330);
-  dog(x, { x: 1200, y: 960, s: 2.2, sit: 1, rim: WARM, eyes: "wide", ear: 1, head: -14, tail: 50, look: 0.1 });
+  dog(x, { x: 1200, y: 960, s: 2.2, sit: 1, rim: WARM, eyes: "wide", ear: 1, head: 14, tail: 50, look: 0.1 });
   // speech bubble with a heart, from off-frame right (the owner)
   x.save();
   x.shadowColor = "rgba(0,0,0,0.18)";
@@ -217,7 +217,7 @@ const V3 = (x) => {
   x.bezierCurveTo(hx - 52 * hs, hy - 5 * hs, hx - 30 * hs, hy - 42 * hs, hx, hy - 18 * hs);
   x.bezierCurveTo(hx + 30 * hs, hy - 42 * hs, hx + 52 * hs, hy - 5 * hs, hx, hy + 30 * hs);
   x.fill();
-  ring(x, 1290, 340, 135, 120, -0.3);
+  ring(x, 1445, 345, 120, 135, 0.35);
   headline(x, [[["THEY"]], [["UNDERSTAND", true]], [["YOU"]]], 80, 190, 132);
 };
 const V4 = (x) => {
@@ -234,14 +234,14 @@ const V4 = (x) => {
   rect(x, 520, 700, 1500, 280, "#9fc3f0", 30);
   rect(x, 560, 590, 300, 120, "#f7f7fb", 50);
   rect(x, 0, 980, 1920, 100, "#c49b76");
-  floorShadow(x, 1130, 716, 440);
-  dog(x, { x: 1020, y: 716, s: 2.35, lie: 1, rim: WARM, eyes: "closed", ear: 0.3, tail: 10, chin: 1 });
+  floorShadow(x, 1250, 716, 420);
+  dog(x, { x: 1185, y: 716, s: 2.2, lie: 1, rim: WARM, eyes: "closed", ear: 0.3, tail: 10, chin: 1 });
   x.font = FONT(90);
   x.fillStyle = "#6f86c9";
-  x.fillText("z", 1420, 460);
+  x.fillText("z", 1600, 450);
   x.font = FONT(64);
-  x.fillText("z", 1490, 390);
-  arrow(x, 700, 420, 900, 540, -0.2);
+  x.fillText("z", 1670, 380);
+  arrow(x, 880, 420, 1090, 560, -0.2);
   headline(x, [[["SLEEPS"], ["IN"]], [["YOUR"], ["BED?", true]]], 80, 190, 140);
 };
 const V5 = (x) => {
