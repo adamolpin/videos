@@ -5,20 +5,23 @@
 // (from the word timings) sit in the center-lower third, clear of the bottom 20 % and the right edge. A 2.5 s
 // "Full video on the channel" card ends each Short, with no extra voice.
 import { E, alpha, clamp, ramp, rect, text } from "../../stickman/kit.js";
-import { GOLD } from "../../stickman/broll.js";
+import { GOLD, RED, pill } from "../../stickman/broll.js";
 import { dog, WARM } from "../dog-leave-house/dog.js";
 import * as V1 from "../dog-leave-house/dog-leave-house.js";
 import * as V2 from "../dog-walks/dog-walks.js";
 import * as V3 from "../dog-talk/dog-talk.js";
 import * as V4 from "../dog-bed/dog-bed.js";
+import * as V5 from "../dog-favorite/dog-favorite.js";
 import { T as T1 } from "../dog-leave-house/times.js";
 import { T as T2 } from "../dog-walks/times.js";
 import { T as T3 } from "../dog-talk/times.js";
 import { T as T4 } from "../dog-bed/times.js";
+import { T as T5 } from "../dog-favorite/times.js";
 import { WORDS as W1 } from "../dog-leave-house/words.js";
 import { WORDS as W2 } from "../dog-walks/words.js";
 import { WORDS as W3 } from "../dog-talk/words.js";
 import { WORDS as W4 } from "../dog-bed/words.js";
+import { WORDS as W5 } from "../dog-favorite/words.js";
 
 export const FPS = 24;
 export const WIDTH = 1080;
@@ -30,6 +33,7 @@ const SRC = {
   "dog-walks": { mod: V2, T: T2, WORDS: W2, title: "If You Walk Your Dog Every Day, This Is What It Does to Their Brain" },
   "dog-talk": { mod: V3, T: T3, WORDS: W3, title: "If You Talk to Your Dog Every Day, This Is What It Does to Their Brain" },
   "dog-bed": { mod: V4, T: T4, WORDS: W4, title: "If Your Dog Sleeps in Your Bed, This Is What It Actually Does to Their Brain" },
+  "dog-favorite": { mod: V5, T: T5, WORDS: W5, title: "How Your Dog Actually Chooses a Favorite Human" },
 };
 
 // id · source · part number · voice window [s0, s1) in the source's seconds
@@ -45,10 +49,14 @@ export const SHORTS = [
   { id: "ShortBed1", slug: "dog-bed", n: 1, s0: 45.38, s1: 79.08 },
   { id: "ShortBed2", slug: "dog-bed", n: 2, s0: 119.88, s1: 160.5 },
   { id: "ShortBed3", slug: "dog-bed", n: 3, s0: 202.28, s1: 232.12 },
+  // video 5: each opens on a hook pill (Pod, #138) and ends on its payoff line
+  { id: "ShortFav1", slug: "dog-favorite", n: 1, s0: 19.05, s1: 66.76, hook: "IS IT WHOEVER FEEDS THEM?" },
+  { id: "ShortFav2", slug: "dog-favorite", n: 2, s0: 69.55, s1: 112.58, hook: "THE STRANGER IN THE CHAIR" },
+  { id: "ShortFav3", slug: "dog-favorite", n: 3, s0: 112.52, s1: 146.92, hook: "THE LOOK THAT BONDS YOU" },
 ].map((s) => ({ ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0, seconds: +(s.s1 - s.s0 + CARD).toFixed(3) }));
 
 // caption spellings where the word list (lower case, no punctuation) needs help; keyed "slug:index"
-const FIX = {};
+const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid"};
 
 // ── the scene window ─────────────────────────────────────────────────────────────────────────────────────────────
 const BAR = 62; // the source's letterbox
@@ -129,7 +137,7 @@ const chunksOf = (sh) => {
   const { WORDS } = SRC[sh.slug];
   const ws = [];
   WORDS.forEach(([w, t], j) => {
-    if (t >= sh.s0 - 0.05 && t < sh.s1) ws.push({ w: (FIX[`${sh.slug}:${j}`] ?? w).toUpperCase(), t: t - sh.s0, next: j + 1 < WORDS.length ? WORDS[j + 1][1] - sh.s0 : sh.voice });
+    if (t >= sh.s0 - 0.05 && t < sh.s1 && FIX[`${sh.slug}:${j}`] !== "") ws.push({ w: (FIX[`${sh.slug}:${j}`] ?? w).toUpperCase(), t: t - sh.s0, next: j + 1 < WORDS.length ? WORDS[j + 1][1] - sh.s0 : sh.voice });
   });
   return ws;
 };
@@ -272,6 +280,24 @@ export const makeDraw = (sh) => (x, t, frame) => {
   x.restore();
   x.drawImage(src, sx0, BAR, cw, CH, 0, WY, WW, WH);
   captions(x, sh, t);
+  if (sh.hook) {
+    const hk = ramp(t, 0.05, 0.35, E.out);
+    x.save();
+    x.font = '800 54px "Open Sans"';
+    const tw = x.measureText(sh.hook).width;
+    x.restore();
+    alpha(x, hk, () => {
+      x.save();
+      x.translate(540, 175);
+      x.scale(0.9 + 0.1 * hk, 0.9 + 0.1 * hk);
+      x.fillStyle = RED;
+      x.beginPath();
+      x.roundRect(-tw / 2 - 34, -52, tw + 68, 100, 22);
+      x.fill();
+      text(x, sh.hook, 0, 20, { size: 54, fill: "#ffffff", align: "center" });
+      x.restore();
+    });
+  }
   // fades: a 0.15 s rise at the top, and into the card
   const open = 1 - ramp(t, 0, 0.15);
   const end = ramp(t, sh.voice - 0.25, sh.voice);
