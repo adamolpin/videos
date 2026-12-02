@@ -1,0 +1,265 @@
+// thumbs2.js — thumbnail v2 (Pod's brief #125): the proven dog-channel look. Bright, clean backgrounds; the stick dog
+// filling ~40–60 % of the frame; a red arrow or circle on the key detail; 3–6 words with one keyword in a red box;
+// the bottom-right corner (YouTube's timestamp) kept clear. Human figures are faceless.
+// Frames: 0 = V1 leave · 1 = V2 walks · 2 = V3 talk · 3 = V4 bed · 4 = V5 favorite. Drawn at 1920×1080.
+import { STAND, figure, glow, rect } from "../../stickman/kit.js";
+import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
+
+export const FPS = 24;
+export const FRAMES = 5;
+const RED = "#e3262f";
+const INK = "#15171d";
+const FONT = (s) => `800 ${s}px "Open Sans"`;
+
+// ── pieces ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+const sky = (x, top, bottom) => {
+  const g = x.createLinearGradient(0, 0, 0, 1080);
+  g.addColorStop(0, top);
+  g.addColorStop(1, bottom);
+  x.fillStyle = g;
+  x.fillRect(0, 0, 1920, 1080);
+};
+/** lines of [word, boxed?]; dark words with a white outline, the boxed keyword white on red */
+const headline = (x, lines, X, Y, size) => {
+  x.save();
+  x.font = FONT(size);
+  x.letterSpacing = `${size * 0.01}px`;
+  x.textBaseline = "alphabetic";
+  x.lineJoin = "round";
+  const sp = x.measureText(" ").width;
+  lines.forEach((ws, li) => {
+    let px = X;
+    const by = Y + li * size * 1.08;
+    ws.forEach(([w, boxed]) => {
+      const wd = x.measureText(w).width;
+      if (boxed) {
+        const pad = size * 0.16;
+        x.save();
+        x.shadowColor = "rgba(0,0,0,0.35)";
+        x.shadowBlur = 24;
+        x.shadowOffsetY = 8;
+        x.fillStyle = RED;
+        x.beginPath();
+        x.roundRect(px - pad, by - size * 0.86, wd + pad * 2, size * 1.04, size * 0.1);
+        x.fill();
+        x.restore();
+        x.fillStyle = "#ffffff";
+        x.fillText(w, px, by);
+        px += wd + pad * 2 + sp;
+      } else {
+        x.strokeStyle = "#ffffff";
+        x.lineWidth = size * 0.16;
+        x.strokeText(w, px, by);
+        x.fillStyle = INK;
+        x.fillText(w, px, by);
+        px += wd + sp;
+      }
+    });
+  });
+  x.restore();
+};
+/** a thick red arrow from (x1,y1) to the tip (x2,y2), white-edged, slightly curved */
+const arrow = (x, x1, y1, x2, y2, bend = 0.2) => {
+  const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend;
+  const ang = Math.atan2(y2 - my, x2 - mx);
+  const hl = 70, hw = 52;
+  const bx = x2 - Math.cos(ang) * hl * 0.8, byy = y2 - Math.sin(ang) * hl * 0.8;
+  const draw = (col, lw, extra) => {
+    x.save();
+    x.strokeStyle = col;
+    x.fillStyle = col;
+    x.lineWidth = lw;
+    x.lineCap = "round";
+    x.lineJoin = "round";
+    x.beginPath();
+    x.moveTo(x1, y1);
+    x.quadraticCurveTo(mx, my, bx, byy);
+    x.stroke();
+    x.beginPath();
+    x.moveTo(x2 + Math.cos(ang) * extra, y2 + Math.sin(ang) * extra);
+    x.lineTo(x2 - Math.cos(ang) * hl + Math.cos(ang + Math.PI / 2) * (hw + extra), y2 - Math.sin(ang) * hl + Math.sin(ang + Math.PI / 2) * (hw + extra));
+    x.lineTo(x2 - Math.cos(ang) * hl - Math.cos(ang + Math.PI / 2) * (hw + extra), y2 - Math.sin(ang) * hl - Math.sin(ang + Math.PI / 2) * (hw + extra));
+    x.closePath();
+    x.fill();
+    x.restore();
+  };
+  x.save();
+  x.shadowColor = "rgba(0,0,0,0.3)";
+  x.shadowBlur = 18;
+  x.shadowOffsetY = 6;
+  draw("#ffffff", 46, 12);
+  x.restore();
+  draw(RED, 28, 0);
+};
+/** a hand-drawn red ring around a detail */
+const ring = (x, cx, cy, rx, ry, rot = -0.15) => {
+  const go = (col, lw) => {
+    x.save();
+    x.strokeStyle = col;
+    x.lineWidth = lw;
+    x.lineCap = "round";
+    x.translate(cx, cy);
+    x.rotate(rot);
+    x.beginPath();
+    x.ellipse(0, 0, rx, ry, 0, -0.35, Math.PI * 2 + 0.1);
+    x.stroke();
+    x.restore();
+  };
+  x.save();
+  x.shadowColor = "rgba(0,0,0,0.3)";
+  x.shadowBlur = 14;
+  go("#ffffff", 30);
+  x.restore();
+  go(RED, 16);
+};
+const floorShadow = (x, cx, cy, rx) => {
+  x.fillStyle = "rgba(60,40,20,0.16)";
+  x.beginPath();
+  x.ellipse(cx, cy, rx, rx * 0.1, 0, 0, Math.PI * 2);
+  x.fill();
+};
+const person = (x, o) => figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: null, ...o, face: { eyes: "none", mouth: "none" } });
+const sun = (x, cx, cy, r, col = "#fff4d6") => glow(x, cx, cy, r, col, 0.9);
+
+// ── the five ───────────────────────────────────────────────────────────────────────────────────────────────────────
+const V1 = (x) => {
+  // WHEN YOU [LEAVE]... — the dog at the front door, the door just closing
+  sky(x, "#fdf3e1", "#f3dcb6");
+  sun(x, 1300, 420, 700);
+  rect(x, 0, 860, 1920, 220, "#d9a66b");
+  rect(x, 0, 852, 1920, 12, "#c58c52");
+  // the door
+  rect(x, 1260, 210, 380, 650, "#ffffff");
+  rect(x, 1280, 230, 340, 630, "#a8653a");
+  rect(x, 1300, 250, 300, 250, "#b97446");
+  rect(x, 1300, 530, 300, 310, "#b97446");
+  x.fillStyle = "#f1c24a";
+  x.beginPath();
+  x.arc(1320, 560, 16, 0, Math.PI * 2);
+  x.fill();
+  floorShadow(x, 700, 1000, 330);
+  dog(x, { x: 560, y: 1000, s: 2.25, sit: 1, rim: WARM, eyes: "sad", ear: 0.1, tail: -12, head: -4, look: 0.15 });
+  arrow(x, 1080, 240, 1300, 540, -0.25);
+  headline(x, [[["WHEN"], ["YOU"]], [["LEAVE...", true]]], 80, 200, 150);
+};
+const NOSE_X = 1290, NOSE_Y = 625;
+const V2 = (x) => {
+  // LET THEM [SNIFF] — nose down in the grass, a red ring on the nose
+  sky(x, "#bfe6ff", "#eef8ff");
+  sun(x, 1600, 160, 520, "#ffffff");
+  // hills and grass
+  x.fillStyle = "#a6d98a";
+  x.beginPath();
+  x.ellipse(500, 980, 1100, 260, 0, 0, Math.PI * 2);
+  x.ellipse(1600, 1000, 900, 240, 0, 0, Math.PI * 2);
+  x.fill();
+  rect(x, 0, 900, 1920, 180, "#7cc35f");
+  // a lamppost behind
+  rect(x, 1560, 260, 26, 660, "#41506a");
+  rect(x, 1530, 240, 86, 34, "#41506a", 10);
+  glow(x, 1573, 280, 90, "#fff3c0", 0.6);
+  // tufts
+  x.fillStyle = "#5aa843";
+  for (let i = 0; i < 9; i++) {
+    const tx = 1150 + i * 34, ty = 930;
+    x.beginPath();
+    x.moveTo(tx, ty);
+    x.lineTo(tx + 10, ty - 46 - (i % 3) * 12);
+    x.lineTo(tx + 22, ty);
+    x.fill();
+  }
+  floorShadow(x, 860, 935, 360);
+  dog(x, { x: 820, y: 935, s: 2.15, rim: WARM, look: -1, head: 48, ear: 0.3, eyes: "closed", tail: 55 });
+  // the scent rising from the grass to the nose
+  for (let k = 0; k < 3; k++) {
+    x.save();
+    x.strokeStyle = ["rgba(255,196,64,0.9)", "rgba(255,170,60,0.75)", "rgba(255,214,110,0.8)"][k];
+    x.lineWidth = 12 - k * 2;
+    x.lineCap = "round";
+    x.beginPath();
+    for (let j = 0; j <= 30; j++) {
+      const f = j / 30, yy = 905 - f * 250, xx = 1250 + k * 34 - f * (k * 30) + Math.sin(f * 9 + k * 2) * 22;
+      if (j === 0) x.moveTo(xx, yy);
+      else x.lineTo(xx, yy);
+    }
+    x.stroke();
+    x.restore();
+  }
+  ring(x, NOSE_X, NOSE_Y, 110, 90);
+  headline(x, [[["LET"], ["THEM"]], [["SNIFF", true]]], 80, 210, 165);
+};
+const V3 = (x) => {
+  // THEY [UNDERSTAND] YOU — head tilt, ear up, toward a speech bubble from a faceless owner
+  sky(x, "#fff6ea", "#ffe6c7");
+  sun(x, 1250, 450, 650);
+  rect(x, 0, 900, 1920, 180, "#e9c294");
+  rect(x, 0, 892, 1920, 12, "#d6a874");
+  floorShadow(x, 1300, 960, 330);
+  dog(x, { x: 1200, y: 960, s: 2.2, sit: 1, rim: WARM, eyes: "wide", ear: 1, head: -14, tail: 50, look: 0.1 });
+  // speech bubble with a heart, from off-frame right (the owner)
+  x.save();
+  x.shadowColor = "rgba(0,0,0,0.18)";
+  x.shadowBlur = 30;
+  x.fillStyle = "#ffffff";
+  x.beginPath();
+  x.roundRect(330, 620, 330, 200, 60);
+  x.fill();
+  x.beginPath();
+  x.moveTo(600, 660);
+  x.lineTo(760, 600);
+  x.lineTo(640, 760);
+  x.fill();
+  x.restore();
+  x.fillStyle = RED;
+  x.beginPath();
+  const hx = 495, hy = 735, hs = 2.1;
+  x.moveTo(hx, hy + 30 * hs);
+  x.bezierCurveTo(hx - 52 * hs, hy - 5 * hs, hx - 30 * hs, hy - 42 * hs, hx, hy - 18 * hs);
+  x.bezierCurveTo(hx + 30 * hs, hy - 42 * hs, hx + 52 * hs, hy - 5 * hs, hx, hy + 30 * hs);
+  x.fill();
+  ring(x, 1290, 340, 135, 120, -0.3);
+  headline(x, [[["THEY"]], [["UNDERSTAND", true]], [["YOU"]]], 80, 190, 132);
+};
+const V4 = (x) => {
+  // SLEEPS IN YOUR [BED]? — the dog asleep on the duvet, a red arrow on the dog
+  sky(x, "#eef1ff", "#dfe5fb");
+  // window light
+  rect(x, 1380, 90, 420, 360, "#ffffff", 16);
+  rect(x, 1400, 110, 380, 320, "#cfe8ff", 8);
+  rect(x, 1586, 110, 8, 320, "#ffffff");
+  glow(x, 1590, 270, 600, "#fff6dc", 0.6);
+  // the bed
+  rect(x, 480, 470, 40, 520, "#8a5a3c", 12);
+  rect(x, 520, 560, 1500, 420, "#ffffff", 30);
+  rect(x, 520, 700, 1500, 280, "#9fc3f0", 30);
+  rect(x, 560, 590, 300, 120, "#f7f7fb", 50);
+  rect(x, 0, 980, 1920, 100, "#c49b76");
+  floorShadow(x, 1130, 716, 440);
+  dog(x, { x: 1020, y: 716, s: 2.35, lie: 1, rim: WARM, eyes: "closed", ear: 0.3, tail: 10, chin: 1 });
+  x.font = FONT(90);
+  x.fillStyle = "#6f86c9";
+  x.fillText("z", 1420, 460);
+  x.font = FONT(64);
+  x.fillText("z", 1490, 390);
+  arrow(x, 700, 420, 900, 540, -0.2);
+  headline(x, [[["SLEEPS"], ["IN"]], [["YOUR"], ["BED?", true]]], 80, 190, 140);
+};
+const V5 = (x) => {
+  // THEY PICKED [YOU] — the dog gazing up at a faceless owner, a red arrow on the person
+  sky(x, "#fff3e3", "#ffe0bd");
+  sun(x, 1250, 400, 700);
+  rect(x, 0, 920, 1920, 160, "#e3b98a");
+  rect(x, 0, 912, 1920, 12, "#cf9f6c");
+  floorShadow(x, 880, 980, 330);
+  dog(x, { x: 760, y: 980, s: 2.2, sit: 1, rim: WARM, eyes: "happy", ear: 0.7, head: -18, tail: 60, look: 0.6 });
+  person(x, { x: 1480, y: 960, s: 1.25, flip: true, pose: { ...STAND, armR: [40, 30] } });
+  arrow(x, 1780, 180, 1560, 300, 0.25);
+  headline(x, [[["THEY"], ["PICKED"]], [["YOU", true]]], 70, 190, 148);
+};
+
+const ALL = [V1, V2, V3, V4, V5];
+export const draw = (x, t, frame) => {
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.clearRect(0, 0, 1920, 1080);
+  ALL[frame % ALL.length](x);
+};
