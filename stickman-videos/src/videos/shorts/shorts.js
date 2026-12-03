@@ -79,8 +79,8 @@ const canvases = () => {
   src.width = 1920;
   src.height = 1080;
   small = document.createElement("canvas");
-  small.width = 96;
-  small.height = 54;
+  small.width = 32;
+  small.height = 18;
   probe = document.createElement("canvas");
   probe.width = 192;
   probe.height = 108;
@@ -266,12 +266,18 @@ export const makeDraw = (sh) => (x, t, frame) => {
   const sx = src.getContext("2d");
   mod.draw(sx, st, Math.round(st * FPS), { noPills: true, noFade: true });
   // blurred, darkened backdrop of the same frame
+  // (a plain two-step downscale blur: the canvas blur filter occasionally mis-tiled whole frames in headless Chrome)
+  const pr = probe.getContext("2d");
+  pr.imageSmoothingEnabled = true;
+  pr.imageSmoothingQuality = "high";
+  pr.drawImage(src, 0, BAR, 1920, CH, 0, 0, 192, 108);
   const sm = small.getContext("2d");
-  sm.drawImage(src, 0, BAR, 1920, CH, 0, 0, 96, 54);
+  sm.imageSmoothingEnabled = true;
+  sm.imageSmoothingQuality = "high";
+  sm.drawImage(probe, 0, 0, 192, 108, 0, 0, 32, 18);
+  x.save();
   x.imageSmoothingEnabled = true;
   x.imageSmoothingQuality = "high";
-  x.save();
-  x.filter = "blur(18px)";
   const bw = (1920 / 1080) * 1980;
   x.drawImage(small, (1080 - bw) / 2, -30, bw, 1980);
   x.restore();
