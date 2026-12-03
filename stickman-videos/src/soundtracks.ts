@@ -22,4 +22,5 @@ export const ShortFav1 = SHORT_SOUNDS.ShortFav1;
 export const ShortFav2 = SHORT_SOUNDS.ShortFav2;
 export const ShortFav3 = SHORT_SOUNDS.ShortFav3;
 export { SOUND as DogFavorite } from "./videos/dog-favorite/DogFavorite";
+export { SOUND as DogFollows } from "./videos/dog-follows/DogFollows";
 // @videos-soundtracks
