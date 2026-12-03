@@ -12,16 +12,19 @@ import * as V2 from "../dog-walks/dog-walks.js";
 import * as V3 from "../dog-talk/dog-talk.js";
 import * as V4 from "../dog-bed/dog-bed.js";
 import * as V5 from "../dog-favorite/dog-favorite.js";
+import * as V6 from "../dog-follows/dog-follows.js";
 import { T as T1 } from "../dog-leave-house/times.js";
 import { T as T2 } from "../dog-walks/times.js";
 import { T as T3 } from "../dog-talk/times.js";
 import { T as T4 } from "../dog-bed/times.js";
 import { T as T5 } from "../dog-favorite/times.js";
+import { T as T6 } from "../dog-follows/times.js";
 import { WORDS as W1 } from "../dog-leave-house/words.js";
 import { WORDS as W2 } from "../dog-walks/words.js";
 import { WORDS as W3 } from "../dog-talk/words.js";
 import { WORDS as W4 } from "../dog-bed/words.js";
 import { WORDS as W5 } from "../dog-favorite/words.js";
+import { WORDS as W6 } from "../dog-follows/words.js";
 
 export const FPS = 24;
 export const WIDTH = 1080;
@@ -34,6 +37,7 @@ const SRC = {
   "dog-talk": { mod: V3, T: T3, WORDS: W3, title: "If You Talk to Your Dog Every Day, This Is What It Does to Their Brain" },
   "dog-bed": { mod: V4, T: T4, WORDS: W4, title: "If Your Dog Sleeps in Your Bed, This Is What It Actually Does to Their Brain" },
   "dog-favorite": { mod: V5, T: T5, WORDS: W5, title: "How Your Dog Actually Chooses a Favorite Human" },
+  "dog-follows": { mod: V6, T: T6, WORDS: W6, title: "What Does It Actually Mean When Your Dog Follows You Everywhere?" },
 };
 
 // id · source · part number · voice window [s0, s1) in the source's seconds
@@ -53,10 +57,13 @@ export const SHORTS = [
   { id: "ShortFav1", slug: "dog-favorite", n: 1, s0: 19.05, s1: 66.76, hook: "IS IT WHOEVER FEEDS THEM?" },
   { id: "ShortFav2", slug: "dog-favorite", n: 2, s0: 69.55, s1: 112.58, hook: "THE STRANGER IN THE CHAIR" },
   { id: "ShortFav3", slug: "dog-favorite", n: 3, s0: 112.52, s1: 146.92, hook: "THE LOOK THAT BONDS YOU" },
+  { id: "ShortFol1", slug: "dog-follows", n: 1, s0: 18.12, s1: 61.95, hook: "THEY'RE NOT JUST NEEDY" },
+  { id: "ShortFol2", slug: "dog-follows", n: 2, s0: 98.94, s1: 131.05, hook: "WHY YOUR DOG CHECKS WITH YOU" },
+  { id: "ShortFol3", slug: "dog-follows", n: 3, s0: 165.76, s1: 197.85, hook: "CLINGY OR ANXIOUS?" },
 ].map((s) => ({ ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0, seconds: +(s.s1 - s.s0 + CARD).toFixed(3) }));
 
 // caption spellings where the word list (lower case, no punctuation) needs help; keyed "slug:index"
-const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid"};
+const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": ""};
 
 // ── the scene window ─────────────────────────────────────────────────────────────────────────────────────────────
 const BAR = 62; // the source's letterbox

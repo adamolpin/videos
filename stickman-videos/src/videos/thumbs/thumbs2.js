@@ -6,7 +6,7 @@ import { STAND, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
 
 export const FPS = 24;
-export const FRAMES = 5;
+export const FRAMES = 6;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -257,7 +257,24 @@ const V5 = (x) => {
   headline(x, [[["THEY"], ["PICKED"]], [["YOU", true]]], 70, 190, 148);
 };
 
-const ALL = [V1, V2, V3, V4, V5];
+const V6 = (x) => {
+  // WHY DO THEY [FOLLOW] YOU? — the dog's big head peeking around the door frame, right behind the owner's legs
+  sky(x, "#fff4e4", "#ffe2bf");
+  sun(x, 1100, 420, 700);
+  rect(x, 0, 930, 1920, 150, "#d9a66b");
+  rect(x, 0, 922, 1920, 12, "#c58c52");
+  floorShadow(x, 1560, 935, 180);
+  person(x, { x: 1560, y: 935, s: 2.3, flip: true, pose: { ...STAND, armL: [-10, 6], armR: [10, -6] } });
+  dog(x, { x: 422, y: 1660, s: 3.4, sit: 1, rim: WARM, eyes: "wide", ear: 0.9, head: -4, look: 0.15, tail: 40 });
+  // the door frame and the next room's wall hide the dog's body
+  rect(x, 0, 0, 720, 1080, "#f2e4cc");
+  rect(x, 704, 0, 46, 1080, "#ffffff");
+  rect(x, 0, 922, 720, 158, "#c9975d");
+  arrow(x, 560, 900, 840, 700, -0.2);
+  headline(x, [[["WHY"], ["DO"], ["THEY"]], [["FOLLOW", true], ["YOU?"]]], 70, 190, 140);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
