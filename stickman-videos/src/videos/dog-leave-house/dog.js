@@ -150,6 +150,10 @@ const head = (x, o, m, B, D, L, g) => {
       x.stroke();
       x.restore();
     } else if (mo === "o") ellipse(x, 92, 50, 10, 12, "#3a1414");
+    else if (mo === "lick") {
+      path(x, "M 70 42 Q 96 64 120 38 Z", "#3a1414");
+      path(x, "M 104 40 Q 150 30 156 50 Q 150 70 110 56 Z", "#e5707a");
+    }
     else line(x, 76, 48, 108, 44, 5, "#3a1d12");
     // eye
     const ey = o.eyes ?? "dot";

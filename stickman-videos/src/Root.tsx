@@ -16,6 +16,9 @@ import { Banner } from "./videos/thumbs/Banner";
 import * as TH2 from "./videos/thumbs/Thumbs2";
 import * as V_dog_favorite from "./videos/dog-favorite/DogFavorite";
 import * as V_dog_follows from "./videos/dog-follows/DogFollows";
+import * as V_dog_licks from "./videos/dog-licks/DogLicks";
+import * as V_dog_paw from "./videos/dog-paw/DogPaw";
+import * as V_dog_five_things from "./videos/dog-five-things/DogFiveThings";
 // @videos-imports
 
 export const RemotionRoot: React.FC = () => (
@@ -37,6 +40,9 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Thumbs2" component={TH2.Thumbs2} durationInFrames={TH2.FRAMES} fps={TH2.FPS} width={1920} height={1080} />
       <Composition id="DogFavorite" component={V_dog_favorite.DogFavorite} durationInFrames={V_dog_favorite.FRAMES} fps={V_dog_favorite.FPS} width={V_dog_favorite.WIDTH} height={V_dog_favorite.HEIGHT} />
       <Composition id="DogFollows" component={V_dog_follows.DogFollows} durationInFrames={V_dog_follows.FRAMES} fps={V_dog_follows.FPS} width={V_dog_follows.WIDTH} height={V_dog_follows.HEIGHT} />
+      <Composition id="DogLicks" component={V_dog_licks.DogLicks} durationInFrames={V_dog_licks.FRAMES} fps={V_dog_licks.FPS} width={V_dog_licks.WIDTH} height={V_dog_licks.HEIGHT} />
+      <Composition id="DogPaw" component={V_dog_paw.DogPaw} durationInFrames={V_dog_paw.FRAMES} fps={V_dog_paw.FPS} width={V_dog_paw.WIDTH} height={V_dog_paw.HEIGHT} />
+      <Composition id="DogFiveThings" component={V_dog_five_things.DogFiveThings} durationInFrames={V_dog_five_things.FRAMES} fps={V_dog_five_things.FPS} width={V_dog_five_things.WIDTH} height={V_dog_five_things.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>
     <Folder name="Shorts">
