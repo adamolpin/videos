@@ -19,6 +19,13 @@ for path in sys.argv[1:]:
         if not bad:
             print(f"{os.path.basename(path)}: clean ({n} frames)"); break
         rs = runs(bad)
+        # keep a strip of each flagged frame with its neighbours (before → flagged → after) for a by-eye check
+        strips = os.path.join(os.path.dirname(path), "flash-check")
+        os.makedirs(strips, exist_ok=True)
+        for (a, b) in rs:
+            out = os.path.join(strips, f"{os.path.splitext(os.path.basename(path))[0]}-{a}.png")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", f"select=between(n\\,{a - 1}\\,{b + 1}),scale=-2:320,tile={b - a + 3}x1:padding=4",
+                            "-vsync", "0", "-frames:v", "1", out], check=False)
         graph, last = "", "[0:v]"
         for k, (a, b) in enumerate(rs):
             graph += f"{last}split[s{k}a][s{k}b];[s{k}a][s{k}b]freezeframes=first={a}:last={b}:replace={a - 1}[v{k}];"
