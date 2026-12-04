@@ -7,7 +7,7 @@ import React, { useEffect, useState } from "react";
 import { Audio, cancelRender, continueRender, delayRender, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/OpenSans";
 // @ts-expect-error plain JS module (canvas kit)
-import { draw, FPS as F, SECONDS as SEC, S, PHOTOS, IMG } from "./dog-paw.js";
+import { draw, FPS as F, SECONDS as SEC, PHOTOS, IMG, CUES as SHOT_CUES } from "./dog-paw.js";
 import { Cue, SfxTrack, Soundtrack } from "../../kit/sound";
 import { CanvasStage } from "../../kit/stage";
 
@@ -24,11 +24,11 @@ export const HEIGHT = 1080;
 // every cue sits on its visual beat (the shot table S); gains are relative to each sound's designed level.
 // Hits go in the voice's pauses (words.json → pauses); a tag that lands on a word stays at −9 to −11 dB.
 const CUES: Cue<string>[] = [
-  { n: "tag-d", t: S.open + 0.6, g: -9 },
+  ...(SHOT_CUES as Cue<string>[]),
 ];
 
 export const SOUND: Soundtrack = {
-  voice: null, // ← "videos/dog-paw/voice.wav" once the voiceover is placed (the mix then masters around the voice)
+  voice: "videos/dog-paw/voice.wav", // the Sollo voiceover at 1.25x, untouched
   master: true, // without a voice, the effects are mastered to −14 LUFS on their own
   seconds: SECONDS,
   cues: CUES,

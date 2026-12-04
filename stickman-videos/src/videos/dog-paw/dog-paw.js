@@ -1,97 +1,406 @@
-// dog-paw.js — the shots of "What Does It Actually Mean When Your Dog Puts a Paw on You?" (Stickman Explainer). Scaffolded by tools/new-video.mjs: a hero shot, a photo
-// shot and the optional gold title card to build from. Each shot is a function (x, t) drawn with src/stickman/kit.js
-// and broll.js; draw() picks the shot from the shot table S. Replace S with the beat sheet from projects/dog-paw/PLAN.md:
-// each shot starts on (the frame before) the first word of its line (projects/dog-paw/words.json).
-// Worked examples: src/examples/antarctica.js (B-roll over a voiceover, with real photos) · src/examples/fly.js.
-import { E, W, H, alpha, at, circle, figure, finish, glow, layer, linGrad, ramp, rect, rnd, text, voidBg, wob } from "../../stickman/kit.js";
-import { GOLD, TEAL, credit, drawPhoto, fullBleed, lampSweep, pill } from "../../stickman/broll.js";
+// dog-paw.js — Video 8, "What Does It Actually Mean When Your Dog Puts a Paw on You?" (Stickman Explainer over the Sollo
+// voiceover at 1.25x). 48 shots, each starting on its own words (k). Same dog; faceless humans. On-screen numbers only as
+// spoken: 20 DOGS · FOUR WAYS · 3 TRIALS · 5 DOGS · 4 · 1 · 60 DOGS · 24 DOGS. CTAs after the open and at the end (V1).
+import { C, E, W, H, STAND, alpha, at, circle, ellipse, figure, finish, glow, layer, lerp, line, linGrad, path, ramp, rect, rgba, text, voidBg, walk, wob } from "../../stickman/kit.js";
+import { GOLD, TEAL, RED, ICE, pill, bubble, flatMap, flat } from "../../stickman/broll.js";
+import { dog, hallway, livingRoom, brainHead, scent, crossOut, heart, testRoom, bowl, clockFace, particles, OUTFIT, WARM, FLOOR } from "../dog-leave-house/dog.js";
+import { WORDS } from "./words.js";
 
 export const FPS = 24;
 export const SECONDS = 204.4;
-const f = (n) => n / FPS;
-// the shot table (seconds): one spoken line = one shot
-export const S = { open: 0, photo: +Math.min(3.0, SECONDS * 0.33).toFixed(2), title: +Math.min(6.0, SECONDS * 0.66).toFixed(2) };
-
-// real photos (public/videos/dog-paw/photos/), decoded by DogPaw.tsx into IMG before the first frame.
-// Only after the user said yes to each download; credits in PLAN.md and in the letterbox bar (credit()).
-export const PHOTOS = {
-  // portrait: "videos/dog-paw/photos/portrait.jpg",
-};
+export const PHOTOS = {};
 export const IMG = {};
 
-// the hero ("you"): give each video its own look (outfit colours, build: "muscular", hair: "quiff" | "bun", shoes)
-const OUTFIT = { hoodie: "#2f6fe0", dark: "#2459bd", shade: "#1f4ea6", strings: "#e8eef8" };
-const hero = (x, o) => figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, ...o, face: { brows: true, ...(o.face || {}) } });
-const WARM = { color: "#ffd9a6", width: 3.5, dx: 4, dy: -4 };
+// ── people and the dog ──────────────────────────────────────────────────────────────────────────────────────────
+const push = (u, d, s0 = 1, s1 = null) => lerp(s0, s1 ?? s0 * 1.03, ramp(u, 0, d, E.linear));
+const wag = (t, k = 1) => 30 + 28 * k * Math.sin(t * 13);
+const pose = (o = {}) => ({ ...STAND, ...o });
+const FACELESS = { eyes: "none", mouth: "none" };
+const GREY = { hoodie: "#8b9096", dark: "#6e7276", shade: "#5a5e62", strings: "#e8eef8" };
+const owner = (x, o = {}) => figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, y: FLOOR, s: 0.92, ...o, face: FACELESS });
+const grey = (x, o = {}) => figure(x, { tone: "hero", hair: "bun", outfit: GREY, rim: null, y: FLOOR, s: 0.92, ...o, face: FACELESS });
+const walker = (x, t, o = {}, who = owner) => who(x, { ...o, pose: pose(walk(t * 7.5)) });
+const pup = (x, t, o = {}) => dog(x, { x: 600, y: FLOOR, s: 1, rim: WARM, tail: wag(t, o.happy ? 1 : 0.25), head: 2 * wob(t, 3), ...o });
+const KNEEL = pose({ bob: 140, lean: 10, legL: [85, -90], legR: [5, -85], armR: [62, 14], armL: [48, 22] });
+const SEAT = pose({ bob: 105, legL: [82, -84], legR: [78, -80], armL: [30, 40], armR: [24, 46] });
+const WAVE = pose({ armR: [150, 30] });
+const WOLF = { color: "#9aa0a8", dark: "#5d636b", light: "#d9dde2", ear: 1 };
+const TERRIER = { color: "#d9c39a", dark: "#8f7a55", light: "#f3e6c8" };
 
-// ── S1 · the hero (replace with the first line's picture) ───────────────────────────────────────────────────────
-const openShot = (x, t) => {
-  const u = t - S.open;
-  layer(x, { cam: { cx: 960, cy: 540, s: 1 + 0.02 * ramp(u, 0, 3, E.linear) } }, (x) => {
-    voidBg(x, "#26324f", 960, 640);
-    glow(x, 960, 820, 560, "#ffd9a6", 0.16);
-    hero(x, { x: 960, y: 900, s: 0.9, rim: WARM, face: { eyes: "smug", mouth: "smirk", look: 0.2 * wob(t, 1) } });
+// ── sets ────────────────────────────────────────────────────────────────────────────────────────────────────────
+const vd = (x, t, u, d, fn, tint = "#26324f") => layer(x, { cam: { cx: 960, cy: 540, s: push(u, d, 1, 1.02) } }, (x) => { voidBg(x, tint, 960, 520); fn(x); });
+const hall = (x, t, u, d, o = {}) => {
+  const c = o.cam || {};
+  layer(x, { cam: { cx: c.cx ?? 960, cy: c.cy ?? 540, s: push(u, d, c.s0 ?? 1, c.s1) } }, (x) => {
+    hallway(x, t, { door: 0, ...(o.set || {}) });
+    if (o.under) o.under(x);
+    if (o.dog !== null) pup(x, t, o.dog || {});
+    if (o.extra) o.extra(x);
   });
-  layer(x, {}, (x) => pill(x, "A LABEL", 1320, 420, ramp(u, 0.6, 0.9), { accent: TEAL }));
 };
-
-// ── S2 · a real photo, full bleed: a slow drift of a 2:1 window + a moving lamp (replace the key and window) ─────
-const photoShot = (x, t) => {
-  const u = t - S.photo;
-  const k = ramp(u, 0, S.title - S.photo, E.linear);
-  layer(x, {}, (x) => fullBleed(x, IMG.portrait, 0 + 40 * k, 0 + 20 * k, 1600 - 80 * k));
-  layer(x, {}, (x) => lampSweep(x, ramp(u, 0, 2, E.inOut)));
+const living = (x, t, u, d, o = {}) => {
+  const c = o.cam || {};
+  layer(x, { cam: { cx: c.cx ?? 960, cy: c.cy ?? 540, s: push(u, d, c.s0 ?? 1, c.s1) } }, (x) => {
+    livingRoom(x, t, o.set || {});
+    if (o.under) o.under(x);
+    if (o.dog !== null) pup(x, t, o.dog || {});
+    if (o.extra) o.extra(x);
+  });
 };
-
-// ── the optional gold title card (a "what if" script; a voiceover usually has no silent gap for it) ─────────────
-const LINE1 = "WHAT DOES IT ACTUALLY MEAN WHEN YOUR DOG PUTS A PAW ON";
-const PAYOFF = "YOU?";
-const titleShot = (x, t) => {
-  const u = t - S.title;
-  const hit = S.title + 0.45;
-  const l1 = ramp(u, 0.05, 0.32, E.out);
-  const l2 = ramp(t, hit, hit + 0.28, E.inOut);
-  const flash = t < hit ? 0 : Math.exp(-(t - hit) / 0.22);
-  const push = 1 + 0.06 * ramp(u, 0, 8, E.linear); // a slow push for the whole card: a held shot never freezes
+/** the bare test room (Vienna), with the chair at x 1250 */
+const room = (x, t, u, d, fn, o = {}) => layer(x, { cam: { cx: 960, cy: 560, s: push(u, d, o.s0 ?? 1.05) } }, (x) => { testRoom(x); fn(x); });
+const chair = (x, cx, y = 860, glowK = 0) => {
+  if (glowK > 0) glow(x, cx, y - 200, 340, "#ffd9a6", 0.55 * glowK);
+  rect(x, cx - 70, y - 330, 22, 330, "#6b4b2f", 8);
+  rect(x, cx - 80, y - 170, 170, 26, "#8a6440", 10);
+  rect(x, cx + 60, y - 150, 20, 150, "#6b4b2f", 6);
+  rect(x, cx - 70, y - 150, 20, 150, "#6b4b2f", 6);
+};
+/** someone sitting on the chair at cx (feet on the floor) */
+const seated = (x, who, cx, y = 860, o = {}) => who(x, { x: cx + 10, y, s: 0.8, flip: true, pose: SEAT, ...o });
+const puzzle = (x, cx, cy, k = 0) => {
+  rect(x, cx - 110, cy - 70, 220, 70, "#b98a55", 12);
+  for (let i = 0; i < 3; i++) circle(x, cx - 66 + i * 66, cy - 46, 20, i === 1 && k > 0 ? "#e9c27a" : "#8a6440");
+  if (k > 0) circle(x, cx, cy - 46 - 40 * k, 12, "#a5642f");
+};
+const mapPin = (x, u, d, lon, lat, k = 22) =>
+  layer(x, { cam: { cx: 960, cy: 540, s: push(u, d, 1, 1.05) } }, (x) => {
+    const v = { lon, lat, k };
+    flatMap(x, v);
+    const [px, py] = flat(lon, lat, v);
+    const kk = ramp(u, 0.2, 0.6, E.out);
+    glow(x, px, py, 80 * kk, GOLD, 0.6);
+    circle(x, px, py, 16 * kk, GOLD);
+  });
+/** a brain-scanner bore with the dog lying in it, head out */
+const scanner = (x, t, cx, cy, s = 1) =>
+  at(x, cx, cy, 0, s, s, () => {
+    ellipse(x, 0, 120, 520, 30, rgba("#000000", 0.18));
+    rect(x, -330, -260, 660, 380, "#e9ecf1", 80);
+    ellipse(x, 120, -70, 120, 150, "#2a3550");
+    ellipse(x, 120, -70, 100, 130, "#1a2238");
+    rect(x, -330, 70, 760, 40, "#c9ced6", 16);
+    dog(x, { x: 260, y: 72, s: 0.62, lie: 1, chin: 1, eyes: "dot", ear: 0.7, flip: true, rim: WARM, tail: 10 });
+    circle(x, -220, -170, 10, TEAL);
+    circle(x, -190, -170, 10, ICE);
+  });
+/** a top-down Y-maze: the stem bottom at (cx, cy), arms up-left and up-right. k draws it on. */
+const yMaze = (x, cx, cy, k = 1) => {
+  x.save();
+  x.strokeStyle = "#e9ecf1";
+  x.lineWidth = 120;
+  x.lineCap = "round";
+  x.lineJoin = "round";
+  x.globalAlpha = k;
+  x.beginPath();
+  x.moveTo(cx, cy);
+  x.lineTo(cx, cy - 260 * k);
+  x.lineTo(cx - 380 * k, cy - 560 * k);
+  x.moveTo(cx, cy - 260 * k);
+  x.lineTo(cx + 380 * k, cy - 560 * k);
+  x.stroke();
+  x.restore();
+};
+/** top-down dog marker (a small round body + head) */
+const dotDog = (x, px, py, ang = -Math.PI / 2, color = "#c8843c") =>
+  at(x, px, py, (ang * 180) / Math.PI + 90, 1, 1, () => {
+    ellipse(x, 0, 10, 26, 40, color);
+    circle(x, 0, -34, 20, color);
+    circle(x, 0, -52, 7, "#1a1210");
+  });
+const topPerson = (x, px, py, col = "#2f6fe0") => { circle(x, px, py, 38, col); circle(x, px, py, 22, C.ink); };
+const topBowl = (x, px, py) => { circle(x, px, py, 38, "#3a7bd5"); for (let i = 0; i < 5; i++) circle(x, px - 16 + (i % 3) * 16, py - 8 + Math.floor(i / 3) * 16, 8, "#a5642f"); };
+/** icons of n dogs; the first `lit` glow gold */
+const dogRow = (x, n, cx, cy, lit, k = 1, perRow = 8, gap = 150, ds = 0.34) => {
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / perRow), c = i % perRow;
+    const cols = Math.min(n - r * perRow, perRow);
+    const px = cx - ((cols - 1) * gap) / 2 + c * gap, py = cy + r * gap * 1.27;
+    const on = i < lit ? k : 0;
+    if (on > 0) glow(x, px, py - 50, 90, GOLD, 0.6 * on);
+    dog(x, { x: px, y: py, s: ds, rim: on > 0.5 ? WARM : null, tail: 30, eyes: on > 0.5 ? "happy" : "dot", ...(on > 0.5 ? {} : { color: "#8a8f99", dark: "#5d636b", light: "#b8bec8" }) });
+  }
+};
+const molecule = (x, cx, cy, s, a) =>
+  at(x, cx, cy, a, s, s, () => {
+    x.save();
+    x.strokeStyle = rgba("#ffd9a6", 0.85);
+    x.lineWidth = 6;
+    x.beginPath();
+    for (let i = 0; i <= 6; i++) x.lineTo(Math.cos((i * Math.PI) / 3) * 40, Math.sin((i * Math.PI) / 3) * 40);
+    x.stroke();
+    line(x, 40, 0, 90, 0, 6, rgba("#ffd9a6", 0.85));
+    circle(x, 96, 0, 10, rgba("#ffd9a6", 0.85));
+    x.restore();
+  });
+/** two glowing arrows chasing each other in a loop around (cx, cy) */
+const loopArrows = (x, t, cx, cy, rx, ry, k, color = GOLD) => {
+  if (k <= 0) return;
+  x.save();
+  x.globalAlpha = k;
+  x.strokeStyle = color;
+  x.fillStyle = color;
+  x.lineWidth = 12;
+  x.lineCap = "round";
+  x.shadowColor = color;
+  x.shadowBlur = 24;
+  for (let j = 0; j < 2; j++) {
+    const a0 = t * 1.4 + j * Math.PI, a1 = a0 + Math.PI * 0.75;
+    x.beginPath();
+    x.ellipse(cx, cy, rx, ry, 0, a0, a1);
+    x.stroke();
+    const hx = cx + Math.cos(a1) * rx, hy = cy + Math.sin(a1) * ry;
+    const ta = Math.atan2(Math.cos(a1) * ry, -Math.sin(a1) * rx);
+    at(x, hx, hy, (ta * 180) / Math.PI, 1, 1, () => path(x, "M 0 -22 L 30 0 L 0 22 Z", color));
+  }
+  x.restore();
+};
+/** a soft rising glow column (a "level" without numbers) */
+const level = (x, cx, by, h, k, color = GOLD) => {
+  rect(x, cx - 30, by - h, 60, h, rgba("#0b0e14", 0.35), 30);
+  const hh = h * k;
+  if (hh > 4) {
+    x.save();
+    x.shadowColor = color;
+    x.shadowBlur = 30;
+    rect(x, cx - 30, by - hh, 60, hh, color, 30);
+    x.restore();
+  }
+};
+const jar = (x, cx, cy, icon, glowK = 0) => {
+  if (glowK > 0) glow(x, cx, cy - 80, 200, GOLD, 0.6 * glowK);
+  rect(x, cx - 70, cy - 190, 140, 190, rgba("#dfe9f5", 0.85), 22);
+  rect(x, cx - 60, cy - 216, 120, 30, "#8a6440", 8);
+  icon(x, cx, cy - 70);
+};
+const iPerson = (col) => (x, cx, cy) => { circle(x, cx, cy - 34, 18, C.ink); rect(x, cx - 22, cy - 14, 44, 56, col, 14); };
+const iDog = (col) => (x, cx, cy) => dog(x, { x: cx - 10, y: cy + 40, s: 0.22, rim: null, color: col });
+const padlock = (x, cx, cy, open) => {
+  x.save();
+  x.strokeStyle = "#c9ced6";
+  x.lineWidth = 26;
+  x.beginPath();
+  x.arc(cx + (open > 0 ? 70 * open : 0), cy - 70 - 50 * open, 70, Math.PI, 0);
+  x.lineTo(cx + 70 + 70 * open, cy - 40 * (1 - open));
+  x.stroke();
+  x.restore();
+  rect(x, cx - 120, cy - 60, 240, 190, GOLD, 24);
+  circle(x, cx, cy + 20, 20, "#7a5a1a");
+};
+const gift = (x, cx, cy, s = 1) =>
+  at(x, cx, cy, 0, s, s, () => {
+    rect(x, -170, -160, 340, 240, "#e34a4a", 16);
+    rect(x, -190, -200, 380, 60, "#c93a3a", 12);
+    rect(x, -24, -200, 48, 280, GOLD);
+    ellipse(x, -50, -220, 60, 30, GOLD);
+    ellipse(x, 50, -220, 60, 30, GOLD);
+  });
+const calendar = (x, cx, cy, page) => {
+  rect(x, cx - 160, cy - 180, 320, 300, "#f6efe2", 16);
+  rect(x, cx - 160, cy - 180, 320, 70, RED, 16);
+  for (let i = 0; i < 12; i++) rect(x, cx - 130 + (i % 4) * 68, cy - 90 + Math.floor(i / 4) * 66, 52, 50, i < page ? "#ffe7b5" : "#e6dfd2", 8);
+};
+/** safe end-screen stage: plain, nothing right of x = 1240 */
+const safeStage = (x, fn) =>
   layer(x, {}, (x) => {
-    voidBg(x, "#22304d", 960, 560);
-    glow(x, 960, 500, 560, "#e8a868", 0.12);
-    glow(x, 960, 480, 900, "#fff1d6", 0.55 * flash);
-    if (t > hit)
-      for (let i = 0; i < 18; i++) {
-        const a = rnd(i, 2) * Math.PI * 2;
-        const d = (t - hit) * (120 + rnd(i, 3) * 420);
-        alpha(x, 0.8 * Math.exp(-(t - hit) / 0.7), () => circle(x, 960 + Math.cos(a) * (240 + d), 480 + Math.sin(a) * (140 + d * 0.6), 1.6 + rnd(i, 4) * 1.8, "#ffe7b8"));
-      }
+    x.fillStyle = linGrad(x, 0, 0, 0, H, [[0, "#232d47"], [1, "#171e30"]]);
+    x.fillRect(0, 0, W, H);
+    glow(x, 620, 640, 640, "#ffd9a6", 0.1);
+    fn(x);
   });
-  layer(x, {}, (x) =>
-    at(x, 960, 500, 0, push, push, () => {
-      x.translate(-960, -500);
-      alpha(x, l1, () => text(x, LINE1, 960, 420, { size: 84, track: 0.085, fill: "#fdf2e3", align: "center", glow: ["#ff9a3c", 3, 12, 0.85] }));
-      if (t >= hit) {
-        const size = Math.min(230, 1500 / Math.max(1, PAYOFF.length * 0.62));
-        const lift = (1 - E.out(ramp(t, hit, hit + 0.3))) * 60;
-        const hover = Math.sin(t * 2.4) * 8 * ramp(t, hit + 0.3, hit + 0.8);
-        alpha(x, 0.4 + 0.6 * l2, () => {
-          const g = linGrad(x, 0, 640 - size * 0.76, 0, 650, [[0, "#ffe3a1"], [1, "#f3b552"]]);
-          text(x, PAYOFF, 960, 640 + lift + hover, { size, fill: g, align: "center", stroke: "#3e2410", strokeWidth: 8, glow: ["#ff8a24", 6, 22, 0.95], track: 0.02 });
-        });
-      }
-    }),
-  );
+/** the couch scene: owner sitting on the sofa (x ~ 450), the dog curled against them */
+const couch = (x, t, u, d, o = {}) =>
+  living(x, t, u, d, {
+    set: o.set,
+    cam: o.cam || { cx: 620, cy: 600, s0: 1.35 },
+    dog: null,
+    extra: (x) => {
+      owner(x, { x: 380, y: 850, s: 0.85, pose: SEAT });
+      if (!o.noDog) dog(x, { x: 600, y: 690, s: 0.6, lie: 1, chin: 1, eyes: o.eyes ?? "closed", ear: 0.3, tail: 10, flip: true, rim: WARM });
+      if (o.extra) o.extra(x);
+    },
+  });
+
+// ── video 6 props ───────────────────────────────────────────────────────────────────────────────────────────────
+const BORDER = { color: "#2b2b2f", dark: "#111114", light: "#f4f4f6" }; // a black-and-white herding type
+const HOUND = { color: "#b9824e", dark: "#7a5230", light: "#e6c79c" }; // a lean solitary-hunting type
+/** a ribboned fan on a stand at (cx, floor y) */
+const fan = (x, t, cx, y = 860, s = 1) =>
+  at(x, cx, y, 0, s, s, () => {
+    rect(x, -8, -260, 16, 260, "#7a8494", 6);
+    ellipse(x, 0, 0, 70, 14, "#5d6675");
+    circle(x, 0, -300, 70, "#c9d0db");
+    circle(x, 0, -300, 54, "#e9ecf1");
+    circle(x, 0, -300, 10, "#7a8494");
+    x.save();
+    x.lineCap = "round";
+    ["#e34a4a", GOLD, TEAL, ICE].forEach((cl, i) => {
+      x.strokeStyle = cl;
+      x.lineWidth = 9;
+      x.beginPath();
+      const a = -0.6 + i * 0.4;
+      const bx = Math.cos(a) * 60, by = -300 + Math.sin(a) * 60;
+      x.moveTo(bx, by);
+      for (let k = 1; k <= 8; k++) x.lineTo(bx + k * 22, by + Math.sin(t * 14 + k + i) * 10 + k * 4 * Math.sin(a));
+      x.stroke();
+    });
+    x.restore();
+  });
+/** a bathroom door seen from the hallway side, closed; a light gap at the bottom */
+const bathDoor = (x, cx) => {
+  rect(x, cx - 170, 330, 340, 540, "#f2efe8");
+  rect(x, cx - 150, 350, 300, 520, "#d9cdb8");
+  rect(x, cx - 150, 862, 300, 8, "#fff4d6");
+  circle(x, cx - 120, 620, 12, "#b9a37a");
+};
+const dotLine = (x, x1, y1, x2, y2, u, col = "#ffd9a6") => {
+  x.save();
+  x.strokeStyle = col;
+  x.lineWidth = 7;
+  x.setLineDash([14, 12]);
+  x.lineDashOffset = -u * 50;
+  x.beginPath();
+  x.moveTo(x1, y1);
+  x.lineTo(x2, y2);
+  x.stroke();
+  x.restore();
+};
+const toddler = (x, o = {}) => figure(x, { tone: "hero", hair: "quiff", outfit: { hoodie: "#f4b748", dark: "#d69a30", shade: "#b98428", strings: "#fff" }, y: FLOOR, s: 0.45, rim: WARM, ...o, face: FACELESS });
+const parent = (x, o = {}) => figure(x, { tone: "hero", hair: "bun", outfit: { hoodie: "#c76b8a", dark: "#a85872", shade: "#8e4a61", strings: "#f6efe2" }, rim: WARM, y: FLOOR, s: 0.85, ...o, face: FACELESS });
+const vet = (x, o = {}) => figure(x, { tone: "hero", hair: "bun", outfit: { hoodie: "#f4f6f9", dark: "#d9dee6", shade: "#c2c8d2", strings: "#9fb8e8" }, rim: null, y: FLOOR, s: 0.9, ...o, face: FACELESS });
+const iconPop = (x, u, cx, cy, fn) => { const k = ramp(u, 0, 0.18, E.out); at(x, cx, cy, 0, k, k, fn); };
+const homeRooms = (x, t, u) => {
+  rect(x, 260, 300, 1400, 560, "#2a3550", 12);
+  [560, 960, 1360].forEach((cx, i) => { rect(x, cx - 190, 320, 380, 520, ["#3a4766", "#34405e", "#3a4766"][i], 8); });
+  glow(x, 960, 640, 520, "#ffd9a6", 0.35);
 };
 
-// ── the edit ────────────────────────────────────────────────────────────────────────────────────────────────────
-export const draw = (x, t, frame) => {
+// ── video 8 props ───────────────────────────────────────────────────────────────────────────────────────────────
+const deskSet = (x) => { rect(x, 1060, 640, 560, 26, "#8a6440", 6); rect(x, 1080, 666, 22, 200, "#6b4b2f"); rect(x, 1578, 666, 22, 200, "#6b4b2f"); rect(x, 1250, 520, 220, 120, "#2a3550", 8); rect(x, 1260, 530, 200, 100, "#9fb8e8", 4); };
+/** the owner typing at the desk, the dog beside them; paw: 0..1 raises a paw onto the owner's arm */
+const deskScene = (x, t, u, d, o = {}) => room(x, t, u, d, (x) => { deskSet(x); seated(x, owner, 1240, 860, { flip: false, pose: o.look ? pose({ ...SEAT, armR: [70, 20], armL: [60, 30], tilt: 10 }) : pose({ ...SEAT, armR: [80, 70], armL: [70, 80] }) }); dog(x, { x: 880, y: 860, s: 0.8, rim: WARM, tail: wag(t, 0.6), eyes: o.eyes ?? "dot", look: 0.5, jump: o.paw ?? 0, ear: 0.8 }); if ((o.paw ?? 0) > 0.3) pawPrint(x, 1110, 600, 0.5); if (o.extra) o.extra(x); }, { s0: o.s0 ?? 1.1 });
+const pawPrint = (x, cx, cy, s = 1, col = "#8f5523") => at(x, cx, cy, 0, s, s, () => { ellipse(x, 0, 20, 44, 36, col); [[-44, -30], [-16, -54], [16, -54], [44, -30]].forEach(([px, py]) => ellipse(x, px, py, 16, 20, col)); });
+const eyeIcon = (x, cx, cy, s = 1) => at(x, cx, cy, 0, s, s, () => { ellipse(x, 0, 0, 70, 40, "#f6efe2"); circle(x, 0, 0, 24, "#2a3550"); circle(x, 6, -6, 7, "#ffffff"); });
+const waves = (x, cx, cy, s = 1) => at(x, cx, cy, 0, s, s, () => { x.save(); x.strokeStyle = "#f6efe2"; x.lineWidth = 10; x.lineCap = "round"; for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(-40, 0, 30 + i * 26, -0.7, 0.7); x.stroke(); } x.restore(); });
+const arrowIcon = (x, cx, cy, s = 1) => at(x, cx, cy, 0, s, s, () => { line(x, -60, 0, 40, 0, 14, "#f6efe2"); path(x, "M 30 -30 L 70 0 L 30 30 Z", "#f6efe2"); });
+const treat = (x, cx, cy, s = 1) => at(x, cx, cy, 0, s, s, () => { ellipse(x, 0, 0, 30, 16, "#a5642f"); circle(x, -26, -8, 12, "#a5642f"); circle(x, -26, 8, 12, "#a5642f"); circle(x, 26, -8, 12, "#a5642f"); circle(x, 26, 8, 12, "#a5642f"); });
+const ballToy = (x, cx, cy) => circle(x, cx, cy, 28, "#e34a4a");
+const fourWays = (x, k = 1) => [[waves, "WHINING"], [eyeIcon, "LOOKING"], [arrowIcon, "APPROACHING"], [pawPrint, "PAWING"]].forEach(([fn, lab], i) => { const kk = ramp(k, i * 0.2, i * 0.2 + 0.3, E.out); if (kk <= 0) return; alpha(x, kk, () => { fn(x, 480 + i * 320, 520, 1); text(x, lab, 480 + i * 320, 680, { size: 30, weight: 800, fill: "#f6efe2", align: "center", track: 0.06 }); }); });
+
+// ── the shots (k = the words the shot starts on) ──────────────────────────────────────────────────────────────────
+const SH = [
+  // COLD OPEN
+  /* 1 */ { k: "", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: ramp(u, 2.6, 3.2) }), s: [["thud", 2.8, -22]] },
+  /* 2 */ { k: "you look down", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: 0.6, look: true, eyes: "wide", s0: 1.3 }) },
+  /* 3 */ { k: "and when you go back", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: ramp(u, 1.0, 1.5), s0: 1.2 }), s: [["thud", 1.2, -22]] },
+  /* 4 */ { k: "and somewhere in the back", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: 0.6, look: true, extra: (x) => bubble(x, 1240, 300, 200, 140, ramp(u, 1.4, 2.0), () => text(x, "?", 0, 30, { size: 90, weight: 800, fill: "#2b2f3a", align: "center" })) }), p: [["WHAT DOES IT MEAN?", 600, 240, "what", GOLD]] },
+  /* 5 */ { k: "like and subscribe if", f: (x, t, u, d) => layer(x, { cam: { cx: 960, cy: 540, s: push(u, d, 1.0, 1.06) } }, (x) => { voidBg(x, "#2f3c5e", 960, 600); pup(x, t, { x: 880, y: 960, s: 1.5, jump: 0.35, look: 1, ear: 1, eyes: "happy", mouth: "smile", tail: wag(t), happy: true }); }), p: [["LIKE", 1380, 360, "like", TEAL], ["SUBSCRIBE", 1380, 470, "subscribe", RED]], s: [["signal", 2.0, -18]] },
+  // THE MYTHS
+  /* 6 */ { k: "let's start with what", f: (x, t, u, d) => vd(x, t, u, d, (x) => pawPrint(x, 960, 560, 2.2 * ramp(u, 0.2, 0.6, E.out))), p: [["WHAT YOU'VE READ", 960, 220, "read", TEAL]] },
+  /* 7 */ { k: "love dominance", f: (x, t, u, d) => vd(x, t, u, d, (x) => pawPrint(x, 960, 600, 1.6)), p: [["LOVE?", 560, 300, "love", RED], ["DOMINANCE?", 960, 300, "dominance", RED], ["A SECRET MESSAGE?", 1400, 300, "secret", RED]] },
+  /* 8 */ { k: "the honest answer", f: (x, t, u, d) => vd(x, t, u, d, (x) => { pawPrint(x, 960, 600, 1.6); }), p: [["SIMPLER", 960, 220, "simpler", GOLD], ["THINNER SCIENCE", 960, 860, "thinner", TEAL]] },
+  // JAPAN
+  /* 9 */ { k: "researchers in japan", f: (x, t, u, d) => (u < 1.4 ? mapPin(x, u, d, 139.7, 35.7, 14) : vd(x, t, u, d, (x) => dogRow(x, 20, 960, 520, 20, ramp(u, 1.5, 2.6), 10, 150, 0.32))), p: [["JAPAN", 1180, 360, "japan", GOLD], ["20 DOGS", 960, 220, "20", GOLD]], s: [["ping", 0.3, -16]] },
+  /* 10 */ { k: "they tracked", f: (x, t, u, d) => vd(x, t, u, d, (x) => fourWays(x, ramp(u, 0.6, 4.0))), p: [["FOUR WAYS", 960, 220, "four", GOLD]] },
+  /* 11 */ { k: "when the owner looked", f: (x, t, u, d) => vd(x, t, u, d, (x) => { owner(x, { x: 1240, y: 860, s: 0.85, flip: true }); dog(x, { x: 760, y: 860, s: 0.85, sit: 1, look: 0.8, eyes: "wide", rim: WARM, tail: wag(t, 0.5) }); dotLine(x, 880, 560, 1200, 440, u); waves(x, 960, 420, 0.6); }), p: [["WHINING · LOOKING: LONGER", 960, 200, "longer", GOLD]] },
+  /* 12 */ { k: "the pawing didn't", f: (x, t, u, d) => vd(x, t, u, d, (x) => { pawPrint(x, 960, 540, 1.6); }), p: [["PAWING: NO CHANGE", 960, 220, "pawing", TEAL]] },
+  /* 13 */ { k: "so pawing is one", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: 0.6, look: true }), p: [["A TOOL FOR ATTENTION", 600, 240, "attention", GOLD]] },
+  /* 14 */ { k: "not a message with", f: (x, t, u, d) => vd(x, t, u, d, (x) => { pill(x, "HIDDEN MEANING", 960, 540, 1, { accent: RED, size: 56 }); crossOut(x, 960, 540, 230, ramp(u, 0.6, 1.2)); }) },
+  /* 15 */ { k: "just a move that", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: 0.7, s0: 1.5 }), p: [["HARD TO MISS", 600, 240, "notice", GOLD]] },
+  // ARGENTINA
+  /* 16 */ { k: "now where does", f: (x, t, u, d) => vd(x, t, u, d, (x) => pup(x, t, { x: 900, y: 880, s: 1.1, sit: 1, look: 0.4, ear: 0.9, tail: wag(t, 0.5) })), p: [["WHERE DO THEY LEARN IT?", 960, 220, "learn", GOLD]] },
+  /* 17 */ { k: "researchers in argentina", f: (x, t, u, d) => mapPin(x, u, d, -58.4, -34.6, 9), p: [["ARGENTINA", 1180, 360, "argentina", GOLD]], s: [["ping", 0.3, -16]] },
+  /* 18 */ { k: "when looking got rewarded", f: (x, t, u, d) => room(x, t, u, d, (x) => { owner(x, { x: 1150, y: 860, s: 0.8, flip: true }); dog(x, { x: 820, y: 860, s: 0.8, sit: 1, look: 0.8, eyes: "happy", rim: WARM, tail: wag(t) }); dotLine(x, 920, 600, 1110, 470, u); if (u > 0.8) treat(x, 980, 520 + 100 * ramp(u, 0.8, 1.4), 1); }), p: [["LOOKED LONGER", 960, 200, "longer", GOLD]] },
+  /* 19 */ { k: "when it stopped", f: (x, t, u, d) => room(x, t, u, d, (x) => { owner(x, { x: 1150, y: 860, s: 0.8, flip: true }); dog(x, { x: 820, y: 860, s: 0.8, sit: 1, look: lerp(0.8, -0.3, ramp(u, 0.4, 1.2)), eyes: "dot", rim: WARM, tail: 0 }); }), p: [["LOOKED LESS", 960, 200, "less", TEAL]] },
+  /* 20 */ { k: "and that shift took", f: (x, t, u, d) => vd(x, t, u, d, (x) => { for (let i = 0; i < 3; i++) { const k = ramp(u, 0.4 + i * 0.3, 0.6 + i * 0.3, E.out); if (k > 0) at(x, 760 + i * 200, 560, 0, k, k, () => { circle(x, 0, 0, 60, TEAL); x.save(); x.strokeStyle = "#fff"; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(-24, 0); x.lineTo(-6, 20); x.lineTo(28, -20); x.stroke(); x.restore(); }); } }), p: [["3 TRAINING TRIALS", 960, 220, "three", GOLD]] },
+  /* 21 */ { k: "dogs adjust fast", f: (x, t, u, d) => vd(x, t, u, d, (x) => { dog(x, { x: 700, y: 860, s: 0.85, sit: 1, look: 0.7, eyes: "happy", rim: WARM, tail: wag(t) }); owner(x, { x: 1240, y: 860, s: 0.85, flip: true }); loopArrows(x, t, 980, 560, 380, 220, ramp(u, 0.2, 0.8)); }), p: [["THEY ADJUST FAST", 960, 200, "adjust", GOLD]] },
+  /* 22 */ { k: "and a paw on your arm", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: 0.7, s0: 1.5 }), p: [["HARD TO IGNORE", 600, 240, "ignore", GOLD]], s: [["thud", 0.4, -22]] },
+  // FIVE DOGS
+  /* 23 */ { k: "they also don't", f: (x, t, u, d) => vd(x, t, u, d, (x) => { [BORDER, HOUND, {}].forEach((c, i) => dog(x, { x: 560 + i * 400, y: 820, s: 0.6, jump: 0.4, rim: WARM, tail: wag(t + i), ...c })); }), p: [["NOT THE SAME REASON", 960, 220, "same", TEAL]] },
+  /* 24 */ { k: "in a study of five", f: (x, t, u, d) => vd(x, t, u, d, (x) => { for (let i = 0; i < 5; i++) { const k = ramp(u, 0.3 + i * 0.15, 0.6 + i * 0.15, E.out); if (k > 0) dog(x, { x: 460 + i * 250, y: 820, s: 0.5 * k, jump: 0.5, rim: WARM, tail: wag(t + i) }); } }), p: [["5 DOGS", 760, 220, "five", GOLD], ["JUMPING UP", 1180, 300, "jumped", TEAL]] },
+  /* 25 */ { k: "researchers tested what", f: (x, t, u, d) => vd(x, t, u, d, (x) => { for (let i = 0; i < 5; i++) dog(x, { x: 460 + i * 250, y: 820, s: 0.5, jump: 0.5, rim: WARM, tail: wag(t + i) }); alpha(x, ramp(u, 0.4, 1.0), () => text(x, "?", 960, 480, { size: 140, weight: 800, fill: GOLD, align: "center" })); }), p: [["WHAT KEEPS IT GOING?", 960, 220, "keeping", GOLD]] },
+  /* 26 */ { k: "for four dogs", f: (x, t, u, d) => vd(x, t, u, d, (x) => { for (let i = 0; i < 5; i++) { if (i < 4) { glow(x, 460 + i * 250, 700, 120, GOLD, 0.4); treat(x, 460 + i * 250, 560, 0.8); } dog(x, { x: 460 + i * 250, y: 820, s: 0.5, sit: 1, rim: i < 4 ? WARM : null, eyes: i < 4 ? "happy" : "dot", tail: wag(t + i) }); } }), p: [["4: GETTING SOMETHING", 960, 220, "four", GOLD]] },
+  /* 27 */ { k: "for one it was", f: (x, t, u, d) => vd(x, t, u, d, (x) => { glow(x, 1100, 640, 300, "#ffd9a6", 0.5); owner(x, { x: 1150, y: 860, s: 0.85, flip: true }); dog(x, { x: 860, y: 860, s: 0.75, jump: 0.4, rim: WARM, eyes: "happy", tail: wag(t) }); }), p: [["1: OWNER ATTENTION", 960, 200, "owner", GOLD]] },
+  /* 28 */ { k: "a paw that pays off", f: (x, t, u, d) => vd(x, t, u, d, (x) => { pawPrint(x, 700, 560, 1.2); loopArrows(x, t, 960, 560, 360, 200, 0.9); heart(x, 1220, 560, 0.9, "#e34a4a"); }), p: [["IT COMES BACK", 960, 200, "back", GOLD]] },
+  // STILL FACE (Boston)
+  /* 29 */ { k: "another study shows", f: (x, t, u, d) => vd(x, t, u, d, (x) => { owner(x, { x: 1150, y: 880, s: 0.85, flip: true }); pup(x, t, { x: 860, y: 880, s: 0.8, sit: 1, look: 0.8, ear: 0.9, eyes: "wide", tail: wag(t, 0.5) }); dotLine(x, 950, 560, 1110, 450, u); }), p: [["THEY'RE TRACKING YOU", 960, 200, "tracking", GOLD]] },
+  /* 30 */ { k: "researchers at boston", f: (x, t, u, d) => (u < 1.4 ? mapPin(x, u, d, -71.06, 42.36, 9) : room(x, t, u, d, (x) => { owner(x, { x: 1150, y: 860, s: 0.8, flip: true, pose: u < 3.2 ? pose({ armR: [70, 30] }) : STAND }); if (u < 3.2) bubble(x, 1260, 400, 200, 120, 1, () => heart(x, 0, 6, 0.6, "#e34a4a")); dog(x, { x: 840, y: 860, s: 0.8, sit: 1, look: 0.8, eyes: u < 3.2 ? "happy" : "wide", rim: WARM, tail: u < 3.2 ? wag(t) : 0 }); })), p: [["BOSTON COLLEGE", 1180, 360, "boston", GOLD]], s: [["ping", 0.3, -16]] },
+  /* 31 */ { k: "it's called the still", f: (x, t, u, d) => room(x, t, u, d, (x) => { parent(x, { x: 1150, y: 860, flip: true }); toddler(x, { x: 840, y: 860 }); }), p: [["THE STILL FACE TEST", 960, 200, "still", TEAL]] },
+  /* 32 */ { k: "in the first study", f: (x, t, u, d) => room(x, t, u, d, (x) => { owner(x, { x: 1150, y: 860, s: 0.8, flip: true }); dog(x, { x: 840, y: 860, s: 0.8, sit: 1, look: lerp(0.8, -0.2, ramp(u, 1.4, 2.6)), ear: 0.4, eyes: "sad", rim: WARM, tail: 0 }); }), p: [["20 DOGS", 960, 200, "20", GOLD], ["LOOKED · PAWED · VOCALIZED LESS", 960, 320, "less", TEAL]] },
+  /* 33 */ { k: "your dog isn't just", f: (x, t, u, d) => vd(x, t, u, d, (x) => { glow(x, 1150, 520, 260, "#9fb8e8", 0.35); owner(x, { x: 1150, y: 880, s: 0.85, flip: true }); pup(x, t, { x: 860, y: 880, s: 0.8, sit: 1, look: 0.8, ear: 1, eyes: "wide", tail: wag(t, 0.5) }); dotLine(x, 950, 560, 1110, 450, u); }), p: [["READING YOUR RESPONSE", 960, 200, "reading", GOLD]] },
+  /* 34 */ { k: "in a second study", f: (x, t, u, d) => vd(x, t, u, d, (x) => { glow(x, 660, 560, 220, GOLD, 0.55); at(x, 660, 560, 0, 1.4, 1.4, () => { circle(x, 0, 0, 50, C.ink); rect(x, -12, 40, 24, 70, "#2f6fe0", 8); }); text(x, ">", 960, 600, { size: 150, weight: 800, fill: "#f6efe2", align: "center" }); bubble(x, 1260, 560, 260, 150, 1, () => text(x, "...", 0, 20, { size: 70, weight: 800, fill: "#2b2f3a", align: "center" })); }), p: [["60 DOGS", 960, 220, "60", GOLD], ["CONTACT > WORDS", 960, 860, "physical", GOLD]] },
+  /* 35 */ { k: "that fits with how", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: 0.7, s0: 1.4 }), p: [["IT'S CONTACT", 600, 240, "contact", GOLD]] },
+  // PERSISTENCE
+  /* 36 */ { k: "dogs are also persistent", f: (x, t, u, d) => vd(x, t, u, d, (x) => { for (let i = 0; i < 3; i++) pawPrint(x, 600 + i * 360, 560 + (i % 2) * 40, 0.9); }), p: [["PERSISTENT", 960, 220, "persistent", GOLD]] },
+  /* 37 */ { k: "in a study of 24", f: (x, t, u, d) => room(x, t, u, d, (x) => { rect(x, 1300, 740, 180, 120, "#b98a55", 10); ballToy(x, 1420, 700); owner(x, { x: 700, y: 860, s: 0.8 }); dog(x, { x: 1000, y: 860, s: 0.8, look: 0.3, ear: 0.9, eyes: "wide", rim: WARM, tail: wag(t, 0.6) }); dotLine(x, 1100, 620, 1360, 720, u); }), p: [["24 DOGS", 960, 200, "24", GOLD], ["WHERE'S THE TOY?", 960, 320, "toy", TEAL]] },
+  /* 38 */ { k: "when the owner handed", f: (x, t, u, d) => room(x, t, u, d, (x) => { rect(x, 1300, 740, 180, 120, "#b98a55", 10); owner(x, { x: 760, y: 860, s: 0.8, pose: pose({ armR: [70, 10] }) }); rect(x, 860, 560, 60, 40, "#3a7bd5", 8); dog(x, { x: 1000, y: 860, s: 0.8, look: 0.3, ear: 0.9, eyes: "wide", rim: WARM, tail: wag(t, 0.6), flip: Math.floor(u / 0.8) % 2 === 1 }); }), p: [["SAME SIGNALS AGAIN", 960, 200, "persisted", GOLD], ["NO NEW ONES", 960, 320, "invent", TEAL]] },
+  /* 39 */ { k: "if a paw gets ignored", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: Math.floor(u / 1.0) % 2 ? 0.7 : 0.1 }), p: [["IT COMES BACK", 600, 240, "back", GOLD]], s: [["thud", 1.0, -22], ["thud", 3.0, -22]] },
+  /* 40 */ { k: "you feel it", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: 0.6, look: true, eyes: "happy", s0: 1.3 }), p: [["THE CONVERSATION STARTS", 600, 240, "conversation", GOLD]] },
+  // LIMITS
+  /* 41 */ { k: "so what can't the", f: (x, t, u, d) => vd(x, t, u, d, () => {}), p: [["WHAT SCIENCE CAN'T SAY", 960, 520, "science", TEAL]] },
+  /* 42 */ { k: "it can't tell you", f: (x, t, u, d) => vd(x, t, u, d, (x) => { pawPrint(x, 640, 560, 1.2); text(x, "ARM", 640, 720, { size: 40, weight: 800, fill: "#f6efe2", align: "center" }); text(x, "≠", 960, 600, { size: 140, weight: 800, fill: "#f6efe2", align: "center" }); pawPrint(x, 1280, 560, 1.2); text(x, "LEG", 1280, 720, { size: 40, weight: 800, fill: "#f6efe2", align: "center" }); crossOut(x, 960, 560, 420, ramp(u, 2.4, 3.0)); }), p: [["NO STUDY SHOWS THIS", 960, 220, "study", RED]] },
+  /* 43 */ { k: "anything beyond", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: 0.6, s0: 1.3 }), p: [["\"I'D LIKE SOME CONTACT\"", 600, 240, "contact", GOLD], ["THE REST IS A GUESS", 600, 340, "guess", TEAL]] },
+  /* 44 */ { k: "if the pawing is new", f: (x, t, u, d) => room(x, t, u, d, (x) => { vet(x, { x: 1150, y: 860, flip: true, pose: pose({ armR: [60, 20] }) }); rect(x, 1040, 560, 70, 90, "#8a6440", 6); rect(x, 1048, 570, 54, 72, "#f6efe2", 4); dog(x, { x: 800, y: 860, s: 0.8, sit: 1, rim: WARM, eyes: "dot", tail: 10 }); owner(x, { x: 560, y: 860, s: 0.8 }); }), p: [["NEW OR CONSTANT? ASK YOUR VET", 960, 200, "vet", TEAL]] },
+  // CLOSE
+  /* 45 */ { k: "so when your dog puts", f: (x, t, u, d) => deskScene(x, t, u, d, { paw: 0.7, look: true, eyes: "happy" }), p: [["A LEARNED WAY TO ASK", 600, 240, "learned", GOLD]] },
+  /* 46 */ { k: "not a secret code", f: (x, t, u, d) => vd(x, t, u, d, (x) => { pill(x, "SECRET CODE", 960, 540, 1, { accent: RED, size: 56 }); crossOut(x, 960, 540, 220, ramp(u, 0.3, 0.9)); }), p: [["IT HAS WORKED BEFORE", 960, 820, "worked", GOLD]] },
+  // ── from here the right third (x > 1280) stays empty: YouTube end-screen area ──
+  /* 47 */ { k: "and you're the one", f: (x, t, u, d) => safeStage(x, (x) => { rect(x, 0, FLOOR, 1240, 12, rgba("#f6efe2", 0.2), 6); glow(x, 620, 620, 380, "#ffd9a6", 0.4); owner(x, { x: 860, y: FLOOR, s: 0.9, flip: true, pose: KNEEL }); dog(x, { x: 600, y: FLOOR, s: 0.8, jump: 0.35, eyes: "happy", tail: wag(t), rim: WARM }); }), p: [["YOU'RE THE ONE THEY ASK", 620, 220, "one", GOLD]], s: [["chime", 0.6, -20]] },
+  /* 48 */ { k: "like and subscribe so", f: (x, t, u, d) => safeStage(x, (x) => { rect(x, 0, FLOOR, 1240, 12, rgba("#f6efe2", 0.25), 6); dog(x, { x: 470, y: 960, s: 1.3, sit: 1, look: 1, ear: 1, eyes: "happy", mouth: "smile", tail: wag(t), rim: WARM }); const k = ramp(u, 2.9, 3.3, E.out); alpha(x, k, () => { line(x, 980, 680, 980 + 200 * k, 680, 12, "#f6efe2"); path(x, "M 1180 650 L 1240 680 L 1180 710 Z", "#f6efe2"); }); }), p: [["LIKE", 900, 380, "like", TEAL], ["SUBSCRIBE", 900, 490, "subscribe", RED], ["WATCH NEXT", 1000, 600, "tap", GOLD]], s: [["signal", 3.1, -18]] },
+];
+
+// ── timing: each shot starts just before its words ─────────────────────────────────────────────────────────────
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9%']/g, "");
+const findPhrase = (ph, from) => {
+  const ws = ph.split(/\s+/).map(norm).filter(Boolean);
+  for (let i = from; i < WORDS.length; i++) {
+    let ok = true;
+    for (let k = 0; k < ws.length; k++) if (!WORDS[i + k] || norm(WORDS[i + k][0]) !== ws[k]) { ok = false; break; }
+    if (ok) return i;
+  }
+  throw new Error(`shot words not found after word ${from}: "${ph}"`);
+};
+let _wi = 0;
+export const T = SH.map((s, i) => {
+  if (i === 0) return 0;
+  _wi = findPhrase(s.k, _wi);
+  return +Math.max(0, WORDS[_wi][1] - 0.08).toFixed(2);
+});
+// ── timing ──────────────────────────────────────────────────────────────────────────────────────────────────────
+const END = SECONDS;
+const wordTime = (i, key) => {
+  const a = T[i], b = i + 1 < T.length ? T[i + 1] : END;
+  const w = WORDS.find(([s, wt]) => wt >= a - 0.05 && wt < b && s.startsWith(key));
+  return w ? Math.max(0, w[1] - a) : 0.3;
+};
+const PILLS = SH.map((s, i) => (s.p || []).map(([str, px, py, at, acc]) => ({ str, px, py, at: typeof at === "number" ? at : wordTime(i, at), acc })));
+const TAGS = ["tag-d", "tag-fs", "tag-a"];
+export const CUES = [];
+SH.forEach((s, i) => {
+  PILLS[i].forEach((p, j) => CUES.push({ n: TAGS[(i + j) % 3], t: +(T[i] + p.at).toFixed(3), g: -10 }));
+  (s.s || []).forEach(([n, at, g, dur]) => CUES.push(dur ? { n, t: +(T[i] + at).toFixed(3), g, d: dur } : { n, t: +(T[i] + at).toFixed(3), g }));
+});
+export const S = Object.fromEntries(T.map((v, i) => [`s${i + 1}`, v]));
+const shotAt = (t) => {
+  let lo = 0, hi = T.length - 1;
+  while (lo < hi) {
+    const m = (lo + hi + 1) >> 1;
+    if (T[m] <= t) lo = m;
+    else hi = m - 1;
+  }
+  return lo;
+};
+export const draw = (x, t, frame, o = {}) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.fillStyle = "#000";
   x.fillRect(0, 0, W, H);
-  if (t < S.photo) openShot(x, t);
-  else if (t < S.title) photoShot(x, t);
-  else titleShot(x, t);
+  const i = shotAt(t);
+  const u = t - T[i];
+  const d = (i + 1 < T.length ? T[i + 1] : END) - T[i];
+  SH[i].f(x, t, u, d);
+  if (!o.noPills) layer(x, {}, (x) => PILLS[i].forEach((p) => pill(x, p.str, p.px, p.py, ramp(u, p.at, p.at + 0.25, E.out), { accent: p.acc, size: 34, ...(p.str === "SUBSCRIBE" ? { bg: "#7a1d24" } : {}) })));
   finish(x, frame, 0.55, 0.035);
-  // photo credits, small, in the letterbox bar (after finish)
-  if (t >= S.photo && t < S.title) credit(x, "Photo: <author> · <source> (<licence>)");
-  const out = ramp(t, SECONDS - 0.5, SECONDS);
-  if (out > 0) alpha(x, out, () => rect(x, 0, 0, W, H, "#000"));
+  const fin = ramp(t, END - 1.2, END - 0.2);
+  const open = 1 - ramp(t, 0, 0.4);
+  if (!o.noFade && (fin > 0 || open > 0)) alpha(x, Math.max(fin, open), () => rect(x, 0, 0, W, H, "#000"));
 };

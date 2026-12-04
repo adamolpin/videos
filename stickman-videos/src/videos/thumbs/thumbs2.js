@@ -2,11 +2,11 @@
 // filling ~40–60 % of the frame; a red arrow or circle on the key detail; 3–6 words with one keyword in a red box;
 // the bottom-right corner (YouTube's timestamp) kept clear. Human figures are faceless.
 // Frames: 0 = V1 leave · 1 = V2 walks · 2 = V3 talk · 3 = V4 bed · 4 = V5 favorite. Drawn at 1920×1080.
-import { STAND, figure, glow, rect } from "../../stickman/kit.js";
+import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
 
 export const FPS = 24;
-export const FRAMES = 6;
+export const FRAMES = 7;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -274,7 +274,28 @@ const V6 = (x) => {
   headline(x, [[["WHY"], ["DO"], ["THEY"]], [["FOLLOW", true], ["YOU?"]]], 70, 190, 140);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6];
+const V7 = (x) => {
+  // WHY DO DOGS [LICK] YOU? — the dog licking a faceless owner's hand, a red ring on the tongue
+  sky(x, "#fff6e6", "#ffe4c4");
+  sun(x, 1100, 460, 700);
+  rect(x, 0, 960, 1920, 120, "#e9c294");
+  // the owner's arm from the right edge, hand reaching down
+  x.save();
+  x.strokeStyle = "#2f6fe0";
+  x.lineWidth = 90;
+  x.lineCap = "round";
+  x.beginPath();
+  x.moveTo(2000, 420);
+  x.lineTo(1330, 630);
+  x.stroke();
+  x.restore();
+  circle(x, 1265, 655, 58, C.ink);
+  dog(x, { x: 560, y: 1320, s: 2.4, sit: 1, rim: WARM, eyes: "closed", ear: 0.8, head: -8, look: 0.3, mouth: "lick", tail: 50 });
+  ring(x, 1160, 655, 150, 105, -0.15);
+  headline(x, [[["WHY"], ["DO"], ["DOGS"]], [["LICK", true], ["YOU?"]]], 70, 190, 140);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
