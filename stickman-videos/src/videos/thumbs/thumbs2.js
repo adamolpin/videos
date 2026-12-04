@@ -6,7 +6,7 @@ import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
 
 export const FPS = 24;
-export const FRAMES = 7;
+export const FRAMES = 9;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -295,7 +295,48 @@ const V7 = (x) => {
   headline(x, [[["WHY"], ["DO"], ["DOGS"]], [["LICK", true], ["YOU?"]]], 70, 190, 140);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7];
+const V8 = (x) => {
+  // WHAT DOES THE [PAW] MEAN? — the dog's paw on a faceless owner's arm, a red ring on the paw
+  sky(x, "#eef6ff", "#d9ebfb");
+  sun(x, 1200, 420, 700, "#ffffff");
+  rect(x, 0, 960, 1920, 120, "#c9b08f");
+  rect(x, 1080, 920, 840, 40, "#8a6440", 8);
+  dog(x, { x: 640, y: 1330, s: 2.3, jump: 0.55, rim: WARM, eyes: "wide", ear: 0.9, look: 0.4, tail: 40 });
+  x.save();
+  x.strokeStyle = "#2f6fe0";
+  x.lineWidth = 96;
+  x.lineCap = "round";
+  x.beginPath();
+  x.moveTo(2000, 860);
+  x.lineTo(PAW_X + 60, 870);
+  x.stroke();
+  x.restore();
+  circle(x, PAW_X + 20, 870, 56, C.ink);
+  ring(x, PAW_X - 30, 860, 130, 105, -0.1);
+  headline(x, [[["WHAT"], ["DOES"], ["THE"]], [["PAW", true], ["MEAN?"]]], 70, 190, 140);
+};
+const PAW_X = 960;
+const V9 = (x) => {
+  // 5 THINGS DOGS [LOVE] — a happy dog leaning into a faceless hand, a red arrow on the hand
+  sky(x, "#fff3e6", "#ffdcc0");
+  sun(x, 1150, 460, 720);
+  rect(x, 0, 960, 1920, 120, "#e3b98a");
+  dog(x, { x: 640, y: 1330, s: 2.5, sit: 1, rim: WARM, eyes: "closed", mouth: "smile", ear: 0.3, head: -6, look: 0.2, tail: 60 });
+  x.save();
+  x.strokeStyle = "#2f6fe0";
+  x.lineWidth = 96;
+  x.lineCap = "round";
+  x.beginPath();
+  x.moveTo(2000, 60);
+  x.lineTo(1090, 330);
+  x.stroke();
+  x.restore();
+  circle(x, 1010, 365, 62, C.ink);
+  arrow(x, 1520, 760, 1090, 450, 0.2);
+  headline(x, [[["5"], ["THINGS"], ["DOGS"]], [["LOVE", true]]], 70, 190, 150);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
