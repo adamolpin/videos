@@ -38,4 +38,5 @@ export { SOUND as DogFollows } from "./videos/dog-follows/DogFollows";
 export { SOUND as DogLicks } from "./videos/dog-licks/DogLicks";
 export { SOUND as DogPaw } from "./videos/dog-paw/DogPaw";
 export { SOUND as DogFiveThings } from "./videos/dog-five-things/DogFiveThings";
+export { SOUND as DogStare } from "./videos/dog-stare/DogStare";
 // @videos-soundtracks

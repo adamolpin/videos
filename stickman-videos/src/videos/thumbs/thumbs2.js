@@ -6,7 +6,7 @@ import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
 
 export const FPS = 24;
-export const FRAMES = 9;
+export const FRAMES = 11;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -336,7 +336,53 @@ const V9 = (x) => {
   headline(x, [[["5"], ["THINGS"], ["DOGS"]], [["LOVE", true]]], 70, 190, 150);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9];
+/** a front-facing version of the channel dog's head (same colours), for the stare and head-tilt thumbnails */
+const frontDog = (x, cx, cy, s, tilt = 0, o = {}) => {
+  x.save();
+  x.translate(cx, cy);
+  x.rotate((tilt * Math.PI) / 180);
+  x.scale(s, s);
+  const B = "#c8843c", D = "#8f5523", L = "#e9b878";
+  // neck and collar
+  x.fillStyle = B; x.beginPath(); x.ellipse(0, 260, 170, 160, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#d23b45"; x.beginPath(); x.ellipse(0, 190, 150, 30, 0, 0, Math.PI * 2); x.fill();
+  // rim light
+  x.fillStyle = "#ffd9a6"; x.beginPath(); x.ellipse(6, -6, 238, 218, 0, 0, Math.PI * 2); x.fill();
+  // ears (floppy)
+  x.fillStyle = D;
+  x.beginPath(); x.ellipse(-200, 10, 70, 150, 0.25, 0, Math.PI * 2); x.fill();
+  x.beginPath(); x.ellipse(200, 10, 70, 150, -0.25, 0, Math.PI * 2); x.fill();
+  // head
+  x.fillStyle = B; x.beginPath(); x.ellipse(0, 0, 230, 210, 0, 0, Math.PI * 2); x.fill();
+  // muzzle
+  x.fillStyle = L; x.beginPath(); x.ellipse(0, 100, 120, 90, 0, 0, Math.PI * 2); x.fill();
+  // eyes
+  [-80, 80].forEach((ex) => { x.fillStyle = "#1a1210"; x.beginPath(); x.arc(ex, -30, 30, 0, Math.PI * 2); x.fill(); x.fillStyle = "#f4ecd8"; x.beginPath(); x.arc(ex + 9, -41, 10, 0, Math.PI * 2); x.fill(); });
+  // brows (raised for the stare)
+  if (o.brows) { x.strokeStyle = D; x.lineWidth = 12; x.lineCap = "round"; [-80, 80].forEach((ex) => { x.beginPath(); x.moveTo(ex - 34, -86 - (ex < 0 ? 0 : 10)); x.quadraticCurveTo(ex, -104, ex + 34, -86 - (ex < 0 ? 10 : 0)); x.stroke(); }); }
+  // nose and mouth
+  x.fillStyle = "#1a1210"; x.beginPath(); x.ellipse(0, 62, 40, 28, 0, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = "#3a1d12"; x.lineWidth = 7; x.beginPath(); x.moveTo(0, 90); x.lineTo(0, 120); x.moveTo(-40, 132); x.quadraticCurveTo(0, 150, 40, 132); x.stroke();
+  x.restore();
+};
+const V10 = (x) => {
+  // WHY DOES YOUR DOG [STARE]? — the dog looking straight at you, a red ring on the eyes
+  sky(x, "#eaf4ff", "#d6e8fa");
+  sun(x, 1200, 480, 720, "#ffffff");
+  frontDog(x, 1250, 640, 1.5, 0, { brows: true });
+  ring(x, 1250, 595, 250, 100, 0);
+  headline(x, [[["WHY"], ["DOES"]], [["YOUR"], ["DOG"]], [["STARE?", true]]], 70, 200, 140);
+};
+const V11 = (x) => {
+  // WHY DO DOGS [TILT]? — the dog mid head tilt, a red arrow at the ear
+  sky(x, "#fff4e4", "#ffdfbf");
+  sun(x, 1200, 460, 720);
+  frontDog(x, 1250, 650, 1.5, -22);
+  arrow(x, 1760, 860, 1610, 660, -0.2);
+  headline(x, [[["WHY"], ["DO"], ["DOGS"]], [["TILT?", true]]], 70, 210, 150);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
