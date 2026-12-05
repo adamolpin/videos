@@ -400,8 +400,8 @@ const V12 = (x) => {
   x.moveTo(140, 760);
   x.quadraticCurveTo(170, 600, 420, 610);
   x.quadraticCurveTo(700, 620, 900, 590);
-  x.quadraticCurveTo(1150, 470, 1420, 520);
-  x.quadraticCurveTo(1700, 560, 1960, 540);
+  x.quadraticCurveTo(1180, 390, 1480, 430);
+  x.quadraticCurveTo(1720, 470, 1960, 470);
   x.lineTo(1960, 780);
   x.lineTo(140, 780);
   x.closePath();
@@ -418,7 +418,7 @@ const V12 = (x) => {
   rect(x, 120, 740, 1840, 60, "#93b5df", 26);
   floorShadow(x, 1000, 925, 520);
   dog(x, { x: 1060, y: 925, s: 2.3, lie: 1, rim: WARM, eyes: "closed", ear: 0.3, tail: 10, chin: 1, flip: true });
-  arrow(x, 560, 440, 900, 690, 0.18);
+  arrow(x, 820, 420, 1010, 605, 0.14);
   headline(x, [[["IT'S"], ["NOT"], ["JUST"]], [["WARMTH", true]]], 70, 200, 140);
 };
 
