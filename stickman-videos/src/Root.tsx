@@ -20,6 +20,7 @@ import * as V_dog_licks from "./videos/dog-licks/DogLicks";
 import * as V_dog_paw from "./videos/dog-paw/DogPaw";
 import * as V_dog_five_things from "./videos/dog-five-things/DogFiveThings";
 import * as V_dog_stare from "./videos/dog-stare/DogStare";
+import * as V_dog_tilt from "./videos/dog-tilt/DogTilt";
 // @videos-imports
 
 export const RemotionRoot: React.FC = () => (
@@ -45,6 +46,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="DogPaw" component={V_dog_paw.DogPaw} durationInFrames={V_dog_paw.FRAMES} fps={V_dog_paw.FPS} width={V_dog_paw.WIDTH} height={V_dog_paw.HEIGHT} />
       <Composition id="DogFiveThings" component={V_dog_five_things.DogFiveThings} durationInFrames={V_dog_five_things.FRAMES} fps={V_dog_five_things.FPS} width={V_dog_five_things.WIDTH} height={V_dog_five_things.HEIGHT} />
       <Composition id="DogStare" component={V_dog_stare.DogStare} durationInFrames={V_dog_stare.FRAMES} fps={V_dog_stare.FPS} width={V_dog_stare.WIDTH} height={V_dog_stare.HEIGHT} />
+      <Composition id="DogTilt" component={V_dog_tilt.DogTilt} durationInFrames={V_dog_tilt.FRAMES} fps={V_dog_tilt.FPS} width={V_dog_tilt.WIDTH} height={V_dog_tilt.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>
     <Folder name="Shorts">

@@ -16,6 +16,7 @@ import * as V6 from "../dog-follows/dog-follows.js";
 import * as V7 from "../dog-licks/dog-licks.js";
 import * as V8 from "../dog-paw/dog-paw.js";
 import * as V9 from "../dog-five-things/dog-five-things.js";
+import * as V10 from "../dog-stare/dog-stare.js";
 import { T as T1 } from "../dog-leave-house/times.js";
 import { T as T2 } from "../dog-walks/times.js";
 import { T as T3 } from "../dog-talk/times.js";
@@ -31,6 +32,7 @@ import { WORDS as W6 } from "../dog-follows/words.js";
 import { WORDS as W7 } from "../dog-licks/words.js";
 import { WORDS as W8 } from "../dog-paw/words.js";
 import { WORDS as W9 } from "../dog-five-things/words.js";
+import { WORDS as W10 } from "../dog-stare/words.js";
 
 export const FPS = 24;
 export const WIDTH = 1080;
@@ -47,6 +49,7 @@ const SRC = {
   "dog-licks": { mod: V7, T: V7.T, WORDS: W7, title: "What Does It Actually Mean When Your Dog Licks You?" },
   "dog-paw": { mod: V8, T: V8.T, WORDS: W8, title: "What Does It Actually Mean When Your Dog Puts a Paw on You?" },
   "dog-five-things": { mod: V9, T: V9.T, WORDS: W9, title: "5 Things Dogs Love That Owners Rarely Do" },
+  "dog-stare": { mod: V10, T: V10.T, WORDS: W10, title: "What Does It Actually Mean When Your Dog Stares at You?" },
 };
 
 // id · source · part number · voice window [s0, s1) in the source's seconds
@@ -78,6 +81,9 @@ export const SHORTS = [
   { id: "ShortFive1", slug: "dog-five-things", n: 1, s0: 28.42, s1: 65.84, hook: "DOGS PICKED PETTING OVER PRAISE" },
   { id: "ShortFive2", slug: "dog-five-things", n: 2, s0: 65.84, s1: 110.42, hook: "JUST SIT THERE. IT COUNTS." },
   { id: "ShortFive3", slug: "dog-five-things", n: 3, s0: 136.74, s1: 181.9, hook: "LET THEM FIGURE IT OUT" },
+  { id: "ShortStare1", slug: "dog-stare", n: 1, s0: 33.35, s1: 70.04, hook: "WOLVES DIDN'T LOOK BACK. DOGS DID." },
+  { id: "ShortStare2", slug: "dog-stare", n: 2, s0: 70.04, s1: 102.2, hook: "THEY STARE MORE WHEN YOU'RE WATCHING" },
+  { id: "ShortStare3", slug: "dog-stare", n: 3, s0: 102.2, s1: 146.89, hook: "ARE PUPPY EYES A MESSAGE?" },
 ].map((s) => ({ ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0, seconds: +(s.s1 - s.s0 + CARD).toFixed(3) }));
 
 // caption spellings where the word list (lower case, no punctuation) needs help; keyed "slug:index"
@@ -315,7 +321,9 @@ export const makeDraw = (sh) => (x, t, frame) => {
     const hk = ramp(t, 0.05, 0.35, E.out);
     x.save();
     x.font = '800 54px "Open Sans"';
-    const tw = x.measureText(sh.hook).width;
+    const tw0 = x.measureText(sh.hook).width;
+    const hs = Math.min(54, (54 * 940) / tw0); // long hooks shrink to stay inside the frame
+    const tw = (tw0 * hs) / 54;
     x.restore();
     alpha(x, hk, () => {
       x.save();
@@ -323,9 +331,9 @@ export const makeDraw = (sh) => (x, t, frame) => {
       x.scale(0.9 + 0.1 * hk, 0.9 + 0.1 * hk);
       x.fillStyle = RED;
       x.beginPath();
-      x.roundRect(-tw / 2 - 34, -52, tw + 68, 100, 22);
+      x.roundRect(-tw / 2 - 34, -hs * 0.96, tw + 68, hs * 1.85, 22);
       x.fill();
-      text(x, sh.hook, 0, 20, { size: 54, fill: "#ffffff", align: "center" });
+      text(x, sh.hook, 0, hs * 0.37, { size: hs, fill: "#ffffff", align: "center" });
       x.restore();
     });
   }
