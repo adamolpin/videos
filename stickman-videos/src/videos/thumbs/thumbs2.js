@@ -6,7 +6,7 @@ import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
 
 export const FPS = 24;
-export const FRAMES = 11;
+export const FRAMES = 12;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -382,7 +382,47 @@ const V11 = (x) => {
   headline(x, [[["WHY"], ["DO"], ["DOGS"]], [["TILT?", true]]], 70, 210, 150);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11];
+const V12 = (x) => {
+  // IT'S NOT JUST [WARMTH] — a bright bedroom; one sleeper (legs and hip under the duvet, no face); the dog pressed
+  // along their legs, asleep; a red arrow on the contact
+  sky(x, "#fbf5ea", "#f1e6d3");
+  rect(x, 1380, 70, 420, 340, "#ffffff", 16);
+  rect(x, 1400, 90, 380, 300, "#dff0ff", 8);
+  rect(x, 1586, 90, 8, 300, "#ffffff");
+  glow(x, 1590, 240, 640, "#fff8e6", 0.7);
+  // the mattress and the floor
+  rect(x, 0, 1000, 1920, 80, "#d9b58e");
+  rect(x, -40, 640, 2000, 380, "#ffffff", 30);
+  // the sleeper's legs and hip under the duvet (head off frame right), knees toward the left
+  x.save();
+  x.fillStyle = "#a9c6ea";
+  x.beginPath();
+  x.moveTo(140, 760);
+  x.quadraticCurveTo(170, 600, 420, 610);
+  x.quadraticCurveTo(700, 620, 900, 590);
+  x.quadraticCurveTo(1150, 470, 1420, 520);
+  x.quadraticCurveTo(1700, 560, 1960, 540);
+  x.lineTo(1960, 780);
+  x.lineTo(140, 780);
+  x.closePath();
+  x.fill();
+  x.strokeStyle = "rgba(255,255,255,0.55)";
+  x.lineWidth = 10;
+  x.lineCap = "round";
+  x.beginPath();
+  x.moveTo(380, 660);
+  x.quadraticCurveTo(800, 640, 1100, 560);
+  x.stroke();
+  x.restore();
+  // the duvet's front edge over the mattress
+  rect(x, 120, 740, 1840, 60, "#93b5df", 26);
+  floorShadow(x, 1000, 925, 520);
+  dog(x, { x: 1060, y: 925, s: 2.3, lie: 1, rim: WARM, eyes: "closed", ear: 0.3, tail: 10, chin: 1, flip: true });
+  arrow(x, 560, 440, 900, 690, 0.18);
+  headline(x, [[["IT'S"], ["NOT"], ["JUST"]], [["WARMTH", true]]], 70, 200, 140);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);

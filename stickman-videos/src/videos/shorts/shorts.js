@@ -18,6 +18,7 @@ import * as V8 from "../dog-paw/dog-paw.js";
 import * as V9 from "../dog-five-things/dog-five-things.js";
 import * as V10 from "../dog-stare/dog-stare.js";
 import * as V11 from "../dog-tilt/dog-tilt.js";
+import * as V12 from "../dog-sleep/dog-sleep.js";
 import { T as T1 } from "../dog-leave-house/times.js";
 import { T as T2 } from "../dog-walks/times.js";
 import { T as T3 } from "../dog-talk/times.js";
@@ -35,6 +36,7 @@ import { WORDS as W8 } from "../dog-paw/words.js";
 import { WORDS as W9 } from "../dog-five-things/words.js";
 import { WORDS as W10 } from "../dog-stare/words.js";
 import { WORDS as W11 } from "../dog-tilt/words.js";
+import { WORDS as W12 } from "../dog-sleep/words.js";
 
 export const FPS = 24;
 export const WIDTH = 1080;
@@ -53,6 +55,7 @@ const SRC = {
   "dog-five-things": { mod: V9, T: V9.T, WORDS: W9, title: "5 Things Dogs Love That Owners Rarely Do" },
   "dog-stare": { mod: V10, T: V10.T, WORDS: W10, title: "What Does It Actually Mean When Your Dog Stares at You?" },
   "dog-tilt": { mod: V11, T: V11.T, WORDS: W11, title: "What Does It Actually Mean When Your Dog Tilts Their Head?" },
+  "dog-sleep": { mod: V12, T: V12.T, WORDS: W12, title: "Psychology of Dogs That Sleep With You" },
 };
 
 // id · source · part number · voice window [s0, s1) in the source's seconds
@@ -90,10 +93,19 @@ export const SHORTS = [
   { id: "ShortTilt1", slug: "dog-tilt", n: 1, s0: 34.76, s1: 86.1, hook: "TILTS GO WITH KNOWING THE WORD" },
   { id: "ShortTilt2", slug: "dog-tilt", n: 2, s0: 86.1, s1: 123.74, hook: "EVERY DOG HAS A FAVORITE SIDE" },
   { id: "ShortTilt3", slug: "dog-tilt", n: 3, s0: 145.22, s1: 178.4, hook: "A TILT THAT WON'T GO AWAY" },
-].map((s) => ({ ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0, seconds: +(s.s1 - s.s0 + CARD).toFixed(3) }));
+  // video 12: Short 1 drops one stretch of the source (cut: [from, to)) — the "more specific" line and the like/subscribe ask
+  { id: "ShortSleep1", slug: "dog-sleep", n: 1, s0: 0.03, s1: 54.84, cut: [7.74, 15.04], hook: "IT'S NOT JUST WARMTH" },
+  { id: "ShortSleep2", slug: "dog-sleep", n: 2, s0: 75.06, s1: 109.36, hook: "THE BOND SHOWS IN THEIR SLEEP" },
+  { id: "ShortSleep3", slug: "dog-sleep", n: 3, s0: 154.5, s1: 191.96, hook: "NOT ALL CLOSENESS MEANS CALM" },
+].map((s) => { const gap = s.cut ? s.cut[1] - s.cut[0] : 0; return { ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0 - gap, seconds: +(s.s1 - s.s0 - gap + CARD).toFixed(3) }; });
+// source time ↔ Short time, across an optional cut
+const gapOf = (sh) => (sh.cut ? sh.cut[1] - sh.cut[0] : 0);
+export const toSrc = (sh, t) => sh.s0 + t + (sh.cut && sh.s0 + t >= sh.cut[0] ? gapOf(sh) : 0);
+const inWin = (sh, st) => st >= sh.s0 - 0.05 && st < sh.s1 && !(sh.cut && st >= sh.cut[0] - 0.05 && st < sh.cut[1] - 0.05);
+const toShort = (sh, st) => (sh.cut && st >= sh.cut[0] - 0.05 ? (st < sh.cut[1] - 0.05 ? sh.cut[0] : st - gapOf(sh)) : st) - sh.s0;
 
 // caption spellings where the word list (lower case, no punctuation) needs help; keyed "slug:index"
-const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": "", "dog-tilt:185": "43%", "dog-tilt:186": ""};
+const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": "", "dog-tilt:185": "43%", "dog-tilt:186": "", "dog-sleep:191": "problem-solving", "dog-sleep:192": "", "dog-sleep:245": "eötvös", "dog-sleep:246": "loránd", "dog-sleep:281": "non-REM", "dog-sleep:282": ""};
 
 // ── the scene window ─────────────────────────────────────────────────────────────────────────────────────────────
 const BAR = 62; // the source's letterbox
@@ -174,7 +186,7 @@ const chunksOf = (sh) => {
   const { WORDS } = SRC[sh.slug];
   const ws = [];
   WORDS.forEach(([w, t], j) => {
-    if (t >= sh.s0 - 0.05 && t < sh.s1 && FIX[`${sh.slug}:${j}`] !== "") ws.push({ w: (FIX[`${sh.slug}:${j}`] ?? w).toUpperCase(), t: t - sh.s0, next: j + 1 < WORDS.length ? WORDS[j + 1][1] - sh.s0 : sh.voice });
+    if (inWin(sh, t) && FIX[`${sh.slug}:${j}`] !== "") ws.push({ w: (FIX[`${sh.slug}:${j}`] ?? w).toUpperCase(), t: Math.max(0, toShort(sh, t)), next: j + 1 < WORDS.length ? toShort(sh, WORDS[j + 1][1]) : sh.voice });
   });
   return ws;
 };
@@ -289,9 +301,10 @@ export const makeDraw = (sh) => (x, t, frame) => {
     if (fadeIn > 0) alpha(x, fadeIn, () => rect(x, 0, 0, 1080, 1920, "#000"));
     return;
   }
-  const st = sh.s0 + t;
+  const st = toSrc(sh, t);
   const i = shotAt(T, st);
-  const a = Math.max(T[i], sh.s0), b = Math.min(i + 1 < T.length ? T[i + 1] : 1e9, sh.s1);
+  const after = sh.cut && st >= sh.cut[1];
+  const a = Math.max(T[i], after ? sh.cut[1] : sh.s0), b = Math.min(i + 1 < T.length ? T[i + 1] : 1e9, sh.cut && !after ? sh.cut[0] : sh.s1);
   const { cw, cx } = focusOf(sh, i, a, b);
   const sx = src.getContext("2d");
   mod.draw(sx, st, Math.round(st * FPS), { noPills: true, noFade: true });
@@ -351,8 +364,8 @@ export const makeDraw = (sh) => (x, t, frame) => {
 
 // sound: the source's effect cues inside the window (the pill tags go with the pills), shifted to start at 0
 export const cuesFor = (sh) =>
-  SRC[sh.slug].mod.CUES.filter((c) => !c.n.startsWith("tag-") && c.t >= sh.s0 - 0.01 && c.t < sh.s1 - 0.1).map((c) => {
-    const t = Math.max(0, +(c.t - sh.s0).toFixed(3));
+  SRC[sh.slug].mod.CUES.filter((c) => !c.n.startsWith("tag-") && c.t >= sh.s0 - 0.01 && c.t < sh.s1 - 0.1 && !(sh.cut && c.t >= sh.cut[0] - 0.01 && c.t < sh.cut[1])).map((c) => {
+    const t = Math.max(0, +toShort(sh, c.t).toFixed(3));
     const d = c.d ? Math.min(c.d, sh.voice - t) : sh.voice - t + 0.3;
     return { n: c.n, t, g: c.g, d: +d.toFixed(3) };
   });
