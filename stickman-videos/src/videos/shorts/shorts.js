@@ -17,6 +17,7 @@ import * as V7 from "../dog-licks/dog-licks.js";
 import * as V8 from "../dog-paw/dog-paw.js";
 import * as V9 from "../dog-five-things/dog-five-things.js";
 import * as V10 from "../dog-stare/dog-stare.js";
+import * as V11 from "../dog-tilt/dog-tilt.js";
 import { T as T1 } from "../dog-leave-house/times.js";
 import { T as T2 } from "../dog-walks/times.js";
 import { T as T3 } from "../dog-talk/times.js";
@@ -33,6 +34,7 @@ import { WORDS as W7 } from "../dog-licks/words.js";
 import { WORDS as W8 } from "../dog-paw/words.js";
 import { WORDS as W9 } from "../dog-five-things/words.js";
 import { WORDS as W10 } from "../dog-stare/words.js";
+import { WORDS as W11 } from "../dog-tilt/words.js";
 
 export const FPS = 24;
 export const WIDTH = 1080;
@@ -50,6 +52,7 @@ const SRC = {
   "dog-paw": { mod: V8, T: V8.T, WORDS: W8, title: "What Does It Actually Mean When Your Dog Puts a Paw on You?" },
   "dog-five-things": { mod: V9, T: V9.T, WORDS: W9, title: "5 Things Dogs Love That Owners Rarely Do" },
   "dog-stare": { mod: V10, T: V10.T, WORDS: W10, title: "What Does It Actually Mean When Your Dog Stares at You?" },
+  "dog-tilt": { mod: V11, T: V11.T, WORDS: W11, title: "What Does It Actually Mean When Your Dog Tilts Their Head?" },
 };
 
 // id · source · part number · voice window [s0, s1) in the source's seconds
@@ -84,10 +87,13 @@ export const SHORTS = [
   { id: "ShortStare1", slug: "dog-stare", n: 1, s0: 33.35, s1: 70.04, hook: "WOLVES DIDN'T LOOK BACK. DOGS DID." },
   { id: "ShortStare2", slug: "dog-stare", n: 2, s0: 70.04, s1: 102.2, hook: "THEY STARE MORE WHEN YOU'RE WATCHING" },
   { id: "ShortStare3", slug: "dog-stare", n: 3, s0: 102.2, s1: 146.89, hook: "ARE PUPPY EYES A MESSAGE?" },
+  { id: "ShortTilt1", slug: "dog-tilt", n: 1, s0: 34.76, s1: 86.1, hook: "TILTS GO WITH KNOWING THE WORD" },
+  { id: "ShortTilt2", slug: "dog-tilt", n: 2, s0: 86.1, s1: 123.74, hook: "EVERY DOG HAS A FAVORITE SIDE" },
+  { id: "ShortTilt3", slug: "dog-tilt", n: 3, s0: 145.22, s1: 178.4, hook: "A TILT THAT WON'T GO AWAY" },
 ].map((s) => ({ ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0, seconds: +(s.s1 - s.s0 + CARD).toFixed(3) }));
 
 // caption spellings where the word list (lower case, no punctuation) needs help; keyed "slug:index"
-const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": ""};
+const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": "", "dog-tilt:185": "43%", "dog-tilt:186": ""};
 
 // ── the scene window ─────────────────────────────────────────────────────────────────────────────────────────────
 const BAR = 62; // the source's letterbox
