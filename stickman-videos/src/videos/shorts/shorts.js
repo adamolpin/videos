@@ -19,6 +19,7 @@ import * as V9 from "../dog-five-things/dog-five-things.js";
 import * as V10 from "../dog-stare/dog-stare.js";
 import * as V11 from "../dog-tilt/dog-tilt.js";
 import * as V12 from "../dog-sleep/dog-sleep.js";
+import * as V13 from "../dog-love/dog-love.js";
 import { T as T1 } from "../dog-leave-house/times.js";
 import { T as T2 } from "../dog-walks/times.js";
 import { T as T3 } from "../dog-talk/times.js";
@@ -37,6 +38,7 @@ import { WORDS as W9 } from "../dog-five-things/words.js";
 import { WORDS as W10 } from "../dog-stare/words.js";
 import { WORDS as W11 } from "../dog-tilt/words.js";
 import { WORDS as W12 } from "../dog-sleep/words.js";
+import { WORDS as W13 } from "../dog-love/words.js";
 
 export const FPS = 24;
 export const WIDTH = 1080;
@@ -56,6 +58,7 @@ const SRC = {
   "dog-stare": { mod: V10, T: V10.T, WORDS: W10, title: "What Does It Actually Mean When Your Dog Stares at You?" },
   "dog-tilt": { mod: V11, T: V11.T, WORDS: W11, title: "What Does It Actually Mean When Your Dog Tilts Their Head?" },
   "dog-sleep": { mod: V12, T: V12.T, WORDS: W12, title: "Psychology of Dogs That Sleep With You" },
+  "dog-love": { mod: V13, T: V13.T, WORDS: W13, title: "Psychology of How Dogs Feel Your Love" },
 };
 
 // id · source · part number · voice window [s0, s1) in the source's seconds
@@ -97,6 +100,9 @@ export const SHORTS = [
   { id: "ShortSleep1", slug: "dog-sleep", n: 1, s0: 0.03, s1: 54.84, cut: [7.74, 15.04], hook: "IT'S NOT JUST WARMTH" },
   { id: "ShortSleep2", slug: "dog-sleep", n: 2, s0: 75.06, s1: 109.36, hook: "THE BOND SHOWS IN THEIR SLEEP" },
   { id: "ShortSleep3", slug: "dog-sleep", n: 3, s0: 154.5, s1: 191.96, hook: "NOT ALL CLOSENESS MEANS CALM" },
+  { id: "ShortLove1", slug: "dog-love", n: 1, s0: 0.01, s1: 52.84, cut: [20.0, 28.4], hook: "IT'S NOT THE FOOD" },
+  { id: "ShortLove2", slug: "dog-love", n: 2, s0: 103.2, s1: 140.87, hook: "YOUR SCENT IS A REWARD" },
+  { id: "ShortLove3", slug: "dog-love", n: 3, s0: 166.34, s1: 202.86, hook: "THE GREETING IS A REUNION" },
 ].map((s) => { const gap = s.cut ? s.cut[1] - s.cut[0] : 0; return { ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0 - gap, seconds: +(s.s1 - s.s0 - gap + CARD).toFixed(3) }; });
 // source time ↔ Short time, across an optional cut
 const gapOf = (sh) => (sh.cut ? sh.cut[1] - sh.cut[0] : 0);
@@ -105,7 +111,7 @@ const inWin = (sh, st) => st >= sh.s0 - 0.05 && st < sh.s1 && !(sh.cut && st >= 
 const toShort = (sh, st) => (sh.cut && st >= sh.cut[0] - 0.05 ? (st < sh.cut[1] - 0.05 ? sh.cut[0] : st - gapOf(sh)) : st) - sh.s0;
 
 // caption spellings where the word list (lower case, no punctuation) needs help; keyed "slug:index"
-const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": "", "dog-tilt:185": "43%", "dog-tilt:186": "", "dog-sleep:191": "problem-solving", "dog-sleep:192": "", "dog-sleep:245": "eötvös", "dog-sleep:246": "loránd", "dog-sleep:281": "non-REM", "dog-sleep:282": ""};
+const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": "", "dog-tilt:185": "43%", "dog-tilt:186": "", "dog-sleep:191": "problem-solving", "dog-sleep:192": "", "dog-sleep:245": "eötvös", "dog-sleep:246": "loránd", "dog-sleep:281": "non-REM", "dog-sleep:282": "", "dog-love:412": "t-shirt", "dog-love:413": "", "dog-love:528": "long-running", "dog-love:529": "", "dog-love:570": "longer-lasting", "dog-love:571": "", "dog-love:585": "long-term", "dog-love:586": ""};
 
 // ── the scene window ─────────────────────────────────────────────────────────────────────────────────────────────
 const BAR = 62; // the source's letterbox

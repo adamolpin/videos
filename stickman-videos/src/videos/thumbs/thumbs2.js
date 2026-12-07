@@ -6,7 +6,7 @@ import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
 
 export const FPS = 24;
-export const FRAMES = 12;
+export const FRAMES = 13;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -358,6 +358,8 @@ const frontDog = (x, cx, cy, s, tilt = 0, o = {}) => {
   x.fillStyle = L; x.beginPath(); x.ellipse(0, 100, 120, 90, 0, 0, Math.PI * 2); x.fill();
   // eyes
   [-80, 80].forEach((ex) => { x.fillStyle = "#1a1210"; x.beginPath(); x.arc(ex, -30, 30, 0, Math.PI * 2); x.fill(); x.fillStyle = "#f4ecd8"; x.beginPath(); x.arc(ex + 9, -41, 10, 0, Math.PI * 2); x.fill(); });
+  // soft eyes: relaxed upper lids
+  if (o.soft) { x.fillStyle = B; [-80, 80].forEach((ex) => { x.beginPath(); x.ellipse(ex, -52, 40, 26, 0, 0, Math.PI * 2); x.fill(); }); }
   // brows (raised for the stare)
   if (o.brows) { x.strokeStyle = D; x.lineWidth = 12; x.lineCap = "round"; [-80, 80].forEach((ex) => { x.beginPath(); x.moveTo(ex - 34, -86 - (ex < 0 ? 0 : 10)); x.quadraticCurveTo(ex, -104, ex + 34, -86 - (ex < 0 ? 10 : 0)); x.stroke(); }); }
   // nose and mouth
@@ -422,7 +424,23 @@ const V12 = (x) => {
   headline(x, [[["IT'S"], ["NOT"], ["JUST"]], [["WARMTH", true]]], 70, 200, 140);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12];
+const V13 = (x) => {
+  // IT'S NOT THE [FOOD] — a bright living room; one dog looking softly at the camera; a red arrow at the eyes
+  sky(x, "#fdf8ef", "#f3e9d8");
+  rect(x, 1420, 80, 400, 330, "#ffffff", 16);
+  rect(x, 1440, 100, 360, 290, "#dff0ff", 8);
+  rect(x, 1616, 100, 8, 290, "#ffffff");
+  glow(x, 1620, 240, 640, "#fff8e6", 0.7);
+  rect(x, 0, 960, 1920, 120, "#d9b58e");
+  rect(x, 760, 600, 1160, 300, "#b9c7da", 40);
+  rect(x, 700, 780, 1260, 200, "#a9b9cf", 40);
+  floorShadow(x, 1250, 1000, 460);
+  frontDog(x, 1250, 600, 1.55, 0, { soft: true });
+  arrow(x, 1790, 920, 1400, 600, -0.18);
+  headline(x, [[["IT'S"], ["NOT"], ["THE"]], [["FOOD", true]]], 70, 210, 150);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
