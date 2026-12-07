@@ -359,7 +359,7 @@ const frontDog = (x, cx, cy, s, tilt = 0, o = {}) => {
   // eyes
   [-80, 80].forEach((ex) => { x.fillStyle = "#1a1210"; x.beginPath(); x.arc(ex, -30, 30, 0, Math.PI * 2); x.fill(); x.fillStyle = "#f4ecd8"; x.beginPath(); x.arc(ex + 9, -41, 10, 0, Math.PI * 2); x.fill(); });
   // soft eyes: relaxed upper lids
-  if (o.soft) { x.fillStyle = B; [-80, 80].forEach((ex) => { x.beginPath(); x.ellipse(ex, -52, 40, 26, 0, 0, Math.PI * 2); x.fill(); }); }
+  if (o.soft) { x.fillStyle = B; [-80, 80].forEach((ex) => { x.beginPath(); x.ellipse(ex, -70, 40, 18, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = "#f4ecd8"; x.beginPath(); x.arc(ex + 9, -38, 10, 0, Math.PI * 2); x.fill(); x.fillStyle = B; }); }
   // brows (raised for the stare)
   if (o.brows) { x.strokeStyle = D; x.lineWidth = 12; x.lineCap = "round"; [-80, 80].forEach((ex) => { x.beginPath(); x.moveTo(ex - 34, -86 - (ex < 0 ? 0 : 10)); x.quadraticCurveTo(ex, -104, ex + 34, -86 - (ex < 0 ? 10 : 0)); x.stroke(); }); }
   // nose and mouth
