@@ -45,6 +45,9 @@ export const ShortSleep3 = SHORT_SOUNDS.ShortSleep3;
 export const ShortLove1 = SHORT_SOUNDS.ShortLove1;
 export const ShortLove2 = SHORT_SOUNDS.ShortLove2;
 export const ShortLove3 = SHORT_SOUNDS.ShortLove3;
+export const ShortGaze1 = SHORT_SOUNDS.ShortGaze1;
+export const ShortGaze2 = SHORT_SOUNDS.ShortGaze2;
+export const ShortGaze3 = SHORT_SOUNDS.ShortGaze3;
 export { SOUND as DogFavorite } from "./videos/dog-favorite/DogFavorite";
 export { SOUND as DogFollows } from "./videos/dog-follows/DogFollows";
 export { SOUND as DogLicks } from "./videos/dog-licks/DogLicks";
@@ -54,4 +57,5 @@ export { SOUND as DogStare } from "./videos/dog-stare/DogStare";
 export { SOUND as DogTilt } from "./videos/dog-tilt/DogTilt";
 export { SOUND as DogSleep } from "./videos/dog-sleep/DogSleep";
 export { SOUND as DogLove } from "./videos/dog-love/DogLove";
+export { SOUND as DogGaze } from "./videos/dog-gaze/DogGaze";
 // @videos-soundtracks

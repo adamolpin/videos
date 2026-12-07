@@ -6,7 +6,7 @@ import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
 
 export const FPS = 24;
-export const FRAMES = 13;
+export const FRAMES = 14;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -440,7 +440,23 @@ const V13 = (x) => {
   headline(x, [[["IT'S"], ["NOT"], ["THE"]], [["FOOD", true]]], 70, 210, 150);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13];
+const V14 = (x) => {
+  // IT'S NOT A [REQUEST] — a bright living room; one dog gazing just off-lens, soft and steady; a red arrow at the eyes
+  sky(x, "#fbf7f0", "#efe6d6");
+  rect(x, 1440, 70, 380, 360, "#ffffff", 16);
+  rect(x, 1460, 90, 340, 320, "#e3f1ff", 8);
+  rect(x, 1626, 90, 8, 320, "#ffffff");
+  glow(x, 1630, 250, 660, "#fff8e6", 0.75);
+  rect(x, 0, 960, 1920, 120, "#cfa77f");
+  rect(x, 640, 640, 1300, 300, "#c9b49a", 40);
+  rect(x, 600, 800, 1380, 180, "#bba486", 40);
+  floorShadow(x, 1240, 1000, 460);
+  frontDog(x, 1240, 610, 1.55, 6, { soft: true });
+  arrow(x, 1800, 930, 1395, 600, -0.18);
+  headline(x, [[["IT'S"], ["NOT"], ["A"]], [["REQUEST", true]]], 70, 210, 150);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);

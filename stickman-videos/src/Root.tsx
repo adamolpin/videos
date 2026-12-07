@@ -23,6 +23,7 @@ import * as V_dog_stare from "./videos/dog-stare/DogStare";
 import * as V_dog_tilt from "./videos/dog-tilt/DogTilt";
 import * as V_dog_sleep from "./videos/dog-sleep/DogSleep";
 import * as V_dog_love from "./videos/dog-love/DogLove";
+import * as V_dog_gaze from "./videos/dog-gaze/DogGaze";
 // @videos-imports
 
 export const RemotionRoot: React.FC = () => (
@@ -51,6 +52,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="DogTilt" component={V_dog_tilt.DogTilt} durationInFrames={V_dog_tilt.FRAMES} fps={V_dog_tilt.FPS} width={V_dog_tilt.WIDTH} height={V_dog_tilt.HEIGHT} />
       <Composition id="DogSleep" component={V_dog_sleep.DogSleep} durationInFrames={V_dog_sleep.FRAMES} fps={V_dog_sleep.FPS} width={V_dog_sleep.WIDTH} height={V_dog_sleep.HEIGHT} />
       <Composition id="DogLove" component={V_dog_love.DogLove} durationInFrames={V_dog_love.FRAMES} fps={V_dog_love.FPS} width={V_dog_love.WIDTH} height={V_dog_love.HEIGHT} />
+      <Composition id="DogGaze" component={V_dog_gaze.DogGaze} durationInFrames={V_dog_gaze.FRAMES} fps={V_dog_gaze.FPS} width={V_dog_gaze.WIDTH} height={V_dog_gaze.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>
     <Folder name="Shorts">
