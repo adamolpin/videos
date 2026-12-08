@@ -263,3 +263,48 @@ export const dtArrow = (x, x1, y1, x2, y2, bend = 0.25, lw = 22) => {
   x.fill();
   x.restore();
 };
+
+/**
+ * A golden-retriever type in a play bow, facing left, engraved: front legs flat out along the floor, chest low,
+ * rear end up, tail raised, head lifted toward the owner on the left. Floor at y ≈ 975.
+ */
+export const etchedBowRetriever = (x, o = {}) => {
+  const seed = o.seed ?? 16;
+  const torso = (x) => { ell(x, 1340, 720, 300, 145, -0.42); ell(x, 1590, 600, 165, 170, 0); ell(x, 1130, 820, 150, 115, -0.2); };
+  const rear = (x) => { x.moveTo(1520, 660); x.lineTo(1650, 660); x.lineTo(1665, 965); x.lineTo(1560, 965); x.closePath(); x.moveTo(1625, 640); x.lineTo(1735, 650); x.lineTo(1745, 960); x.lineTo(1650, 960); x.closePath(); ell(x, 1600, 968, 70, 26); ell(x, 1690, 962, 64, 24); };
+  const front = (x) => { x.moveTo(1170, 850); x.lineTo(1120, 935); x.lineTo(810, 975); x.lineTo(810, 920); x.closePath(); x.moveTo(1120, 820); x.lineTo(1080, 880); x.lineTo(860, 925); x.lineTo(870, 880); x.closePath(); ell(x, 800, 952, 62, 28); ell(x, 860, 905, 54, 24); };
+  const head = (x) => { ell(x, 1020, 610, 130, 120, 0); ell(x, 880, 665, 115, 72, 0.15); ell(x, 1090, 740, 105, 120, 0.35); };
+  const ear = (x) => { x.moveTo(1060, 545); x.bezierCurveTo(1150, 560, 1170, 700, 1130, 800); x.bezierCurveTo(1100, 840, 1040, 820, 1035, 770); x.bezierCurveTo(1030, 680, 1030, 590, 1060, 545); };
+  const tail = (x) => { x.moveTo(1700, 540); x.bezierCurveTo(1790, 480, 1830, 380, 1800, 260); x.bezierCurveTo(1770, 340, 1730, 430, 1670, 500); x.closePath(); };
+  furFill(x, rear, [1500, 620, 1780, 1000], () => Math.PI / 2, litFrom(1560, 700, 360, 0.08), { seed: seed + 1, n: 2600, len: 18 });
+  furFill(x, torso, [960, 420, 1780, 960], (px, py) => -0.42 + (py > 760 ? 0.6 : 0), litFrom(1260, 600, 520, 0.08), { seed, n: 9000, len: 26 });
+  furFill(x, front, [760, 800, 1200, 1000], () => Math.PI - 0.12, litFrom(900, 900, 360, 0.12), { seed: seed + 2, n: 2400, len: 18 });
+  furFill(x, tail, [1650, 240, 1850, 560], (px, py) => -1.3 + (py - 260) / 900, litFrom(1780, 330, 300, 0.1), { seed: seed + 3, n: 1300, len: 30 });
+  furFill(x, head, [760, 480, 1220, 880], (px, py) => Math.atan2(py - 650, px - 900) * 0.5 + Math.PI, litFrom(960, 540, 330, 0.12), { seed: seed + 4, n: 6500, len: 14, w: 1.8 });
+  furFill(x, ear, [1020, 540, 1180, 850], (px, py) => 1.5 + (px - 1100) / 900, litFrom(1070, 600, 300, 0.06), { seed: seed + 5, n: 2200, len: 30, w: 2.2 });
+  hatch(x, torso, [960, 420, 1780, 960], 0.6, 9, (px, py) => clamp((py - 700) / 300 + (px - 1500) / 800) * 0.6, { w: 1.3, a: 0.5 });
+  contour(x, [[1080, 495], [990, 500], [920, 560], [860, 610], [780, 640]], 4); // brow to nose bridge
+  contour(x, [[790, 700], [860, 728], [940, 730], [1000, 712]], 3.5); // lower jaw
+  contour(x, [[1060, 545], [1150, 570], [1165, 700], [1130, 800], [1070, 825], [1035, 770]], 3.2); // ear
+  contour(x, [[1210, 590], [1350, 560], [1470, 470], [1600, 430], [1720, 480]], 3); // back line, rising to the rump
+  contour(x, [[1180, 920], [1300, 880], [1450, 820], [1540, 760]], 3); // belly
+  // eye: wide and bright, looking up-left at the owner
+  const ex = 950, ey = 590;
+  x.save();
+  x.fillStyle = "#07080a";
+  x.beginPath(); ell(x, ex, ey, 30, 24, -0.15); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 3.5; x.globalAlpha = 0.95;
+  x.beginPath(); x.ellipse(ex, ey, 34, 28, -0.15, Math.PI * 1.05, Math.PI * 1.95); x.stroke();
+  x.lineWidth = 2; x.globalAlpha = 0.6;
+  x.beginPath(); x.ellipse(ex, ey + 3, 34, 28, -0.15, Math.PI * 0.15, Math.PI * 0.85); x.stroke();
+  x.globalAlpha = 1; x.fillStyle = CREAM;
+  x.beginPath(); x.arc(ex - 10, ey - 8, 7, 0, Math.PI * 2); x.fill();
+  x.globalAlpha = 0.55; x.beginPath(); x.arc(ex + 9, ey + 6, 3, 0, Math.PI * 2); x.fill();
+  // nose
+  x.globalAlpha = 1; x.fillStyle = "#07080a";
+  x.beginPath(); ell(x, 778, 650, 40, 30, 0.2); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 2.5;
+  x.beginPath(); x.ellipse(778, 650, 42, 32, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+  x.globalAlpha = 0.85; x.beginPath(); x.arc(768, 638, 6, 0, Math.PI * 2); x.fill();
+  x.restore();
+};

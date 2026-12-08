@@ -4,10 +4,10 @@
 // Frames: 0 = V1 leave · 1 = V2 walks · 2 = V3 talk · 3 = V4 bed · 4 = V5 favorite. Drawn at 1920×1080.
 import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
-import { darkGround, etchedRetriever, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
+import { darkGround, etchedRetriever, etchedBowRetriever, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 15;
+export const FRAMES = 16;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -468,7 +468,16 @@ const V15 = (x) => {
   dtArrow(x, 560, 330, 875, 590, -0.3);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15];
+const V16 = (x) => {
+  // NOT A [STRETCH].. — the retriever in a play bow, facing the owner at the door; the arrow lands on the bowed front legs
+  darkGround(x, 16);
+  etchedBowRetriever(x, { seed: 16 });
+  ownerFromBehind(x, 330, 1040, 0.85);
+  dtHeadline(x, [[["NOT"], ["A"]], [["STRETCH..", true]]], 70, 200, 150);
+  dtArrow(x, 430, 400, 730, 905, 0.3);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
