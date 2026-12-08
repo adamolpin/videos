@@ -143,12 +143,24 @@ export const etchedRetriever = (x, o = {}) => {
   hatch(x, torso, [1100, 400, 1900, 1080], 0.6, 9, (px, py) => clamp((px - 1400) / 600 + (py - 700) / 800) * 0.6, { w: 1.3, a: 0.5 });
   // contours
   contour(x, [[1135, 230], [1080, 250], [1010, 320], [960, 380], [915, 420]], 4); // brow to nose bridge
-  contour(x, [[930, 470], [990, 505], [1070, 512], [1140, 495]], 3.5); // lower jaw
+  if (!o.yawn) contour(x, [[930, 470], [990, 505], [1070, 512], [1140, 495]], 3.5); // lower jaw
   contour(x, [[1235, 300], [1340, 330], [1370, 470], [1330, 610], [1270, 650], [1215, 590]], 3.2); // ear
   contour(x, [[1150, 520], [1130, 620], [1150, 740], [1210, 800]], 3.5); // chest front
   contour(x, [[1360, 430], [1480, 480], [1600, 560], [1740, 680], [1790, 820], [1780, 960]], 3); // back line
   // eye: wide and soft, a cream highlight
   const ex = o.eyeX ?? 1095, ey = o.eyeY ?? 355;
+  if (o.yawn) {
+    etchedYawn(x, o);
+    // eyes squeezed to a soft slit, still turned toward the owner
+    x.save(); x.strokeStyle = "#07080a"; x.lineWidth = 9; x.lineCap = "round";
+    x.beginPath(); x.ellipse(ex, ey + 6, 30, 12, -0.15, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+    x.strokeStyle = CREAM; x.lineWidth = 3; x.globalAlpha = 0.9;
+    x.beginPath(); x.ellipse(ex, ey - 2, 36, 18, -0.15, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+    x.globalAlpha = 1; x.fillStyle = "#07080a"; x.beginPath(); ell(x, 922, 425, 40, 30, 0.2); x.fill();
+    x.strokeStyle = CREAM; x.lineWidth = 2.5; x.beginPath(); x.ellipse(922, 425, 42, 32, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+    x.restore();
+    return;
+  }
   x.save();
   x.fillStyle = "#07080a";
   x.beginPath(); ell(x, ex, ey, 30, 24, -0.15); x.fill();
@@ -427,5 +439,73 @@ export const etchedClimbRetriever = (x, o = {}) => {
   x.globalAlpha = 1; x.fillStyle = "#07080a"; x.beginPath(); ell(x, 618, 446, 34, 26, 0.15); x.fill();
   x.strokeStyle = CREAM; x.lineWidth = 2.5; x.beginPath(); x.ellipse(618, 446, 36, 28, 0.15, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
   x.globalAlpha = 0.85; x.beginPath(); x.arc(608, 435, 5, 0, Math.PI * 2); x.fill();
+  x.restore();
+};
+
+/** a closed polygon around a polyline (a limb), half-width w; one subpath with a consistent winding */
+const limbPath = (x, pts, w) => {
+  const nrm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [-dy / L * w, dx / L * w]; };
+  const ns = pts.map((p, i) => { const a = nrm(pts[Math.max(0, i - 1)], pts[Math.min(pts.length - 1, i + 1)]); return a; });
+  x.moveTo(pts[0][0] + ns[0][0], pts[0][1] + ns[0][1]);
+  for (let i = 1; i < pts.length; i++) x.lineTo(pts[i][0] + ns[i][0], pts[i][1] + ns[i][1]);
+  for (let i = pts.length - 1; i >= 0; i--) x.lineTo(pts[i][0] - ns[i][0], pts[i][1] - ns[i][1]);
+  x.closePath();
+};
+
+/**
+ * A golden-retriever type lying on its back, engraved: belly up and lit, all four legs loose in the air, the head at
+ * the left end turned to look up-left at the owner, ear flopped on the floor, tail out along the floor.
+ */
+export const etchedBellyRetriever = (x, o = {}) => {
+  const seed = o.seed ?? 19;
+  const torso = (x) => { ell(x, 1330, 870, 320, 116, 0.04); ell(x, 1080, 855, 165, 128, 0); ell(x, 1610, 875, 150, 122, 0.1); };
+  const belly = (x) => { ell(x, 1320, 792, 260, 60, 0.04); };
+  const legsF = (x) => { limbPath(x, [[1050, 790], [1030, 660], [965, 625]], 36); limbPath(x, [[1140, 780], [1140, 650], [1080, 600]], 32); };
+  const legsH = (x) => { limbPath(x, [[1580, 800], [1640, 660], [1715, 625]], 42); limbPath(x, [[1680, 810], [1770, 705], [1840, 700]], 38); };
+  const paws = (x) => { ell(x, 955, 628, 40, 30, 0.3); ell(x, 1068, 600, 36, 28, 0.3); ell(x, 1728, 625, 44, 32, -0.2); ell(x, 1852, 702, 40, 30, 0); };
+  const tail = (x) => { x.moveTo(1740, 900); x.bezierCurveTo(1800, 920, 1860, 950, 1905, 990); x.bezierCurveTo(1845, 985, 1795, 960, 1735, 940); x.closePath(); };
+  x.save(); x.globalAlpha = 0.25; x.fillStyle = "#000"; x.beginPath(); ell(x, 1250, 990, 700, 34); x.fill(); x.restore();
+  furFill(x, tail, [1720, 880, 1920, 1000], () => 0.5, litFrom(1780, 900, 200, 0.12), { seed: seed + 1, n: 700, len: 28 });
+  furFill(x, legsF, [900, 560, 1200, 820], () => -1.65, litFrom(1050, 640, 280, 0.35), { seed: seed + 2, n: 3000, len: 15 });
+  furFill(x, legsH, [1520, 580, 1900, 840], () => -1.2, litFrom(1660, 660, 300, 0.3), { seed: seed + 3, n: 3400, len: 15 });
+  furFill(x, paws, [900, 560, 1900, 740], () => -1.5, litFrom(1300, 600, 700, 0.55), { seed: seed + 4, n: 1600, len: 9, w: 1.6 });
+  furFill(x, torso, [900, 740, 1780, 1000], () => 0.04, litFrom(1300, 760, 600, 0.06), { seed, n: 9000, len: 26 });
+  furFill(x, belly, [1050, 720, 1590, 860], (px, py) => 0.04 + (py - 790) / 300, litFrom(1300, 760, 360, 0.45), { seed: seed + 5, n: 3200, len: 14, w: 1.6, color: "#f6ecd6" });
+  hatch(x, torso, [900, 740, 1780, 1000], 0.6, 9, (px, py) => clamp((py - 880) / 120) * 0.7, { w: 1.3, a: 0.5 });
+  contour(x, [[1080, 750], [1200, 738], [1350, 732], [1500, 742], [1630, 765]], 3); // belly line
+  contour(x, [[1020, 978], [1200, 988], [1400, 990], [1600, 985], [1730, 960]], 3, CREAM, 0.6); // back on the floor
+  // the head: the retriever's profile, turned left toward the owner, resting on the floor
+  x.save(); x.translate(880, 830); x.rotate(-0.12); x.scale(0.78, 0.78); x.translate(-1150, -400);
+  const head = (x) => { ell(x, 1190, 370, 160, 150, 0); ell(x, 1035, 440, 125, 80, 0.12); };
+  const ear = (x) => { x.moveTo(1235, 300); x.bezierCurveTo(1340, 300, 1370, 470, 1330, 610); x.bezierCurveTo(1300, 660, 1230, 650, 1215, 590); x.bezierCurveTo(1200, 480, 1200, 360, 1235, 300); };
+  furFill(x, head, [900, 210, 1360, 530], (px, py) => Math.atan2(py - 420, px - 980) * 0.5 + 0.1, litFrom(1120, 300, 330, 0.12), { seed: seed + 6, n: 6500, len: 14, w: 1.8 });
+  furFill(x, ear, [1190, 290, 1380, 670], (px, py) => 1.45 + (px - 1280) / 900, litFrom(1250, 360, 300, 0.05), { seed: seed + 7, n: 1800, len: 30, w: 2.2 });
+  contour(x, [[1135, 230], [1080, 250], [1010, 320], [960, 380], [915, 420]], 4);
+  contour(x, [[930, 470], [990, 505], [1070, 512], [1140, 495]], 3.5);
+  contour(x, [[1235, 300], [1340, 330], [1370, 470], [1330, 610], [1270, 650], [1215, 590]], 3.2);
+  // a relaxed open mouth, tongue just showing
+  x.fillStyle = "#c46a6a"; x.beginPath(); ell(x, 1000, 500, 34, 22, 0.2); x.fill();
+  const ex = 1095, ey = 355;
+  x.fillStyle = "#07080a"; x.beginPath(); ell(x, ex, ey, 30, 24, -0.15); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 3.5; x.globalAlpha = 0.95; x.beginPath(); x.ellipse(ex, ey, 34, 28, -0.15, Math.PI * 1.05, Math.PI * 1.95); x.stroke();
+  x.globalAlpha = 1; x.fillStyle = CREAM; x.beginPath(); x.arc(ex - 9, ey - 8, 7, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#07080a"; x.beginPath(); ell(x, 922, 425, 40, 30, 0.2); x.fill();
+  x.lineWidth = 2.5; x.beginPath(); x.ellipse(922, 425, 42, 32, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+  x.globalAlpha = 0.85; x.beginPath(); x.arc(912, 414, 6, 0, Math.PI * 2); x.fill();
+  x.restore();
+};
+
+/** the sitting retriever's face mid-yawn: jaw dropped wide, tongue curled, teeth, eyes squeezed nearly shut */
+export const etchedYawn = (x, o = {}) => {
+  const seed = o.seed ?? 20;
+  // the lower jaw dropped open
+  const jaw = (x) => { x.moveTo(1120, 470); x.quadraticCurveTo(1060, 640, 960, 610); x.quadraticCurveTo(900, 590, 920, 540); x.lineTo(1100, 470); x.closePath(); };
+  furFill(x, jaw, [900, 460, 1130, 650], () => Math.PI - 0.6, litFrom(1000, 600, 200, 0.15), { seed: seed + 9, n: 1400, len: 12 });
+  // the open mouth
+  x.save();
+  x.fillStyle = "#1a0b0b"; x.beginPath(); x.moveTo(925, 440); x.quadraticCurveTo(1000, 470, 1110, 470); x.quadraticCurveTo(1040, 600, 960, 585); x.quadraticCurveTo(915, 560, 925, 440); x.fill();
+  x.fillStyle = "#c46a6a"; x.beginPath(); x.moveTo(945, 560); x.quadraticCurveTo(1000, 520, 1060, 545); x.quadraticCurveTo(1020, 590, 960, 580); x.closePath(); x.fill();
+  x.strokeStyle = "#8e4646"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(970, 562); x.quadraticCurveTo(1000, 548, 1035, 553); x.stroke();
+  x.strokeStyle = CREAM; x.lineWidth = 3; x.globalAlpha = 0.9; x.beginPath(); x.moveTo(925, 440); x.quadraticCurveTo(1000, 472, 1112, 470); x.quadraticCurveTo(1040, 605, 958, 590); x.stroke();
   x.restore();
 };
