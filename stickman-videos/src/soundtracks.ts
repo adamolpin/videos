@@ -60,6 +60,9 @@ export const ShortZoomies3 = SHORT_SOUNDS.ShortZoomies3;
 export const ShortClimbs1 = SHORT_SOUNDS.ShortClimbs1;
 export const ShortClimbs2 = SHORT_SOUNDS.ShortClimbs2;
 export const ShortClimbs3 = SHORT_SOUNDS.ShortClimbs3;
+export const ShortBelly1 = SHORT_SOUNDS.ShortBelly1;
+export const ShortBelly2 = SHORT_SOUNDS.ShortBelly2;
+export const ShortBelly3 = SHORT_SOUNDS.ShortBelly3;
 export { SOUND as DogFavorite } from "./videos/dog-favorite/DogFavorite";
 export { SOUND as DogFollows } from "./videos/dog-follows/DogFollows";
 export { SOUND as DogLicks } from "./videos/dog-licks/DogLicks";
@@ -74,4 +77,5 @@ export { SOUND as DogToys } from "./videos/dog-toys/DogToys";
 export { SOUND as DogStretch } from "./videos/dog-stretch/DogStretch";
 export { SOUND as DogZoomies } from "./videos/dog-zoomies/DogZoomies";
 export { SOUND as DogClimbs } from "./videos/dog-climbs/DogClimbs";
+export { SOUND as DogBelly } from "./videos/dog-belly/DogBelly";
 // @videos-soundtracks

@@ -4,7 +4,7 @@
 // Frames: 0 = V1 leave · 1 = V2 walks · 2 = V3 talk · 3 = V4 bed · 4 = V5 favorite. Drawn at 1920×1080.
 import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
-import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
+import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
 export const FRAMES = 20;
@@ -498,21 +498,23 @@ const V18 = (x) => {
 };
 
 const V19 = (x) => {
-  // NOT [SUBMISSION].. — the retriever on its back, belly up and relaxed, looking up at the owner in the doorway
+  // NOT A [REQUEST].. — the retriever on its back, a little tense, head tipped away and eye on the hand; the owner kneels
+  // lower left, hand paused just short of the belly
   darkGround(x, 19);
-  ownerFromBehind(x, 330, 1040, 0.85);
-  etchedBellyRetriever(x, { seed: 19 });
-  dtHeadline(x, [[["NOT"]], [["SUBMISSION..", true]]], 70, 150, 125);
-  dtArrow(x, 960, 250, 1290, 720, -0.3);
+  x.save(); x.translate(2435, 148); x.scale(-0.85, 0.85); etchedBellyRetriever(x, { seed: 19, tense: true }); x.restore();
+  ownerKneel(x, { x: 680, s: 0.85, hx: 897, hy: 647 });
+  dtHeadline(x, [[["NOT"], ["A"]], [["REQUEST..", true]]], 70, 150, 125);
+  dtArrow(x, 760, 270, 1110, 720, -0.4);
 };
 
 const V20 = (x) => {
-  // NOT [TIRED].. — the sitting retriever mid-yawn, turned toward the owner in the doorway
+  // NOT [SLEEPY].. — the retriever lying down, mid-yawn, eyes half-closed and turned away; the owner kneels lower left,
+  // leaning in close with a hand on the floor by the paws
   darkGround(x, 20);
-  etchedRetriever(x, { seed: 20, yawn: true });
-  ownerFromBehind(x, 330, 1040, 0.85);
-  dtHeadline(x, [[["NOT"]], [["TIRED..", true]]], 70, 200, 150);
-  dtArrow(x, 600, 330, 900, 520, -0.3);
+  etchedLyingYawn(x, { seed: 20 });
+  ownerKneel(x, { x: 450, s: 0.85, hx: 760, hy: 950 });
+  dtHeadline(x, [[["NOT"]], [["SLEEPY..", true]]], 70, 200, 150);
+  dtArrow(x, 640, 330, 845, 690, -0.35);
 };
 
 const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20];

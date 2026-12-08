@@ -127,6 +127,7 @@ const dogBody = (x, o, m) => {
   at(x, hc[0], hc[1], (o.head ?? 0) + (lie > 0.5 ? chin * 8 : 0), 1, 1, () => head(x, o, m, B, D, L, g));
 };
 
+export const dogHead = (x, o, m, B, D, L, g) => head(x, o, m, B, D, L, g);
 const head = (x, o, m, B, D, L, g) => {
   const ear = clamp(o.ear ?? 0.5);
   // far ear
@@ -174,6 +175,10 @@ const head = (x, o, m, B, D, L, g) => {
       else x.arc(ex, eyY - 4, 11, Math.PI * 0.15, Math.PI * 0.85);
       x.stroke();
       x.restore();
+    } else if (ey === "whale") {
+      // whale eye: the whites show at the corner, the pupil pushed to the front edge
+      ellipse(x, ex, eyY, 19, 14, "#f4ecd8");
+      circle(x, ex + 9, eyY - 1, 10, "#1a1210");
     } else {
       const r = ey === "wide" ? 15 : ey === "wet" ? 14 : 12;
       circle(x, ex, eyY, r, "#1a1210");

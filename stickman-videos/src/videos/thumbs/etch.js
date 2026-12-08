@@ -461,21 +461,22 @@ export const etchedBellyRetriever = (x, o = {}) => {
   const torso = (x) => { ell(x, 1330, 870, 320, 116, 0.04); ell(x, 1080, 855, 165, 128, 0); ell(x, 1610, 875, 150, 122, 0.1); };
   const belly = (x) => { ell(x, 1320, 792, 260, 60, 0.04); };
   const legsF = (x) => { limbPath(x, [[1050, 790], [1030, 660], [965, 625]], 36); limbPath(x, [[1140, 780], [1140, 650], [1080, 600]], 32); };
-  const legsH = (x) => { limbPath(x, [[1580, 800], [1640, 660], [1715, 625]], 42); limbPath(x, [[1680, 810], [1770, 705], [1840, 700]], 38); };
-  const paws = (x) => { ell(x, 955, 628, 40, 30, 0.3); ell(x, 1068, 600, 36, 28, 0.3); ell(x, 1728, 625, 44, 32, -0.2); ell(x, 1852, 702, 40, 30, 0); };
+  // o.tense: hind legs drawn up and tucked low instead of loose in the air
+  const legsH = (x) => { if (o.tense) { limbPath(x, [[1580, 800], [1650, 720], [1730, 745]], 42); limbPath(x, [[1680, 815], [1765, 755], [1835, 785]], 38); } else { limbPath(x, [[1580, 800], [1640, 660], [1715, 625]], 42); limbPath(x, [[1680, 810], [1770, 705], [1840, 700]], 38); } };
+  const paws = (x) => { ell(x, 955, 628, 40, 30, 0.3); ell(x, 1068, 600, 36, 28, 0.3); if (o.tense) { ell(x, 1745, 748, 44, 30, 0.2); ell(x, 1850, 790, 40, 28, 0.3); } else { ell(x, 1728, 625, 44, 32, -0.2); ell(x, 1852, 702, 40, 30, 0); } };
   const tail = (x) => { x.moveTo(1740, 900); x.bezierCurveTo(1800, 920, 1860, 950, 1905, 990); x.bezierCurveTo(1845, 985, 1795, 960, 1735, 940); x.closePath(); };
   x.save(); x.globalAlpha = 0.25; x.fillStyle = "#000"; x.beginPath(); ell(x, 1250, 990, 700, 34); x.fill(); x.restore();
   furFill(x, tail, [1720, 880, 1920, 1000], () => 0.5, litFrom(1780, 900, 200, 0.12), { seed: seed + 1, n: 700, len: 28 });
   furFill(x, legsF, [900, 560, 1200, 820], () => -1.65, litFrom(1050, 640, 280, 0.35), { seed: seed + 2, n: 3000, len: 15 });
   furFill(x, legsH, [1520, 580, 1900, 840], () => -1.2, litFrom(1660, 660, 300, 0.3), { seed: seed + 3, n: 3400, len: 15 });
-  furFill(x, paws, [900, 560, 1900, 740], () => -1.5, litFrom(1300, 600, 700, 0.55), { seed: seed + 4, n: 1600, len: 9, w: 1.6 });
+  furFill(x, paws, [900, 560, 1900, 830], () => -1.5, litFrom(1300, 600, 700, 0.55), { seed: seed + 4, n: 1600, len: 9, w: 1.6 });
   furFill(x, torso, [900, 740, 1780, 1000], () => 0.04, litFrom(1300, 760, 600, 0.06), { seed, n: 9000, len: 26 });
   furFill(x, belly, [1050, 720, 1590, 860], (px, py) => 0.04 + (py - 790) / 300, litFrom(1300, 760, 360, 0.45), { seed: seed + 5, n: 3200, len: 14, w: 1.6, color: "#f6ecd6" });
   hatch(x, torso, [900, 740, 1780, 1000], 0.6, 9, (px, py) => clamp((py - 880) / 120) * 0.7, { w: 1.3, a: 0.5 });
   contour(x, [[1080, 750], [1200, 738], [1350, 732], [1500, 742], [1630, 765]], 3); // belly line
   contour(x, [[1020, 978], [1200, 988], [1400, 990], [1600, 985], [1730, 960]], 3, CREAM, 0.6); // back on the floor
-  // the head: the retriever's profile, turned left toward the owner, resting on the floor
-  x.save(); x.translate(880, 830); x.rotate(-0.12); x.scale(0.78, 0.78); x.translate(-1150, -400);
+  // the head: the retriever's profile resting on the floor (o.tense: tipped a little away, watching the hand)
+  x.save(); x.translate(880, 830); x.rotate(o.tense ? 0.22 : -0.12); x.scale(0.78, 0.78); x.translate(-1150, -400);
   const head = (x) => { ell(x, 1190, 370, 160, 150, 0); ell(x, 1035, 440, 125, 80, 0.12); };
   const ear = (x) => { x.moveTo(1235, 300); x.bezierCurveTo(1340, 300, 1370, 470, 1330, 610); x.bezierCurveTo(1300, 660, 1230, 650, 1215, 590); x.bezierCurveTo(1200, 480, 1200, 360, 1235, 300); };
   furFill(x, head, [900, 210, 1360, 530], (px, py) => Math.atan2(py - 420, px - 980) * 0.5 + 0.1, litFrom(1120, 300, 330, 0.12), { seed: seed + 6, n: 6500, len: 14, w: 1.8 });
@@ -483,12 +484,22 @@ export const etchedBellyRetriever = (x, o = {}) => {
   contour(x, [[1135, 230], [1080, 250], [1010, 320], [960, 380], [915, 420]], 4);
   contour(x, [[930, 470], [990, 505], [1070, 512], [1140, 495]], 3.5);
   contour(x, [[1235, 300], [1340, 330], [1370, 470], [1330, 610], [1270, 650], [1215, 590]], 3.2);
-  // a relaxed open mouth, tongue just showing
-  x.fillStyle = "#c46a6a"; x.beginPath(); ell(x, 1000, 500, 34, 22, 0.2); x.fill();
   const ex = 1095, ey = 355;
-  x.fillStyle = "#07080a"; x.beginPath(); ell(x, ex, ey, 30, 24, -0.15); x.fill();
-  x.strokeStyle = CREAM; x.lineWidth = 3.5; x.globalAlpha = 0.95; x.beginPath(); x.ellipse(ex, ey, 34, 28, -0.15, Math.PI * 1.05, Math.PI * 1.95); x.stroke();
-  x.globalAlpha = 1; x.fillStyle = CREAM; x.beginPath(); x.arc(ex - 9, ey - 8, 7, 0, Math.PI * 2); x.fill();
+  if (o.tense) {
+    // mouth closed tight; whale eye: the white shows at the front corner, the iris pushed back toward the hand
+    contour(x, [[935, 470], [985, 492], [1040, 496]], 3.5, CREAM, 0.8);
+    x.fillStyle = "#efe4cc"; x.beginPath(); ell(x, ex, ey, 36, 24, -0.15); x.fill();
+    x.fillStyle = "#07080a"; x.beginPath(); ell(x, ex + 14, ey - 2, 21, 21, 0); x.fill();
+    x.strokeStyle = "#07080a"; x.lineWidth = 4; x.beginPath(); x.ellipse(ex, ey, 37, 25, -0.15, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = CREAM; x.lineWidth = 3.5; x.globalAlpha = 0.95; x.beginPath(); x.ellipse(ex, ey - 3, 42, 30, -0.15, Math.PI * 1.08, Math.PI * 1.92); x.stroke();
+    x.globalAlpha = 1; x.fillStyle = CREAM; x.beginPath(); x.arc(ex + 8, ey - 9, 5, 0, Math.PI * 2); x.fill();
+  } else {
+    // a relaxed open mouth, tongue just showing
+    x.fillStyle = "#c46a6a"; x.beginPath(); ell(x, 1000, 500, 34, 22, 0.2); x.fill();
+    x.fillStyle = "#07080a"; x.beginPath(); ell(x, ex, ey, 30, 24, -0.15); x.fill();
+    x.strokeStyle = CREAM; x.lineWidth = 3.5; x.globalAlpha = 0.95; x.beginPath(); x.ellipse(ex, ey, 34, 28, -0.15, Math.PI * 1.05, Math.PI * 1.95); x.stroke();
+    x.globalAlpha = 1; x.fillStyle = CREAM; x.beginPath(); x.arc(ex - 9, ey - 8, 7, 0, Math.PI * 2); x.fill();
+  }
   x.fillStyle = "#07080a"; x.beginPath(); ell(x, 922, 425, 40, 30, 0.2); x.fill();
   x.lineWidth = 2.5; x.beginPath(); x.ellipse(922, 425, 42, 32, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
   x.globalAlpha = 0.85; x.beginPath(); x.arc(912, 414, 6, 0, Math.PI * 2); x.fill();
@@ -507,5 +518,68 @@ export const etchedYawn = (x, o = {}) => {
   x.fillStyle = "#c46a6a"; x.beginPath(); x.moveTo(945, 560); x.quadraticCurveTo(1000, 520, 1060, 545); x.quadraticCurveTo(1020, 590, 960, 580); x.closePath(); x.fill();
   x.strokeStyle = "#8e4646"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(970, 562); x.quadraticCurveTo(1000, 548, 1035, 553); x.stroke();
   x.strokeStyle = CREAM; x.lineWidth = 3; x.globalAlpha = 0.9; x.beginPath(); x.moveTo(925, 440); x.quadraticCurveTo(1000, 472, 1112, 470); x.quadraticCurveTo(1040, 605, 958, 590); x.stroke();
+  x.restore();
+};
+
+/** a small owner kneeling on one knee, side view facing right, one arm reaching forward; the open hand at (hx, hy) in
+ * local coords; o.x / o.s place it (the floor point (450, 1000) maps to (o.x, 1000)) */
+export const ownerKneel = (x, o = {}) => {
+  const hx = o.hx ?? 900, hy = o.hy ?? 730;
+  const parts = [
+    (x) => x.arc(450, 560, 48, 0, Math.PI * 2),
+    (x) => { x.moveTo(400, 610); x.quadraticCurveTo(470, 595, 520, 625); x.lineTo(470, 810); x.lineTo(345, 800); x.closePath(); },
+    (x) => limbPath(x, [[380, 790], [320, 985], [205, 990]], 30),
+    (x) => limbPath(x, [[440, 790], [590, 830], [600, 990]], 30),
+    (x) => { x.moveTo(600, 975); x.lineTo(680, 980); x.lineTo(680, 1000); x.lineTo(600, 1000); x.closePath(); },
+    (x) => limbPath(x, [[495, 640], [660, 655], [hx - 30, hy]], 22),
+    (x) => { x.moveTo(hx - 40, hy - 18); x.lineTo(hx + 18, hy - 22); x.lineTo(hx + 24, hy + 6); x.lineTo(hx - 40, hy + 20); x.closePath(); },
+  ];
+  const fillAll = (x) => parts.forEach((p) => { x.beginPath(); p(x); x.fill(); });
+  x.save();
+  x.translate(o.x ?? 450, 1000); x.scale(o.s ?? 1, o.s ?? 1); x.translate(-450, -1000);
+  x.fillStyle = CREAM; x.globalAlpha = 0.7;
+  [[3, -3], [-3, -3], [3, 3], [-3, 3]].forEach(([dx, dy]) => { x.save(); x.translate(dx, dy); fillAll(x); x.restore(); });
+  x.globalAlpha = 1; x.fillStyle = "#1b1d24"; fillAll(x);
+  x.restore();
+};
+
+/** a retriever lying down (sphinx pose, facing left), head raised mid-yawn: jaw wide, eyes half-closed and turned a
+ * little away, ears swept back. Canvas coords: the head at about (1080, 620), the body along the floor to x ≈ 1880. */
+export const etchedLyingYawn = (x, o = {}) => {
+  const seed = o.seed ?? 20;
+  const torso = (x) => { ell(x, 1450, 870, 380, 130, 0.03); ell(x, 1170, 840, 175, 150, 0); ell(x, 1700, 845, 190, 160, 0); ell(x, 1180, 720, 120, 160, -0.45); };
+  const legs = (x) => { limbPath(x, [[1110, 930], [960, 972], [835, 982]], 40); limbPath(x, [[1210, 955], [1060, 1000], [930, 1004]], 38); };
+  const paws = (x) => { ell(x, 820, 985, 52, 26, 0); ell(x, 915, 1008, 50, 24, 0); ell(x, 1555, 995, 62, 26, 0); };
+  const tail = (x) => { x.moveTo(1850, 900); x.bezierCurveTo(1900, 930, 1915, 980, 1912, 1030); x.bezierCurveTo(1880, 1000, 1860, 960, 1825, 930); x.closePath(); };
+  x.save(); x.globalAlpha = 0.25; x.fillStyle = "#000"; x.beginPath(); ell(x, 1330, 1020, 640, 30); x.fill(); x.restore();
+  furFill(x, tail, [1810, 880, 1920, 1040], () => 1.2, litFrom(1860, 920, 200, 0.1), { seed: seed + 1, n: 700, len: 26 });
+  furFill(x, torso, [990, 560, 1900, 1010], (px, py) => (px < 1250 ? 1.5 : 0.05), litFrom(1180, 700, 620, 0.07), { seed, n: 10000, len: 26 });
+  hatch(x, torso, [990, 560, 1900, 1010], 0.6, 9, (px, py) => clamp((py - 860) / 160 + (px - 1500) / 1200) * 0.6, { w: 1.3, a: 0.5 });
+  furFill(x, legs, [790, 900, 1230, 1030], () => 0.1, litFrom(950, 950, 300, 0.25), { seed: seed + 2, n: 2600, len: 16 });
+  furFill(x, paws, [760, 950, 1630, 1040], () => 0.05, litFrom(900, 970, 500, 0.4), { seed: seed + 4, n: 1400, len: 9, w: 1.6 });
+  contour(x, [[1260, 705], [1420, 738], [1580, 724], [1700, 688], [1840, 740]], 3); // back line
+  contour(x, [[1080, 800], [1060, 880], [1090, 930]], 3, CREAM, 0.7); // chest front
+  // the head, raised and tipped up into the yawn
+  x.save(); x.translate(o.hx ?? 1090, o.hy ?? 590); x.rotate(0.32); x.scale(0.95, 0.95); x.translate(-1190, -370);
+  const head = (x) => { ell(x, 1190, 370, 160, 150, 0); ell(x, 1035, 440, 125, 80, 0.12); };
+  const ear = (x) => { x.save(); x.translate(1235, 300); x.rotate(-0.15); x.translate(-1235, -300); x.moveTo(1235, 300); x.bezierCurveTo(1340, 300, 1370, 470, 1330, 610); x.bezierCurveTo(1300, 660, 1230, 650, 1215, 590); x.bezierCurveTo(1200, 480, 1200, 360, 1235, 300); x.restore(); };
+  furFill(x, head, [900, 210, 1360, 530], (px, py) => Math.atan2(py - 420, px - 980) * 0.5 + 0.1, litFrom(1120, 300, 330, 0.12), { seed: seed + 3, n: 6500, len: 14, w: 1.8 });
+  furFill(x, ear, [1180, 280, 1480, 640], (px, py) => 1.2 + (px - 1280) / 900, litFrom(1250, 340, 260, 0.03), { seed: seed + 5, n: 2000, len: 30, w: 2.2 });
+  // the yawn: the lower jaw dropped far open, lips drawn back to the corner, tongue curled
+  const jaw = (x) => { x.moveTo(1125, 470); x.quadraticCurveTo(1095, 720, 960, 728); x.quadraticCurveTo(895, 712, 902, 650); x.lineTo(962, 690); x.quadraticCurveTo(1062, 664, 1112, 482); x.closePath(); };
+  furFill(x, jaw, [880, 460, 1140, 740], () => Math.PI - 1.0, litFrom(1000, 690, 220, 0.2), { seed: seed + 9, n: 1600, len: 12 });
+  x.fillStyle = "#1a0b0b"; x.beginPath(); x.moveTo(916, 452); x.quadraticCurveTo(1010, 472, 1116, 478); x.quadraticCurveTo(1062, 664, 962, 692); x.quadraticCurveTo(900, 650, 916, 452); x.fill();
+  x.fillStyle = "#c46a6a"; x.beginPath(); x.moveTo(925, 650); x.quadraticCurveTo(985, 598, 1050, 612); x.quadraticCurveTo(1012, 690, 952, 684); x.closePath(); x.fill();
+  x.strokeStyle = "#8e4646"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(950, 655); x.quadraticCurveTo(985, 630, 1025, 630); x.stroke();
+  x.strokeStyle = CREAM; x.lineWidth = 3; x.globalAlpha = 0.9; x.beginPath(); x.moveTo(916, 452); x.quadraticCurveTo(1010, 474, 1118, 478); x.quadraticCurveTo(1062, 668, 960, 694); x.stroke(); x.globalAlpha = 1;
+  // eye half-closed, the iris drifting back and away from the owner
+  const ex = 1095, ey = 355;
+  x.fillStyle = "#07080a"; x.beginPath(); ell(x, ex, ey + 4, 30, 15, -0.15); x.fill();
+  x.fillStyle = CREAM; x.globalAlpha = 0.9; x.beginPath(); x.arc(ex + 12, ey + 4, 4, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 4; x.globalAlpha = 0.95; x.beginPath(); x.moveTo(ex - 36, ey + 2); x.quadraticCurveTo(ex, ey - 8, ex + 36, ey - 6); x.stroke(); // heavy upper lid
+  x.lineWidth = 2; x.globalAlpha = 0.55; x.beginPath(); x.ellipse(ex, ey + 6, 34, 18, -0.15, Math.PI * 0.15, Math.PI * 0.85); x.stroke();
+  x.globalAlpha = 1; x.fillStyle = "#07080a"; x.beginPath(); ell(x, 922, 425, 40, 30, 0.2); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 2.5; x.beginPath(); x.ellipse(922, 425, 42, 32, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+  x.globalAlpha = 0.85; x.beginPath(); x.arc(912, 414, 6, 0, Math.PI * 2); x.fill();
   x.restore();
 };
