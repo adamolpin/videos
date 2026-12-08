@@ -40,7 +40,7 @@ const dogBody = (x, o, m) => {
   const col = (c) => m.mono ?? c;
   const g = m.grow ?? 0;
   const B = col(o.color ?? DOG.body), D = col(o.dark ?? DOG.dark), L = col(o.light ?? DOG.light);
-  const sit = clamp(o.sit ?? 0), lie = clamp(o.lie ?? 0), jump = clamp(o.jump ?? 0);
+  const sit = clamp(o.sit ?? 0), lie = clamp(o.lie ?? 0), jump = clamp(o.jump ?? 0), bow = clamp(o.bow ?? 0);
   const ph = o.walk;
   const leg = 34 + g * 2;
   // torso: hip and shoulder points
@@ -52,6 +52,9 @@ const dogBody = (x, o, m) => {
   // jump: the body rears up, front paws off the ground
   hip = [lerp(hip[0], -60, jump), lerp(hip[1], -170, jump)];
   sh = [lerp(sh[0], 55, jump), lerp(sh[1], -330, jump)];
+  // play bow: chest drops to the floor, front legs flat out in front, rear end stays up
+  hip = [lerp(hip[0], -90, bow), lerp(hip[1], -180, bow)];
+  sh = [lerp(sh[0], 105, bow), lerp(sh[1], -72, bow)];
   const bob = ph != null ? -6 * Math.abs(Math.cos(ph)) : 0;
   hip = [hip[0], hip[1] + bob];
   sh = [sh[0], sh[1] + bob];
@@ -87,7 +90,7 @@ const dogBody = (x, o, m) => {
       line(x, knee[0], knee[1], paw[0], paw[1], leg, c);
     }
     // front leg
-    if (lie > 0.5) {
+    if (lie > 0.5 || bow > 0.5) {
       line(x, sh[0], sh[1] + 15, sh[0] + 150 - off * 26, -leg / 2 + 2, leg, c);
     } else {
       const sw = ph != null ? Math.sin(ph + (near ? Math.PI : 0)) * 22 : near ? -2 : 4;
@@ -111,6 +114,7 @@ const dogBody = (x, o, m) => {
   let hc = [sh[0] + 62, sh[1] - 92 - lift];
   if (lie > 0.5) hc = [lerp(sh[0] + 85, sh[0] + 120, chin), lerp(sh[1] - 78, -64, chin)];
   if (jump > 0.3) hc = [sh[0] + 70, sh[1] - 80];
+  if (bow > 0.5) hc = [sh[0] + 70, sh[1] - 78 - lift];
   line(x, sh[0], sh[1], hc[0] - 8, hc[1] + 20, 80 + g * 2, B);
   // collar
   if (!m.mono) {

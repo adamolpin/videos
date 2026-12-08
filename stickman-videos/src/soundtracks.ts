@@ -62,4 +62,5 @@ export { SOUND as DogSleep } from "./videos/dog-sleep/DogSleep";
 export { SOUND as DogLove } from "./videos/dog-love/DogLove";
 export { SOUND as DogGaze } from "./videos/dog-gaze/DogGaze";
 export { SOUND as DogToys } from "./videos/dog-toys/DogToys";
+export { SOUND as DogStretch } from "./videos/dog-stretch/DogStretch";
 // @videos-soundtracks

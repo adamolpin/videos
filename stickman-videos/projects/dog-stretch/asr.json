@@ -1,0 +1,7292 @@
+{
+ "language": "en",
+ "segments": [
+  {
+   "start": 0,
+   "end": 4.96,
+   "text": " You just got home. Key in the lock, door swings open, and before you've even set your bag down,",
+   "words": [
+    {
+     "word": " You",
+     "start": 0,
+     "end": 0.1,
+     "probability": 0.8348639011383057
+    },
+    {
+     "word": " just",
+     "start": 0.1,
+     "end": 0.26,
+     "probability": 0.9987081289291382
+    },
+    {
+     "word": " got",
+     "start": 0.26,
+     "end": 0.42,
+     "probability": 0.9998736381530762
+    },
+    {
+     "word": " home.",
+     "start": 0.42,
+     "end": 0.7,
+     "probability": 0.9998469352722168
+    },
+    {
+     "word": " Key",
+     "start": 1.08,
+     "end": 1.46,
+     "probability": 0.9964781403541565
+    },
+    {
+     "word": " in",
+     "start": 1.46,
+     "end": 1.58,
+     "probability": 0.9992560744285583
+    },
+    {
+     "word": " the",
+     "start": 1.58,
+     "end": 1.66,
+     "probability": 0.9999809265136719
+    },
+    {
+     "word": " lock,",
+     "start": 1.66,
+     "end": 1.92,
+     "probability": 0.9993870258331299
+    },
+    {
+     "word": " door",
+     "start": 2.1,
+     "end": 2.36,
+     "probability": 0.9992932081222534
+    },
+    {
+     "word": " swings",
+     "start": 2.36,
+     "end": 2.72,
+     "probability": 0.9999352693557739
+    },
+    {
+     "word": " open,",
+     "start": 2.72,
+     "end": 3,
+     "probability": 0.999971866607666
+    },
+    {
+     "word": " and",
+     "start": 3,
+     "end": 3.54,
+     "probability": 0.999578058719635
+    },
+    {
+     "word": " before",
+     "start": 3.54,
+     "end": 3.76,
+     "probability": 0.9998600482940674
+    },
+    {
+     "word": " you've",
+     "start": 3.76,
+     "end": 4.02,
+     "probability": 0.9997176826000214
+    },
+    {
+     "word": " even",
+     "start": 4.02,
+     "end": 4.16,
+     "probability": 0.9998260140419006
+    },
+    {
+     "word": " set",
+     "start": 4.16,
+     "end": 4.4,
+     "probability": 0.9976183772087097
+    },
+    {
+     "word": " your",
+     "start": 4.4,
+     "end": 4.52,
+     "probability": 0.9998946189880371
+    },
+    {
+     "word": " bag",
+     "start": 4.52,
+     "end": 4.74,
+     "probability": 0.9973714351654053
+    },
+    {
+     "word": " down,",
+     "start": 4.74,
+     "end": 4.96,
+     "probability": 0.9999370574951172
+    }
+   ]
+  },
+  {
+   "start": 5.08,
+   "end": 11.58,
+   "text": " your dog hits the floor. Front paws stretched way out in front, chest low, tail shooting straight",
+   "words": [
+    {
+     "word": " your",
+     "start": 5.08,
+     "end": 5.14,
+     "probability": 0.9991365075111389
+    },
+    {
+     "word": " dog",
+     "start": 5.14,
+     "end": 5.44,
+     "probability": 0.9998555183410645
+    },
+    {
+     "word": " hits",
+     "start": 5.44,
+     "end": 5.7,
+     "probability": 0.9997864365577698
+    },
+    {
+     "word": " the",
+     "start": 5.7,
+     "end": 5.84,
+     "probability": 0.9999366998672485
+    },
+    {
+     "word": " floor.",
+     "start": 5.84,
+     "end": 6.14,
+     "probability": 0.9999268054962158
+    },
+    {
+     "word": " Front",
+     "start": 6.62,
+     "end": 7.14,
+     "probability": 0.9990978240966797
+    },
+    {
+     "word": " paws",
+     "start": 7.14,
+     "end": 7.6,
+     "probability": 0.9947894811630249
+    },
+    {
+     "word": " stretched",
+     "start": 7.6,
+     "end": 8.02,
+     "probability": 0.9969605803489685
+    },
+    {
+     "word": " way",
+     "start": 8.02,
+     "end": 8.4,
+     "probability": 0.9997900128364563
+    },
+    {
+     "word": " out",
+     "start": 8.4,
+     "end": 8.72,
+     "probability": 0.9997851252555847
+    },
+    {
+     "word": " in",
+     "start": 8.72,
+     "end": 8.86,
+     "probability": 0.9999568462371826
+    },
+    {
+     "word": " front,",
+     "start": 8.86,
+     "end": 9.1,
+     "probability": 0.9999923706054688
+    },
+    {
+     "word": " chest",
+     "start": 9.52,
+     "end": 9.84,
+     "probability": 0.999679684638977
+    },
+    {
+     "word": " low,",
+     "start": 9.84,
+     "end": 10.18,
+     "probability": 0.999824583530426
+    },
+    {
+     "word": " tail",
+     "start": 10.66,
+     "end": 10.92,
+     "probability": 0.9975479245185852
+    },
+    {
+     "word": " shooting",
+     "start": 10.92,
+     "end": 11.3,
+     "probability": 0.9998190999031067
+    },
+    {
+     "word": " straight",
+     "start": 11.3,
+     "end": 11.58,
+     "probability": 0.9998939037322998
+    }
+   ]
+  },
+  {
+   "start": 11.58,
+   "end": 16.56,
+   "text": " up and wagging like it's trying to lift off. You smell the familiar warmth of the house.",
+   "words": [
+    {
+     "word": " up",
+     "start": 11.58,
+     "end": 11.84,
+     "probability": 0.9999469518661499
+    },
+    {
+     "word": " and",
+     "start": 11.84,
+     "end": 12.22,
+     "probability": 0.7636784315109253
+    },
+    {
+     "word": " wagging",
+     "start": 12.22,
+     "end": 12.6,
+     "probability": 0.9996855854988098
+    },
+    {
+     "word": " like",
+     "start": 12.6,
+     "end": 12.8,
+     "probability": 0.9998900890350342
+    },
+    {
+     "word": " it's",
+     "start": 12.8,
+     "end": 12.98,
+     "probability": 0.9999591708183289
+    },
+    {
+     "word": " trying",
+     "start": 12.98,
+     "end": 13.2,
+     "probability": 0.9996377229690552
+    },
+    {
+     "word": " to",
+     "start": 13.2,
+     "end": 13.38,
+     "probability": 0.9999790191650391
+    },
+    {
+     "word": " lift",
+     "start": 13.38,
+     "end": 13.56,
+     "probability": 0.9997977614402771
+    },
+    {
+     "word": " off.",
+     "start": 13.56,
+     "end": 13.9,
+     "probability": 0.9999195337295532
+    },
+    {
+     "word": " You",
+     "start": 14.26,
+     "end": 14.78,
+     "probability": 0.9997984766960144
+    },
+    {
+     "word": " smell",
+     "start": 14.78,
+     "end": 15.1,
+     "probability": 0.9996356964111328
+    },
+    {
+     "word": " the",
+     "start": 15.1,
+     "end": 15.3,
+     "probability": 0.9998052716255188
+    },
+    {
+     "word": " familiar",
+     "start": 15.3,
+     "end": 15.62,
+     "probability": 0.9995837807655334
+    },
+    {
+     "word": " warmth",
+     "start": 15.62,
+     "end": 16.04,
+     "probability": 0.9999449253082275
+    },
+    {
+     "word": " of",
+     "start": 16.04,
+     "end": 16.18,
+     "probability": 0.9998871088027954
+    },
+    {
+     "word": " the",
+     "start": 16.18,
+     "end": 16.26,
+     "probability": 0.9997970461845398
+    },
+    {
+     "word": " house.",
+     "start": 16.26,
+     "end": 16.56,
+     "probability": 0.9998915195465088
+    }
+   ]
+  },
+  {
+   "start": 16.82,
+   "end": 21.44,
+   "text": " You hear that little huff they make, and you probably think the same thing most people think.",
+   "words": [
+    {
+     "word": " You",
+     "start": 16.82,
+     "end": 17.16,
+     "probability": 0.9993471503257751
+    },
+    {
+     "word": " hear",
+     "start": 17.16,
+     "end": 17.38,
+     "probability": 0.9995471835136414
+    },
+    {
+     "word": " that",
+     "start": 17.38,
+     "end": 17.62,
+     "probability": 0.9999020099639893
+    },
+    {
+     "word": " little",
+     "start": 17.62,
+     "end": 17.84,
+     "probability": 0.9999418258666992
+    },
+    {
+     "word": " huff",
+     "start": 17.84,
+     "end": 18.14,
+     "probability": 0.9972734451293945
+    },
+    {
+     "word": " they",
+     "start": 18.14,
+     "end": 18.38,
+     "probability": 0.9995484948158264
+    },
+    {
+     "word": " make,",
+     "start": 18.38,
+     "end": 18.66,
+     "probability": 0.9999560117721558
+    },
+    {
+     "word": " and",
+     "start": 18.68,
+     "end": 19.24,
+     "probability": 0.9998188614845276
+    },
+    {
+     "word": " you",
+     "start": 19.24,
+     "end": 19.36,
+     "probability": 0.9999581575393677
+    },
+    {
+     "word": " probably",
+     "start": 19.36,
+     "end": 19.68,
+     "probability": 0.999498724937439
+    },
+    {
+     "word": " think",
+     "start": 19.68,
+     "end": 19.96,
+     "probability": 0.9999494552612305
+    },
+    {
+     "word": " the",
+     "start": 19.96,
+     "end": 20.14,
+     "probability": 0.9997413754463196
+    },
+    {
+     "word": " same",
+     "start": 20.14,
+     "end": 20.38,
+     "probability": 0.9996355772018433
+    },
+    {
+     "word": " thing",
+     "start": 20.38,
+     "end": 20.58,
+     "probability": 0.9996882677078247
+    },
+    {
+     "word": " most",
+     "start": 20.58,
+     "end": 20.86,
+     "probability": 0.9990346431732178
+    },
+    {
+     "word": " people",
+     "start": 20.86,
+     "end": 21.16,
+     "probability": 0.9998255372047424
+    },
+    {
+     "word": " think.",
+     "start": 21.16,
+     "end": 21.44,
+     "probability": 0.9996815919876099
+    }
+   ]
+  },
+  {
+   "start": 21.72,
+   "end": 28.32,
+   "text": " Ah, they were napping. Cute stretch. That's the wrong read. Most owners see that move and file it",
+   "words": [
+    {
+     "word": " Ah,",
+     "start": 21.72,
+     "end": 22.12,
+     "probability": 0.5079312324523926
+    },
+    {
+     "word": " they",
+     "start": 22.34,
+     "end": 22.52,
+     "probability": 0.9999237060546875
+    },
+    {
+     "word": " were",
+     "start": 22.52,
+     "end": 22.66,
+     "probability": 0.9999679327011108
+    },
+    {
+     "word": " napping.",
+     "start": 22.66,
+     "end": 23.08,
+     "probability": 0.9995346069335938
+    },
+    {
+     "word": " Cute",
+     "start": 23.56,
+     "end": 23.9,
+     "probability": 0.9979410767555237
+    },
+    {
+     "word": " stretch.",
+     "start": 23.9,
+     "end": 24.24,
+     "probability": 0.9975797533988953
+    },
+    {
+     "word": " That's",
+     "start": 24.86,
+     "end": 25.32,
+     "probability": 0.9998107552528381
+    },
+    {
+     "word": " the",
+     "start": 25.32,
+     "end": 25.44,
+     "probability": 0.9998032450675964
+    },
+    {
+     "word": " wrong",
+     "start": 25.44,
+     "end": 25.66,
+     "probability": 0.9998040795326233
+    },
+    {
+     "word": " read.",
+     "start": 25.66,
+     "end": 25.94,
+     "probability": 0.9902880191802979
+    },
+    {
+     "word": " Most",
+     "start": 26.26,
+     "end": 26.64,
+     "probability": 0.9968177080154419
+    },
+    {
+     "word": " owners",
+     "start": 26.64,
+     "end": 26.94,
+     "probability": 0.9985817670822144
+    },
+    {
+     "word": " see",
+     "start": 26.94,
+     "end": 27.24,
+     "probability": 0.9996782541275024
+    },
+    {
+     "word": " that",
+     "start": 27.24,
+     "end": 27.48,
+     "probability": 0.9999065399169922
+    },
+    {
+     "word": " move",
+     "start": 27.48,
+     "end": 27.74,
+     "probability": 0.9997419714927673
+    },
+    {
+     "word": " and",
+     "start": 27.74,
+     "end": 27.92,
+     "probability": 0.9994578957557678
+    },
+    {
+     "word": " file",
+     "start": 27.92,
+     "end": 28.18,
+     "probability": 0.9994418025016785
+    },
+    {
+     "word": " it",
+     "start": 28.18,
+     "end": 28.32,
+     "probability": 0.9999473094940186
+    }
+   ]
+  },
+  {
+   "start": 28.32,
+   "end": 33,
+   "text": " under muscle stretch after a long nap, but researchers who study canine communication",
+   "words": [
+    {
+     "word": " under",
+     "start": 28.32,
+     "end": 28.54,
+     "probability": 0.9546635746955872
+    },
+    {
+     "word": " muscle",
+     "start": 28.54,
+     "end": 29.04,
+     "probability": 0.8954410552978516
+    },
+    {
+     "word": " stretch",
+     "start": 29.04,
+     "end": 29.42,
+     "probability": 0.9969958066940308
+    },
+    {
+     "word": " after",
+     "start": 29.42,
+     "end": 29.7,
+     "probability": 0.9981526732444763
+    },
+    {
+     "word": " a",
+     "start": 29.7,
+     "end": 29.84,
+     "probability": 0.9997283816337585
+    },
+    {
+     "word": " long",
+     "start": 29.84,
+     "end": 30.1,
+     "probability": 0.9996891021728516
+    },
+    {
+     "word": " nap,",
+     "start": 30.1,
+     "end": 30.38,
+     "probability": 0.9996850490570068
+    },
+    {
+     "word": " but",
+     "start": 30.66,
+     "end": 31.1,
+     "probability": 0.9991496801376343
+    },
+    {
+     "word": " researchers",
+     "start": 31.1,
+     "end": 31.5,
+     "probability": 0.9993667006492615
+    },
+    {
+     "word": " who",
+     "start": 31.5,
+     "end": 31.76,
+     "probability": 0.999657392501831
+    },
+    {
+     "word": " study",
+     "start": 31.76,
+     "end": 32.06,
+     "probability": 0.9997532963752747
+    },
+    {
+     "word": " canine",
+     "start": 32.06,
+     "end": 32.46,
+     "probability": 0.9978331923484802
+    },
+    {
+     "word": " communication",
+     "start": 32.46,
+     "end": 33,
+     "probability": 0.9992150068283081
+    }
+   ]
+  },
+  {
+   "start": 33,
+   "end": 37.86,
+   "text": " have been looking at this posture for decades, and it points to something much more deliberate than a",
+   "words": [
+    {
+     "word": " have",
+     "start": 33,
+     "end": 33.52,
+     "probability": 0.9981478452682495
+    },
+    {
+     "word": " been",
+     "start": 33.52,
+     "end": 33.64,
+     "probability": 0.9996334314346313
+    },
+    {
+     "word": " looking",
+     "start": 33.64,
+     "end": 33.88,
+     "probability": 0.99891197681427
+    },
+    {
+     "word": " at",
+     "start": 33.88,
+     "end": 34.06,
+     "probability": 0.9997515082359314
+    },
+    {
+     "word": " this",
+     "start": 34.06,
+     "end": 34.24,
+     "probability": 0.9992270469665527
+    },
+    {
+     "word": " posture",
+     "start": 34.24,
+     "end": 34.62,
+     "probability": 0.9988144636154175
+    },
+    {
+     "word": " for",
+     "start": 34.62,
+     "end": 34.82,
+     "probability": 0.9997746348381042
+    },
+    {
+     "word": " decades,",
+     "start": 34.82,
+     "end": 35.24,
+     "probability": 0.9997854828834534
+    },
+    {
+     "word": " and",
+     "start": 35.24,
+     "end": 35.86,
+     "probability": 0.9998955726623535
+    },
+    {
+     "word": " it",
+     "start": 35.86,
+     "end": 35.96,
+     "probability": 0.9999301433563232
+    },
+    {
+     "word": " points",
+     "start": 35.96,
+     "end": 36.2,
+     "probability": 0.9995960593223572
+    },
+    {
+     "word": " to",
+     "start": 36.2,
+     "end": 36.36,
+     "probability": 0.9997082352638245
+    },
+    {
+     "word": " something",
+     "start": 36.36,
+     "end": 36.66,
+     "probability": 0.9998277425765991
+    },
+    {
+     "word": " much",
+     "start": 36.66,
+     "end": 36.92,
+     "probability": 0.999550998210907
+    },
+    {
+     "word": " more",
+     "start": 36.92,
+     "end": 37.12,
+     "probability": 0.9999347925186157
+    },
+    {
+     "word": " deliberate",
+     "start": 37.12,
+     "end": 37.48,
+     "probability": 0.9998772144317627
+    },
+    {
+     "word": " than",
+     "start": 37.48,
+     "end": 37.72,
+     "probability": 0.9995324611663818
+    },
+    {
+     "word": " a",
+     "start": 37.72,
+     "end": 37.86,
+     "probability": 0.9998791217803955
+    }
+   ]
+  },
+  {
+   "start": 37.86,
+   "end": 43.56,
+   "text": " yawn with legs. There's also one thing most owners get wrong in how they respond, and we'll get to",
+   "words": [
+    {
+     "word": " yawn",
+     "start": 37.86,
+     "end": 38.2,
+     "probability": 0.998912900686264
+    },
+    {
+     "word": " with",
+     "start": 38.2,
+     "end": 38.38,
+     "probability": 0.9999285936355591
+    },
+    {
+     "word": " legs.",
+     "start": 38.38,
+     "end": 38.74,
+     "probability": 0.9999152421951294
+    },
+    {
+     "word": " There's",
+     "start": 39.24,
+     "end": 39.76,
+     "probability": 0.9996077120304108
+    },
+    {
+     "word": " also",
+     "start": 39.76,
+     "end": 40.04,
+     "probability": 0.9995835423469543
+    },
+    {
+     "word": " one",
+     "start": 40.04,
+     "end": 40.28,
+     "probability": 0.9999310970306396
+    },
+    {
+     "word": " thing",
+     "start": 40.28,
+     "end": 40.48,
+     "probability": 0.9997474551200867
+    },
+    {
+     "word": " most",
+     "start": 40.48,
+     "end": 40.76,
+     "probability": 0.9996159076690674
+    },
+    {
+     "word": " owners",
+     "start": 40.76,
+     "end": 41.02,
+     "probability": 0.9983735084533691
+    },
+    {
+     "word": " get",
+     "start": 41.02,
+     "end": 41.24,
+     "probability": 0.9998815059661865
+    },
+    {
+     "word": " wrong",
+     "start": 41.24,
+     "end": 41.54,
+     "probability": 0.9993782043457031
+    },
+    {
+     "word": " in",
+     "start": 41.54,
+     "end": 41.72,
+     "probability": 0.9978055357933044
+    },
+    {
+     "word": " how",
+     "start": 41.72,
+     "end": 41.86,
+     "probability": 0.9995145797729492
+    },
+    {
+     "word": " they",
+     "start": 41.86,
+     "end": 42,
+     "probability": 0.9998980760574341
+    },
+    {
+     "word": " respond,",
+     "start": 42,
+     "end": 42.5,
+     "probability": 0.9998149275779724
+    },
+    {
+     "word": " and",
+     "start": 42.58,
+     "end": 43.06,
+     "probability": 0.9999468326568604
+    },
+    {
+     "word": " we'll",
+     "start": 43.06,
+     "end": 43.26,
+     "probability": 0.999932587146759
+    },
+    {
+     "word": " get",
+     "start": 43.26,
+     "end": 43.42,
+     "probability": 0.9999527931213379
+    },
+    {
+     "word": " to",
+     "start": 43.42,
+     "end": 43.56,
+     "probability": 0.9999780654907227
+    }
+   ]
+  },
+  {
+   "start": 43.56,
+   "end": 50.06,
+   "text": " that because it changes the whole interaction. First, the basics. The posture has a name. The",
+   "words": [
+    {
+     "word": " that",
+     "start": 43.56,
+     "end": 43.8,
+     "probability": 0.9992126226425171
+    },
+    {
+     "word": " because",
+     "start": 43.8,
+     "end": 44.28,
+     "probability": 0.8612672090530396
+    },
+    {
+     "word": " it",
+     "start": 44.28,
+     "end": 44.48,
+     "probability": 0.999904990196228
+    },
+    {
+     "word": " changes",
+     "start": 44.48,
+     "end": 44.8,
+     "probability": 0.9997023940086365
+    },
+    {
+     "word": " the",
+     "start": 44.8,
+     "end": 45.02,
+     "probability": 0.9997522234916687
+    },
+    {
+     "word": " whole",
+     "start": 45.02,
+     "end": 45.26,
+     "probability": 0.9986336827278137
+    },
+    {
+     "word": " interaction.",
+     "start": 45.26,
+     "end": 45.78,
+     "probability": 0.9997612833976746
+    },
+    {
+     "word": " First,",
+     "start": 46.42,
+     "end": 46.98,
+     "probability": 0.99909508228302
+    },
+    {
+     "word": " the",
+     "start": 47.22,
+     "end": 47.42,
+     "probability": 0.9993446469306946
+    },
+    {
+     "word": " basics.",
+     "start": 47.42,
+     "end": 47.78,
+     "probability": 0.9990578293800354
+    },
+    {
+     "word": " The",
+     "start": 48.08,
+     "end": 48.52,
+     "probability": 0.9997938275337219
+    },
+    {
+     "word": " posture",
+     "start": 48.52,
+     "end": 48.84,
+     "probability": 0.9995179176330566
+    },
+    {
+     "word": " has",
+     "start": 48.84,
+     "end": 49.1,
+     "probability": 0.9999113082885742
+    },
+    {
+     "word": " a",
+     "start": 49.1,
+     "end": 49.2,
+     "probability": 0.9999246597290039
+    },
+    {
+     "word": " name.",
+     "start": 49.2,
+     "end": 49.46,
+     "probability": 0.9993677735328674
+    },
+    {
+     "word": " The",
+     "start": 49.82,
+     "end": 50.06,
+     "probability": 0.9992398023605347
+    }
+   ]
+  },
+  {
+   "start": 50.06,
+   "end": 57.68,
+   "text": " play bow. Front legs extended forward, elbows dropped low or touching the ground, rear end up, tail raised",
+   "words": [
+    {
+     "word": " play",
+     "start": 50.06,
+     "end": 50.3,
+     "probability": 0.9621926546096802
+    },
+    {
+     "word": " bow.",
+     "start": 50.3,
+     "end": 50.56,
+     "probability": 0.6172501444816589
+    },
+    {
+     "word": " Front",
+     "start": 50.98,
+     "end": 51.54,
+     "probability": 0.999110758304596
+    },
+    {
+     "word": " legs",
+     "start": 51.54,
+     "end": 51.9,
+     "probability": 0.999873161315918
+    },
+    {
+     "word": " extended",
+     "start": 51.9,
+     "end": 52.32,
+     "probability": 0.9978493452072144
+    },
+    {
+     "word": " forward,",
+     "start": 52.32,
+     "end": 52.74,
+     "probability": 0.9996827840805054
+    },
+    {
+     "word": " elbows",
+     "start": 53.06,
+     "end": 53.58,
+     "probability": 0.999911904335022
+    },
+    {
+     "word": " dropped",
+     "start": 53.58,
+     "end": 53.92,
+     "probability": 0.9998036026954651
+    },
+    {
+     "word": " low",
+     "start": 53.92,
+     "end": 54.24,
+     "probability": 0.9996509552001953
+    },
+    {
+     "word": " or",
+     "start": 54.24,
+     "end": 54.46,
+     "probability": 0.9992485642433167
+    },
+    {
+     "word": " touching",
+     "start": 54.46,
+     "end": 54.76,
+     "probability": 0.9997408986091614
+    },
+    {
+     "word": " the",
+     "start": 54.76,
+     "end": 54.92,
+     "probability": 0.9998725652694702
+    },
+    {
+     "word": " ground,",
+     "start": 54.92,
+     "end": 55.22,
+     "probability": 0.9995794892311096
+    },
+    {
+     "word": " rear",
+     "start": 55.74,
+     "end": 56.04,
+     "probability": 0.9987599849700928
+    },
+    {
+     "word": " end",
+     "start": 56.04,
+     "end": 56.28,
+     "probability": 0.9995787739753723
+    },
+    {
+     "word": " up,",
+     "start": 56.28,
+     "end": 56.48,
+     "probability": 0.9993634819984436
+    },
+    {
+     "word": " tail",
+     "start": 56.94,
+     "end": 57.22,
+     "probability": 0.9949275255203247
+    },
+    {
+     "word": " raised",
+     "start": 57.22,
+     "end": 57.68,
+     "probability": 0.9992232322692871
+    }
+   ]
+  },
+  {
+   "start": 57.68,
+   "end": 63.62,
+   "text": " and usually moving. The foundational work goes back to the 1970s, when the ethologist Mark Bekoff",
+   "words": [
+    {
+     "word": " and",
+     "start": 57.68,
+     "end": 57.88,
+     "probability": 0.9297882318496704
+    },
+    {
+     "word": " usually",
+     "start": 57.88,
+     "end": 58.18,
+     "probability": 0.9963822364807129
+    },
+    {
+     "word": " moving.",
+     "start": 58.18,
+     "end": 58.58,
+     "probability": 0.9996635913848877
+    },
+    {
+     "word": " The",
+     "start": 58.92,
+     "end": 59.48,
+     "probability": 0.9995648264884949
+    },
+    {
+     "word": " foundational",
+     "start": 59.48,
+     "end": 59.9,
+     "probability": 0.9976851940155029
+    },
+    {
+     "word": " work",
+     "start": 59.9,
+     "end": 60.26,
+     "probability": 0.9999164342880249
+    },
+    {
+     "word": " goes",
+     "start": 60.26,
+     "end": 60.56,
+     "probability": 0.9992161989212036
+    },
+    {
+     "word": " back",
+     "start": 60.56,
+     "end": 60.76,
+     "probability": 0.9999600648880005
+    },
+    {
+     "word": " to",
+     "start": 60.76,
+     "end": 60.9,
+     "probability": 0.9999003410339355
+    },
+    {
+     "word": " the",
+     "start": 60.9,
+     "end": 60.98,
+     "probability": 0.999895453453064
+    },
+    {
+     "word": " 1970s,",
+     "start": 60.98,
+     "end": 61.84,
+     "probability": 0.9993826448917389
+    },
+    {
+     "word": " when",
+     "start": 61.9,
+     "end": 62.28,
+     "probability": 0.9997956156730652
+    },
+    {
+     "word": " the",
+     "start": 62.28,
+     "end": 62.4,
+     "probability": 0.999497652053833
+    },
+    {
+     "word": " ethologist",
+     "start": 62.4,
+     "end": 62.86,
+     "probability": 0.817822277545929
+    },
+    {
+     "word": " Mark",
+     "start": 62.86,
+     "end": 63.14,
+     "probability": 0.975162148475647
+    },
+    {
+     "word": " Bekoff",
+     "start": 63.14,
+     "end": 63.62,
+     "probability": 0.6225432852904002
+    }
+   ]
+  },
+  {
+   "start": 63.62,
+   "end": 69.84,
+   "text": " documented the same elbows-down, rear-up posture in infant coyotes, wolves, and domestic dogs, and",
+   "words": [
+    {
+     "word": " documented",
+     "start": 63.62,
+     "end": 64.14,
+     "probability": 0.9996638298034668
+    },
+    {
+     "word": " the",
+     "start": 64.14,
+     "end": 64.36,
+     "probability": 0.999842643737793
+    },
+    {
+     "word": " same",
+     "start": 64.36,
+     "end": 64.64,
+     "probability": 0.9994107484817505
+    },
+    {
+     "word": " elbows",
+     "start": 64.64,
+     "end": 65.06,
+     "probability": 0.9954276084899902
+    },
+    {
+     "word": "-down,",
+     "start": 65.06,
+     "end": 65.34,
+     "probability": 0.9721497297286987
+    },
+    {
+     "word": " rear",
+     "start": 65.52,
+     "end": 65.66,
+     "probability": 0.9988514184951782
+    },
+    {
+     "word": "-up",
+     "start": 65.66,
+     "end": 65.82,
+     "probability": 0.9998438060283661
+    },
+    {
+     "word": " posture",
+     "start": 65.82,
+     "end": 66.22,
+     "probability": 0.9994831085205078
+    },
+    {
+     "word": " in",
+     "start": 66.22,
+     "end": 66.5,
+     "probability": 0.9998087286949158
+    },
+    {
+     "word": " infant",
+     "start": 66.5,
+     "end": 66.86,
+     "probability": 0.999674916267395
+    },
+    {
+     "word": " coyotes,",
+     "start": 66.86,
+     "end": 67.38,
+     "probability": 0.9996981024742126
+    },
+    {
+     "word": " wolves,",
+     "start": 67.62,
+     "end": 68.14,
+     "probability": 0.9994016885757446
+    },
+    {
+     "word": " and",
+     "start": 68.18,
+     "end": 68.5,
+     "probability": 0.9999556541442871
+    },
+    {
+     "word": " domestic",
+     "start": 68.5,
+     "end": 68.84,
+     "probability": 0.9998100399971008
+    },
+    {
+     "word": " dogs,",
+     "start": 68.84,
+     "end": 69.32,
+     "probability": 0.999789297580719
+    },
+    {
+     "word": " and",
+     "start": 69.4,
+     "end": 69.84,
+     "probability": 0.9999058246612549
+    }
+   ]
+  },
+  {
+   "start": 69.84,
+   "end": 75.34,
+   "text": " found that the bow was remarkably consistent in form. When your dog drops into it, they're not winging it.",
+   "words": [
+    {
+     "word": " found",
+     "start": 69.84,
+     "end": 70.08,
+     "probability": 0.9997722506523132
+    },
+    {
+     "word": " that",
+     "start": 70.08,
+     "end": 70.24,
+     "probability": 0.9998514652252197
+    },
+    {
+     "word": " the",
+     "start": 70.24,
+     "end": 70.36,
+     "probability": 0.9997366070747375
+    },
+    {
+     "word": " bow",
+     "start": 70.36,
+     "end": 70.6,
+     "probability": 0.9957703948020935
+    },
+    {
+     "word": " was",
+     "start": 70.6,
+     "end": 70.94,
+     "probability": 0.9995976090431213
+    },
+    {
+     "word": " remarkably",
+     "start": 70.94,
+     "end": 71.36,
+     "probability": 0.9998021721839905
+    },
+    {
+     "word": " consistent",
+     "start": 71.36,
+     "end": 71.9,
+     "probability": 0.9997773766517639
+    },
+    {
+     "word": " in",
+     "start": 71.9,
+     "end": 72.16,
+     "probability": 0.999893307685852
+    },
+    {
+     "word": " form.",
+     "start": 72.16,
+     "end": 72.46,
+     "probability": 0.999843955039978
+    },
+    {
+     "word": " When",
+     "start": 72.56,
+     "end": 73.12,
+     "probability": 0.999809205532074
+    },
+    {
+     "word": " your",
+     "start": 73.12,
+     "end": 73.24,
+     "probability": 0.9998819828033447
+    },
+    {
+     "word": " dog",
+     "start": 73.24,
+     "end": 73.48,
+     "probability": 0.9992189407348633
+    },
+    {
+     "word": " drops",
+     "start": 73.48,
+     "end": 73.8,
+     "probability": 0.9998168349266052
+    },
+    {
+     "word": " into",
+     "start": 73.8,
+     "end": 74,
+     "probability": 0.9998617172241211
+    },
+    {
+     "word": " it,",
+     "start": 74,
+     "end": 74.2,
+     "probability": 0.9999756813049316
+    },
+    {
+     "word": " they're",
+     "start": 74.38,
+     "end": 74.62,
+     "probability": 0.9997745156288147
+    },
+    {
+     "word": " not",
+     "start": 74.62,
+     "end": 74.82,
+     "probability": 0.9999532699584961
+    },
+    {
+     "word": " winging",
+     "start": 74.82,
+     "end": 75.08,
+     "probability": 0.9998320043087006
+    },
+    {
+     "word": " it.",
+     "start": 75.08,
+     "end": 75.34,
+     "probability": 0.99998939037323
+    }
+   ]
+  },
+  {
+   "start": 75.48,
+   "end": 81.64,
+   "text": " They're pulling from a very old, very fixed playbook. So what does it mean? The short answer is,",
+   "words": [
+    {
+     "word": " They're",
+     "start": 75.48,
+     "end": 76.04,
+     "probability": 0.9999514818191528
+    },
+    {
+     "word": " pulling",
+     "start": 76.04,
+     "end": 76.36,
+     "probability": 0.9992068409919739
+    },
+    {
+     "word": " from",
+     "start": 76.36,
+     "end": 76.6,
+     "probability": 0.9999257326126099
+    },
+    {
+     "word": " a",
+     "start": 76.6,
+     "end": 76.74,
+     "probability": 0.9998729228973389
+    },
+    {
+     "word": " very",
+     "start": 76.74,
+     "end": 76.94,
+     "probability": 0.9998065829277039
+    },
+    {
+     "word": " old,",
+     "start": 76.94,
+     "end": 77.28,
+     "probability": 0.9999281167984009
+    },
+    {
+     "word": " very",
+     "start": 77.58,
+     "end": 77.86,
+     "probability": 0.9996994733810425
+    },
+    {
+     "word": " fixed",
+     "start": 77.86,
+     "end": 78.26,
+     "probability": 0.9997519850730896
+    },
+    {
+     "word": " playbook.",
+     "start": 78.26,
+     "end": 78.72,
+     "probability": 0.9993006885051727
+    },
+    {
+     "word": " So",
+     "start": 78.88,
+     "end": 79.42,
+     "probability": 0.999653697013855
+    },
+    {
+     "word": " what",
+     "start": 79.42,
+     "end": 79.6,
+     "probability": 0.9798021912574768
+    },
+    {
+     "word": " does",
+     "start": 79.6,
+     "end": 79.76,
+     "probability": 0.9999598264694214
+    },
+    {
+     "word": " it",
+     "start": 79.76,
+     "end": 79.88,
+     "probability": 0.999862551689148
+    },
+    {
+     "word": " mean?",
+     "start": 79.88,
+     "end": 80.12,
+     "probability": 0.9998385906219482
+    },
+    {
+     "word": " The",
+     "start": 80.5,
+     "end": 80.82,
+     "probability": 0.9996452331542969
+    },
+    {
+     "word": " short",
+     "start": 80.82,
+     "end": 81.04,
+     "probability": 0.9999212026596069
+    },
+    {
+     "word": " answer",
+     "start": 81.04,
+     "end": 81.32,
+     "probability": 0.9999666213989258
+    },
+    {
+     "word": " is,",
+     "start": 81.32,
+     "end": 81.64,
+     "probability": 0.9999862909317017
+    }
+   ]
+  },
+  {
+   "start": 81.64,
+   "end": 87.44,
+   "text": " I want to connect with you. For a long time, the dominant theory was that the play bow worked as a",
+   "words": [
+    {
+     "word": " I",
+     "start": 81.64,
+     "end": 82.26,
+     "probability": 0.9250851273536682
+    },
+    {
+     "word": " want",
+     "start": 82.26,
+     "end": 82.48,
+     "probability": 0.9799741506576538
+    },
+    {
+     "word": " to",
+     "start": 82.48,
+     "end": 82.6,
+     "probability": 0.9999676942825317
+    },
+    {
+     "word": " connect",
+     "start": 82.6,
+     "end": 82.84,
+     "probability": 0.9997343420982361
+    },
+    {
+     "word": " with",
+     "start": 82.84,
+     "end": 83.06,
+     "probability": 0.9999500513076782
+    },
+    {
+     "word": " you.",
+     "start": 83.06,
+     "end": 83.28,
+     "probability": 0.9998704195022583
+    },
+    {
+     "word": " For",
+     "start": 83.56,
+     "end": 84.12,
+     "probability": 0.9994885921478271
+    },
+    {
+     "word": " a",
+     "start": 84.12,
+     "end": 84.22,
+     "probability": 0.9999960660934448
+    },
+    {
+     "word": " long",
+     "start": 84.22,
+     "end": 84.4,
+     "probability": 0.9999306201934814
+    },
+    {
+     "word": " time,",
+     "start": 84.4,
+     "end": 84.7,
+     "probability": 0.9999771118164062
+    },
+    {
+     "word": " the",
+     "start": 84.88,
+     "end": 85.06,
+     "probability": 0.9992676377296448
+    },
+    {
+     "word": " dominant",
+     "start": 85.06,
+     "end": 85.38,
+     "probability": 0.9999303817749023
+    },
+    {
+     "word": " theory",
+     "start": 85.38,
+     "end": 85.68,
+     "probability": 0.9999741315841675
+    },
+    {
+     "word": " was",
+     "start": 85.68,
+     "end": 86.04,
+     "probability": 0.9998570680618286
+    },
+    {
+     "word": " that",
+     "start": 86.04,
+     "end": 86.24,
+     "probability": 0.9996778964996338
+    },
+    {
+     "word": " the",
+     "start": 86.24,
+     "end": 86.38,
+     "probability": 0.9986727237701416
+    },
+    {
+     "word": " play",
+     "start": 86.38,
+     "end": 86.58,
+     "probability": 0.5642456412315369
+    },
+    {
+     "word": " bow",
+     "start": 86.58,
+     "end": 86.78,
+     "probability": 0.3907508850097656
+    },
+    {
+     "word": " worked",
+     "start": 86.78,
+     "end": 87.2,
+     "probability": 0.9979105591773987
+    },
+    {
+     "word": " as",
+     "start": 87.2,
+     "end": 87.36,
+     "probability": 0.999800980091095
+    },
+    {
+     "word": " a",
+     "start": 87.36,
+     "end": 87.44,
+     "probability": 0.9991028308868408
+    }
+   ]
+  },
+  {
+   "start": 87.44,
+   "end": 92.98,
+   "text": " kind of disclaimer, a way for dogs to say, I'm about to do something that looks aggressive, but I promise",
+   "words": [
+    {
+     "word": " kind",
+     "start": 87.44,
+     "end": 87.62,
+     "probability": 0.9958431124687195
+    },
+    {
+     "word": " of",
+     "start": 87.62,
+     "end": 87.74,
+     "probability": 0.9998877048492432
+    },
+    {
+     "word": " disclaimer,",
+     "start": 87.74,
+     "end": 88.18,
+     "probability": 0.9988744854927063
+    },
+    {
+     "word": " a",
+     "start": 88.52,
+     "end": 88.82,
+     "probability": 0.9995970129966736
+    },
+    {
+     "word": " way",
+     "start": 88.82,
+     "end": 88.96,
+     "probability": 0.9999709129333496
+    },
+    {
+     "word": " for",
+     "start": 88.96,
+     "end": 89.12,
+     "probability": 0.9999864101409912
+    },
+    {
+     "word": " dogs",
+     "start": 89.12,
+     "end": 89.4,
+     "probability": 0.9997344613075256
+    },
+    {
+     "word": " to",
+     "start": 89.4,
+     "end": 89.6,
+     "probability": 0.9999760389328003
+    },
+    {
+     "word": " say,",
+     "start": 89.6,
+     "end": 89.82,
+     "probability": 0.99996018409729
+    },
+    {
+     "word": " I'm",
+     "start": 90.04,
+     "end": 90.36,
+     "probability": 0.9992490410804749
+    },
+    {
+     "word": " about",
+     "start": 90.36,
+     "end": 90.54,
+     "probability": 0.999812662601471
+    },
+    {
+     "word": " to",
+     "start": 90.54,
+     "end": 90.68,
+     "probability": 0.999991774559021
+    },
+    {
+     "word": " do",
+     "start": 90.68,
+     "end": 90.8,
+     "probability": 0.9999853372573853
+    },
+    {
+     "word": " something",
+     "start": 90.8,
+     "end": 91.1,
+     "probability": 0.9999687671661377
+    },
+    {
+     "word": " that",
+     "start": 91.1,
+     "end": 91.3,
+     "probability": 0.9999600648880005
+    },
+    {
+     "word": " looks",
+     "start": 91.3,
+     "end": 91.52,
+     "probability": 0.9999552965164185
+    },
+    {
+     "word": " aggressive,",
+     "start": 91.52,
+     "end": 91.96,
+     "probability": 0.9998334646224976
+    },
+    {
+     "word": " but",
+     "start": 92.14,
+     "end": 92.48,
+     "probability": 0.9999057054519653
+    },
+    {
+     "word": " I",
+     "start": 92.48,
+     "end": 92.6,
+     "probability": 0.999984622001648
+    },
+    {
+     "word": " promise",
+     "start": 92.6,
+     "end": 92.98,
+     "probability": 0.9999842643737793
+    }
+   ]
+  },
+  {
+   "start": 92.98,
+   "end": 99.12,
+   "text": " I'm not. Bekoff's early work supported that idea, finding that bows clustered around rough bite shakes.",
+   "words": [
+    {
+     "word": " I'm",
+     "start": 92.98,
+     "end": 93.3,
+     "probability": 0.9993381798267365
+    },
+    {
+     "word": " not.",
+     "start": 93.3,
+     "end": 93.58,
+     "probability": 0.9999938011169434
+    },
+    {
+     "word": " Bekoff's",
+     "start": 94.32,
+     "end": 94.8,
+     "probability": 0.6397894471883774
+    },
+    {
+     "word": " early",
+     "start": 94.8,
+     "end": 95.02,
+     "probability": 0.9999586343765259
+    },
+    {
+     "word": " work",
+     "start": 95.02,
+     "end": 95.3,
+     "probability": 0.9306417107582092
+    },
+    {
+     "word": " supported",
+     "start": 95.3,
+     "end": 95.72,
+     "probability": 0.9999144077301025
+    },
+    {
+     "word": " that",
+     "start": 95.72,
+     "end": 95.94,
+     "probability": 0.9999672174453735
+    },
+    {
+     "word": " idea,",
+     "start": 95.94,
+     "end": 96.28,
+     "probability": 0.9999642372131348
+    },
+    {
+     "word": " finding",
+     "start": 96.62,
+     "end": 96.84,
+     "probability": 0.9998962879180908
+    },
+    {
+     "word": " that",
+     "start": 96.84,
+     "end": 97.08,
+     "probability": 0.999966025352478
+    },
+    {
+     "word": " bows",
+     "start": 97.08,
+     "end": 97.36,
+     "probability": 0.9989176988601685
+    },
+    {
+     "word": " clustered",
+     "start": 97.36,
+     "end": 97.82,
+     "probability": 0.9996411502361298
+    },
+    {
+     "word": " around",
+     "start": 97.82,
+     "end": 98.14,
+     "probability": 0.9998784065246582
+    },
+    {
+     "word": " rough",
+     "start": 98.14,
+     "end": 98.5,
+     "probability": 0.9993534684181213
+    },
+    {
+     "word": " bite",
+     "start": 98.5,
+     "end": 98.78,
+     "probability": 0.9990009665489197
+    },
+    {
+     "word": " shakes.",
+     "start": 98.78,
+     "end": 99.12,
+     "probability": 0.9977244734764099
+    }
+   ]
+  },
+  {
+   "start": 99.58,
+   "end": 106.64,
+   "text": " But a later study of adult pet dogs threw that idea into question. It analyzed 414 play bows across",
+   "words": [
+    {
+     "word": " But",
+     "start": 99.58,
+     "end": 100.06,
+     "probability": 0.999913215637207
+    },
+    {
+     "word": " a",
+     "start": 100.06,
+     "end": 100.14,
+     "probability": 0.9999138116836548
+    },
+    {
+     "word": " later",
+     "start": 100.14,
+     "end": 100.34,
+     "probability": 0.9990792274475098
+    },
+    {
+     "word": " study",
+     "start": 100.34,
+     "end": 100.66,
+     "probability": 0.9999638795852661
+    },
+    {
+     "word": " of",
+     "start": 100.66,
+     "end": 100.8,
+     "probability": 0.9999419450759888
+    },
+    {
+     "word": " adult",
+     "start": 100.8,
+     "end": 101.08,
+     "probability": 0.999785840511322
+    },
+    {
+     "word": " pet",
+     "start": 101.08,
+     "end": 101.3,
+     "probability": 0.9997784495353699
+    },
+    {
+     "word": " dogs",
+     "start": 101.3,
+     "end": 101.72,
+     "probability": 0.9999039173126221
+    },
+    {
+     "word": " threw",
+     "start": 101.72,
+     "end": 102.14,
+     "probability": 0.9965499639511108
+    },
+    {
+     "word": " that",
+     "start": 102.14,
+     "end": 102.4,
+     "probability": 0.9999631643295288
+    },
+    {
+     "word": " idea",
+     "start": 102.4,
+     "end": 102.72,
+     "probability": 0.9997628331184387
+    },
+    {
+     "word": " into",
+     "start": 102.72,
+     "end": 102.94,
+     "probability": 0.9999562501907349
+    },
+    {
+     "word": " question.",
+     "start": 102.94,
+     "end": 103.34,
+     "probability": 0.9999536275863647
+    },
+    {
+     "word": " It",
+     "start": 103.58,
+     "end": 104.12,
+     "probability": 0.9998824596405029
+    },
+    {
+     "word": " analyzed",
+     "start": 104.12,
+     "end": 104.58,
+     "probability": 0.99888676404953
+    },
+    {
+     "word": " 414",
+     "start": 104.58,
+     "end": 105.66,
+     "probability": 0.9991280436515808
+    },
+    {
+     "word": " play",
+     "start": 105.66,
+     "end": 106,
+     "probability": 0.9986922144889832
+    },
+    {
+     "word": " bows",
+     "start": 106,
+     "end": 106.24,
+     "probability": 0.9683979749679565
+    },
+    {
+     "word": " across",
+     "start": 106.24,
+     "end": 106.64,
+     "probability": 0.9997439980506897
+    }
+   ]
+  },
+  {
+   "start": 106.64,
+   "end": 112.44,
+   "text": " 16 adult dogs, and found they most often came after a brief pause in play, and were followed by",
+   "words": [
+    {
+     "word": " 16",
+     "start": 106.64,
+     "end": 107.12,
+     "probability": 0.8335144519805908
+    },
+    {
+     "word": " adult",
+     "start": 107.12,
+     "end": 107.46,
+     "probability": 0.9935936331748962
+    },
+    {
+     "word": " dogs,",
+     "start": 107.46,
+     "end": 107.84,
+     "probability": 0.9974840879440308
+    },
+    {
+     "word": " and",
+     "start": 108.02,
+     "end": 108.48,
+     "probability": 0.99837327003479
+    },
+    {
+     "word": " found",
+     "start": 108.48,
+     "end": 108.76,
+     "probability": 0.9975926280021667
+    },
+    {
+     "word": " they",
+     "start": 108.76,
+     "end": 108.98,
+     "probability": 0.9893457293510437
+    },
+    {
+     "word": " most",
+     "start": 108.98,
+     "end": 109.2,
+     "probability": 0.9982628226280212
+    },
+    {
+     "word": " often",
+     "start": 109.2,
+     "end": 109.5,
+     "probability": 0.9993318915367126
+    },
+    {
+     "word": " came",
+     "start": 109.5,
+     "end": 109.74,
+     "probability": 0.997528612613678
+    },
+    {
+     "word": " after",
+     "start": 109.74,
+     "end": 110.02,
+     "probability": 0.9991769194602966
+    },
+    {
+     "word": " a",
+     "start": 110.02,
+     "end": 110.16,
+     "probability": 0.9995600581169128
+    },
+    {
+     "word": " brief",
+     "start": 110.16,
+     "end": 110.4,
+     "probability": 0.9976176619529724
+    },
+    {
+     "word": " pause",
+     "start": 110.4,
+     "end": 110.72,
+     "probability": 0.9985390901565552
+    },
+    {
+     "word": " in",
+     "start": 110.72,
+     "end": 110.98,
+     "probability": 0.9987523555755615
+    },
+    {
+     "word": " play,",
+     "start": 110.98,
+     "end": 111.24,
+     "probability": 0.9981164932250977
+    },
+    {
+     "word": " and",
+     "start": 111.4,
+     "end": 111.8,
+     "probability": 0.9986253976821899
+    },
+    {
+     "word": " were",
+     "start": 111.8,
+     "end": 111.92,
+     "probability": 0.9943751096725464
+    },
+    {
+     "word": " followed",
+     "start": 111.92,
+     "end": 112.24,
+     "probability": 0.9980787038803101
+    },
+    {
+     "word": " by",
+     "start": 112.24,
+     "end": 112.44,
+     "probability": 0.9994189739227295
+    }
+   ]
+  },
+  {
+   "start": 112.44,
+   "end": 118.7,
+   "text": " play picking back up. The researchers concluded that, in adult dogs, play bows function to reinitiate",
+   "words": [
+    {
+     "word": " play",
+     "start": 112.44,
+     "end": 112.8,
+     "probability": 0.9713116884231567
+    },
+    {
+     "word": " picking",
+     "start": 112.8,
+     "end": 113.24,
+     "probability": 0.9604158401489258
+    },
+    {
+     "word": " back",
+     "start": 113.24,
+     "end": 113.44,
+     "probability": 0.9959768652915955
+    },
+    {
+     "word": " up.",
+     "start": 113.44,
+     "end": 113.7,
+     "probability": 0.9994956254959106
+    },
+    {
+     "word": " The",
+     "start": 114.12,
+     "end": 114.5,
+     "probability": 0.9957996010780334
+    },
+    {
+     "word": " researchers",
+     "start": 114.5,
+     "end": 114.86,
+     "probability": 0.9962963461875916
+    },
+    {
+     "word": " concluded",
+     "start": 114.86,
+     "end": 115.34,
+     "probability": 0.9985221028327942
+    },
+    {
+     "word": " that,",
+     "start": 115.34,
+     "end": 115.58,
+     "probability": 0.9990660548210144
+    },
+    {
+     "word": " in",
+     "start": 115.7,
+     "end": 115.96,
+     "probability": 0.9939403533935547
+    },
+    {
+     "word": " adult",
+     "start": 115.96,
+     "end": 116.24,
+     "probability": 0.9986141920089722
+    },
+    {
+     "word": " dogs,",
+     "start": 116.24,
+     "end": 116.66,
+     "probability": 0.998855471611023
+    },
+    {
+     "word": " play",
+     "start": 117,
+     "end": 117.22,
+     "probability": 0.9898706078529358
+    },
+    {
+     "word": " bows",
+     "start": 117.22,
+     "end": 117.5,
+     "probability": 0.8549087047576904
+    },
+    {
+     "word": " function",
+     "start": 117.5,
+     "end": 117.88,
+     "probability": 0.9993023872375488
+    },
+    {
+     "word": " to",
+     "start": 117.88,
+     "end": 118.08,
+     "probability": 0.9907688498497009
+    },
+    {
+     "word": " reinitiate",
+     "start": 118.08,
+     "end": 118.7,
+     "probability": 0.8662601510683695
+    }
+   ]
+  },
+  {
+   "start": 118.7,
+   "end": 124.7,
+   "text": " play after a pause, rather than to soften rough moments. Research on dog human play has found that",
+   "words": [
+    {
+     "word": " play",
+     "start": 118.7,
+     "end": 118.96,
+     "probability": 0.9987803101539612
+    },
+    {
+     "word": " after",
+     "start": 118.96,
+     "end": 119.3,
+     "probability": 0.9976484179496765
+    },
+    {
+     "word": " a",
+     "start": 119.3,
+     "end": 119.42,
+     "probability": 0.9998706579208374
+    },
+    {
+     "word": " pause,",
+     "start": 119.42,
+     "end": 119.86,
+     "probability": 0.9993628859519958
+    },
+    {
+     "word": " rather",
+     "start": 120.12,
+     "end": 120.44,
+     "probability": 0.9997528195381165
+    },
+    {
+     "word": " than",
+     "start": 120.44,
+     "end": 120.68,
+     "probability": 0.9984007477760315
+    },
+    {
+     "word": " to",
+     "start": 120.68,
+     "end": 120.86,
+     "probability": 0.9988300204277039
+    },
+    {
+     "word": " soften",
+     "start": 120.86,
+     "end": 121.22,
+     "probability": 0.9986973404884338
+    },
+    {
+     "word": " rough",
+     "start": 121.22,
+     "end": 121.5,
+     "probability": 0.9987829327583313
+    },
+    {
+     "word": " moments.",
+     "start": 121.5,
+     "end": 121.96,
+     "probability": 0.9994378685951233
+    },
+    {
+     "word": " Research",
+     "start": 122.36,
+     "end": 122.82,
+     "probability": 0.9987001419067383
+    },
+    {
+     "word": " on",
+     "start": 122.82,
+     "end": 123.04,
+     "probability": 0.9997981190681458
+    },
+    {
+     "word": " dog",
+     "start": 123.04,
+     "end": 123.3,
+     "probability": 0.9948922395706177
+    },
+    {
+     "word": " human",
+     "start": 123.3,
+     "end": 123.6,
+     "probability": 0.7891055345535278
+    },
+    {
+     "word": " play",
+     "start": 123.6,
+     "end": 123.9,
+     "probability": 0.999158501625061
+    },
+    {
+     "word": " has",
+     "start": 123.9,
+     "end": 124.3,
+     "probability": 0.9959593415260315
+    },
+    {
+     "word": " found",
+     "start": 124.3,
+     "end": 124.52,
+     "probability": 0.9998181462287903
+    },
+    {
+     "word": " that",
+     "start": 124.52,
+     "end": 124.7,
+     "probability": 0.9995536208152771
+    }
+   ]
+  },
+  {
+   "start": 124.7,
+   "end": 130.54,
+   "text": " dogs do bow at people too, though not very often, mostly during tug and keep-away games. So when your",
+   "words": [
+    {
+     "word": " dogs",
+     "start": 124.7,
+     "end": 125.06,
+     "probability": 0.9989103078842163
+    },
+    {
+     "word": " do",
+     "start": 125.06,
+     "end": 125.26,
+     "probability": 0.9990027546882629
+    },
+    {
+     "word": " bow",
+     "start": 125.26,
+     "end": 125.48,
+     "probability": 0.9993945360183716
+    },
+    {
+     "word": " at",
+     "start": 125.48,
+     "end": 125.62,
+     "probability": 0.9996095299720764
+    },
+    {
+     "word": " people",
+     "start": 125.62,
+     "end": 125.88,
+     "probability": 0.999565064907074
+    },
+    {
+     "word": " too,",
+     "start": 125.88,
+     "end": 126.14,
+     "probability": 0.89091956615448
+    },
+    {
+     "word": " though",
+     "start": 126.42,
+     "end": 126.66,
+     "probability": 0.9984292387962341
+    },
+    {
+     "word": " not",
+     "start": 126.66,
+     "end": 126.86,
+     "probability": 0.9996045231819153
+    },
+    {
+     "word": " very",
+     "start": 126.86,
+     "end": 127.1,
+     "probability": 0.9995993971824646
+    },
+    {
+     "word": " often,",
+     "start": 127.1,
+     "end": 127.46,
+     "probability": 0.999958872795105
+    },
+    {
+     "word": " mostly",
+     "start": 127.72,
+     "end": 128.18,
+     "probability": 0.9994540810585022
+    },
+    {
+     "word": " during",
+     "start": 128.18,
+     "end": 128.48,
+     "probability": 0.999815046787262
+    },
+    {
+     "word": " tug",
+     "start": 128.48,
+     "end": 128.74,
+     "probability": 0.9994174242019653
+    },
+    {
+     "word": " and",
+     "start": 128.74,
+     "end": 128.98,
+     "probability": 0.9611833095550537
+    },
+    {
+     "word": " keep",
+     "start": 128.98,
+     "end": 129.2,
+     "probability": 0.9945774078369141
+    },
+    {
+     "word": "-away",
+     "start": 129.2,
+     "end": 129.36,
+     "probability": 0.8909805119037628
+    },
+    {
+     "word": " games.",
+     "start": 129.36,
+     "end": 129.76,
+     "probability": 0.9997454285621643
+    },
+    {
+     "word": " So",
+     "start": 129.96,
+     "end": 130.28,
+     "probability": 0.9994768500328064
+    },
+    {
+     "word": " when",
+     "start": 130.28,
+     "end": 130.42,
+     "probability": 0.9689363241195679
+    },
+    {
+     "word": " your",
+     "start": 130.42,
+     "end": 130.54,
+     "probability": 0.9994946718215942
+    }
+   ]
+  },
+  {
+   "start": 130.54,
+   "end": 135.64,
+   "text": " dog bows at you the second you walk in, they're reaching out. They're reopening the connection after",
+   "words": [
+    {
+     "word": " dog",
+     "start": 130.54,
+     "end": 130.78,
+     "probability": 0.9974033236503601
+    },
+    {
+     "word": " bows",
+     "start": 130.78,
+     "end": 131.08,
+     "probability": 0.9993975162506104
+    },
+    {
+     "word": " at",
+     "start": 131.08,
+     "end": 131.26,
+     "probability": 0.999402642250061
+    },
+    {
+     "word": " you",
+     "start": 131.26,
+     "end": 131.36,
+     "probability": 0.9996963739395142
+    },
+    {
+     "word": " the",
+     "start": 131.36,
+     "end": 131.52,
+     "probability": 0.9943364262580872
+    },
+    {
+     "word": " second",
+     "start": 131.52,
+     "end": 131.74,
+     "probability": 0.9993106126785278
+    },
+    {
+     "word": " you",
+     "start": 131.74,
+     "end": 131.9,
+     "probability": 0.9997599720954895
+    },
+    {
+     "word": " walk",
+     "start": 131.9,
+     "end": 132.12,
+     "probability": 0.9998220801353455
+    },
+    {
+     "word": " in,",
+     "start": 132.12,
+     "end": 132.34,
+     "probability": 0.9995530247688293
+    },
+    {
+     "word": " they're",
+     "start": 132.62,
+     "end": 132.88,
+     "probability": 0.9894991815090179
+    },
+    {
+     "word": " reaching",
+     "start": 132.88,
+     "end": 133.18,
+     "probability": 0.9928081035614014
+    },
+    {
+     "word": " out.",
+     "start": 133.18,
+     "end": 133.5,
+     "probability": 0.9997913241386414
+    },
+    {
+     "word": " They're",
+     "start": 133.74,
+     "end": 134.26,
+     "probability": 0.9995618462562561
+    },
+    {
+     "word": " reopening",
+     "start": 134.26,
+     "end": 134.7,
+     "probability": 0.9574189186096191
+    },
+    {
+     "word": " the",
+     "start": 134.7,
+     "end": 134.92,
+     "probability": 0.9997705817222595
+    },
+    {
+     "word": " connection",
+     "start": 134.92,
+     "end": 135.26,
+     "probability": 0.9983581900596619
+    },
+    {
+     "word": " after",
+     "start": 135.26,
+     "end": 135.64,
+     "probability": 0.9988699555397034
+    }
+   ]
+  },
+  {
+   "start": 135.64,
+   "end": 141.36,
+   "text": " the longest pause in their day. The hours you were gone. If this is changing how you see your dog,",
+   "words": [
+    {
+     "word": " the",
+     "start": 135.64,
+     "end": 135.78,
+     "probability": 0.6882121562957764
+    },
+    {
+     "word": " longest",
+     "start": 135.78,
+     "end": 136.08,
+     "probability": 0.9919024109840393
+    },
+    {
+     "word": " pause",
+     "start": 136.08,
+     "end": 136.48,
+     "probability": 0.9927862286567688
+    },
+    {
+     "word": " in",
+     "start": 136.48,
+     "end": 136.68,
+     "probability": 0.999220609664917
+    },
+    {
+     "word": " their",
+     "start": 136.68,
+     "end": 136.8,
+     "probability": 0.9992989301681519
+    },
+    {
+     "word": " day.",
+     "start": 136.8,
+     "end": 137.08,
+     "probability": 0.9997898936271667
+    },
+    {
+     "word": " The",
+     "start": 137.3,
+     "end": 137.8,
+     "probability": 0.9968494772911072
+    },
+    {
+     "word": " hours",
+     "start": 137.8,
+     "end": 138.16,
+     "probability": 0.9918254613876343
+    },
+    {
+     "word": " you",
+     "start": 138.16,
+     "end": 138.56,
+     "probability": 0.779183566570282
+    },
+    {
+     "word": " were",
+     "start": 138.56,
+     "end": 138.68,
+     "probability": 0.993349015712738
+    },
+    {
+     "word": " gone.",
+     "start": 138.68,
+     "end": 138.96,
+     "probability": 0.9998672008514404
+    },
+    {
+     "word": " If",
+     "start": 139.42,
+     "end": 139.88,
+     "probability": 0.9990124702453613
+    },
+    {
+     "word": " this",
+     "start": 139.88,
+     "end": 140.02,
+     "probability": 0.999915599822998
+    },
+    {
+     "word": " is",
+     "start": 140.02,
+     "end": 140.14,
+     "probability": 0.9997864365577698
+    },
+    {
+     "word": " changing",
+     "start": 140.14,
+     "end": 140.44,
+     "probability": 0.9995146989822388
+    },
+    {
+     "word": " how",
+     "start": 140.44,
+     "end": 140.64,
+     "probability": 0.9984332919120789
+    },
+    {
+     "word": " you",
+     "start": 140.64,
+     "end": 140.76,
+     "probability": 0.9998934268951416
+    },
+    {
+     "word": " see",
+     "start": 140.76,
+     "end": 140.92,
+     "probability": 0.9997732043266296
+    },
+    {
+     "word": " your",
+     "start": 140.92,
+     "end": 141.06,
+     "probability": 0.9998284578323364
+    },
+    {
+     "word": " dog,",
+     "start": 141.06,
+     "end": 141.36,
+     "probability": 0.9997337460517883
+    }
+   ]
+  },
+  {
+   "start": 141.64,
+   "end": 148.88,
+   "text": " hit subscribe. There's more like this every week. Now, a second layer. How your dog learned to aim this",
+   "words": [
+    {
+     "word": " hit",
+     "start": 141.64,
+     "end": 141.8,
+     "probability": 0.9986417889595032
+    },
+    {
+     "word": " subscribe.",
+     "start": 141.8,
+     "end": 142.14,
+     "probability": 0.994724452495575
+    },
+    {
+     "word": " There's",
+     "start": 142.72,
+     "end": 143.28,
+     "probability": 0.9993300139904022
+    },
+    {
+     "word": " more",
+     "start": 143.28,
+     "end": 143.44,
+     "probability": 0.9998856782913208
+    },
+    {
+     "word": " like",
+     "start": 143.44,
+     "end": 143.66,
+     "probability": 0.9999258518218994
+    },
+    {
+     "word": " this",
+     "start": 143.66,
+     "end": 143.92,
+     "probability": 0.9998227953910828
+    },
+    {
+     "word": " every",
+     "start": 143.92,
+     "end": 144.4,
+     "probability": 0.9998395442962646
+    },
+    {
+     "word": " week.",
+     "start": 144.4,
+     "end": 144.76,
+     "probability": 0.9999165534973145
+    },
+    {
+     "word": " Now,",
+     "start": 145.22,
+     "end": 145.68,
+     "probability": 0.9992961883544922
+    },
+    {
+     "word": " a",
+     "start": 145.86,
+     "end": 146.1,
+     "probability": 0.9997298121452332
+    },
+    {
+     "word": " second",
+     "start": 146.1,
+     "end": 146.38,
+     "probability": 0.9997599720954895
+    },
+    {
+     "word": " layer.",
+     "start": 146.38,
+     "end": 146.66,
+     "probability": 0.9998061060905457
+    },
+    {
+     "word": " How",
+     "start": 147,
+     "end": 147.38,
+     "probability": 0.9986705780029297
+    },
+    {
+     "word": " your",
+     "start": 147.38,
+     "end": 147.56,
+     "probability": 0.9954307079315186
+    },
+    {
+     "word": " dog",
+     "start": 147.56,
+     "end": 147.9,
+     "probability": 0.999710738658905
+    },
+    {
+     "word": " learned",
+     "start": 147.9,
+     "end": 148.22,
+     "probability": 0.990993082523346
+    },
+    {
+     "word": " to",
+     "start": 148.22,
+     "end": 148.4,
+     "probability": 0.9997827410697937
+    },
+    {
+     "word": " aim",
+     "start": 148.4,
+     "end": 148.66,
+     "probability": 0.9998575448989868
+    },
+    {
+     "word": " this",
+     "start": 148.66,
+     "end": 148.88,
+     "probability": 0.9998624324798584
+    }
+   ]
+  },
+  {
+   "start": 148.88,
+   "end": 154.88,
+   "text": " signal at you specifically. Researchers comparing dog-dog and dog-human play have found the two are",
+   "words": [
+    {
+     "word": " signal",
+     "start": 148.88,
+     "end": 149.18,
+     "probability": 0.9997716546058655
+    },
+    {
+     "word": " at",
+     "start": 149.18,
+     "end": 149.36,
+     "probability": 0.999915599822998
+    },
+    {
+     "word": " you",
+     "start": 149.36,
+     "end": 149.5,
+     "probability": 0.9998539686203003
+    },
+    {
+     "word": " specifically.",
+     "start": 149.5,
+     "end": 150.06,
+     "probability": 0.9966489672660828
+    },
+    {
+     "word": " Researchers",
+     "start": 150.78,
+     "end": 151.34,
+     "probability": 0.9989538192749023
+    },
+    {
+     "word": " comparing",
+     "start": 151.34,
+     "end": 151.9,
+     "probability": 0.9996527433395386
+    },
+    {
+     "word": " dog",
+     "start": 151.9,
+     "end": 152.28,
+     "probability": 0.9849395751953125
+    },
+    {
+     "word": "-dog",
+     "start": 152.28,
+     "end": 152.52,
+     "probability": 0.9456805884838104
+    },
+    {
+     "word": " and",
+     "start": 152.52,
+     "end": 152.74,
+     "probability": 0.9998669624328613
+    },
+    {
+     "word": " dog",
+     "start": 152.74,
+     "end": 153.02,
+     "probability": 0.9999208450317383
+    },
+    {
+     "word": "-human",
+     "start": 153.02,
+     "end": 153.26,
+     "probability": 0.9992391467094421
+    },
+    {
+     "word": " play",
+     "start": 153.26,
+     "end": 153.58,
+     "probability": 0.9983569979667664
+    },
+    {
+     "word": " have",
+     "start": 153.58,
+     "end": 154,
+     "probability": 0.9998273253440857
+    },
+    {
+     "word": " found",
+     "start": 154,
+     "end": 154.24,
+     "probability": 0.9999246597290039
+    },
+    {
+     "word": " the",
+     "start": 154.24,
+     "end": 154.48,
+     "probability": 0.9997325539588928
+    },
+    {
+     "word": " two",
+     "start": 154.48,
+     "end": 154.66,
+     "probability": 0.9997395873069763
+    },
+    {
+     "word": " are",
+     "start": 154.66,
+     "end": 154.88,
+     "probability": 0.9999276399612427
+    }
+   ]
+  },
+  {
+   "start": 154.88,
+   "end": 160.7,
+   "text": " not the same. In toy games, dogs tend to give up the competition and offer toys to people more readily",
+   "words": [
+    {
+     "word": " not",
+     "start": 154.88,
+     "end": 155.04,
+     "probability": 0.9999741315841675
+    },
+    {
+     "word": " the",
+     "start": 155.04,
+     "end": 155.18,
+     "probability": 0.9999593496322632
+    },
+    {
+     "word": " same.",
+     "start": 155.18,
+     "end": 155.46,
+     "probability": 0.9999697208404541
+    },
+    {
+     "word": " In",
+     "start": 155.88,
+     "end": 156.26,
+     "probability": 0.9998942613601685
+    },
+    {
+     "word": " toy",
+     "start": 156.26,
+     "end": 156.48,
+     "probability": 0.9998323917388916
+    },
+    {
+     "word": " games,",
+     "start": 156.48,
+     "end": 156.82,
+     "probability": 0.9999617338180542
+    },
+    {
+     "word": " dogs",
+     "start": 157.1,
+     "end": 157.4,
+     "probability": 0.999742329120636
+    },
+    {
+     "word": " tend",
+     "start": 157.4,
+     "end": 157.6,
+     "probability": 0.9998708963394165
+    },
+    {
+     "word": " to",
+     "start": 157.6,
+     "end": 157.78,
+     "probability": 0.9999589920043945
+    },
+    {
+     "word": " give",
+     "start": 157.78,
+     "end": 157.94,
+     "probability": 0.9997734427452087
+    },
+    {
+     "word": " up",
+     "start": 157.94,
+     "end": 158.08,
+     "probability": 0.9999607801437378
+    },
+    {
+     "word": " the",
+     "start": 158.08,
+     "end": 158.22,
+     "probability": 0.9996678829193115
+    },
+    {
+     "word": " competition",
+     "start": 158.22,
+     "end": 158.74,
+     "probability": 0.9997406601905823
+    },
+    {
+     "word": " and",
+     "start": 158.74,
+     "end": 159.24,
+     "probability": 0.9971018433570862
+    },
+    {
+     "word": " offer",
+     "start": 159.24,
+     "end": 159.5,
+     "probability": 0.9992589354515076
+    },
+    {
+     "word": " toys",
+     "start": 159.5,
+     "end": 159.78,
+     "probability": 0.9986989498138428
+    },
+    {
+     "word": " to",
+     "start": 159.78,
+     "end": 159.94,
+     "probability": 0.9999366998672485
+    },
+    {
+     "word": " people",
+     "start": 159.94,
+     "end": 160.16,
+     "probability": 0.9990436434745789
+    },
+    {
+     "word": " more",
+     "start": 160.16,
+     "end": 160.38,
+     "probability": 0.9998379945755005
+    },
+    {
+     "word": " readily",
+     "start": 160.38,
+     "end": 160.7,
+     "probability": 0.9999065399169922
+    }
+   ]
+  },
+  {
+   "start": 160.7,
+   "end": 166.64,
+   "text": " than they do to other dogs. So a bow aimed at you is part of a relationship with its own rules.",
+   "words": [
+    {
+     "word": " than",
+     "start": 160.7,
+     "end": 161.16,
+     "probability": 0.9379206895828247
+    },
+    {
+     "word": " they",
+     "start": 161.16,
+     "end": 161.3,
+     "probability": 0.9998968839645386
+    },
+    {
+     "word": " do",
+     "start": 161.3,
+     "end": 161.44,
+     "probability": 0.9998997449874878
+    },
+    {
+     "word": " to",
+     "start": 161.44,
+     "end": 161.58,
+     "probability": 0.9967905879020691
+    },
+    {
+     "word": " other",
+     "start": 161.58,
+     "end": 161.78,
+     "probability": 0.9999101161956787
+    },
+    {
+     "word": " dogs.",
+     "start": 161.78,
+     "end": 162.18,
+     "probability": 0.9998759031295776
+    },
+    {
+     "word": " So",
+     "start": 162.58,
+     "end": 163.1,
+     "probability": 0.9995512366294861
+    },
+    {
+     "word": " a",
+     "start": 163.1,
+     "end": 163.26,
+     "probability": 0.9662132263183594
+    },
+    {
+     "word": " bow",
+     "start": 163.26,
+     "end": 163.46,
+     "probability": 0.9975000023841858
+    },
+    {
+     "word": " aimed",
+     "start": 163.46,
+     "end": 163.82,
+     "probability": 0.9990315437316895
+    },
+    {
+     "word": " at",
+     "start": 163.82,
+     "end": 163.96,
+     "probability": 0.9999682903289795
+    },
+    {
+     "word": " you",
+     "start": 163.96,
+     "end": 164.16,
+     "probability": 0.999923586845398
+    },
+    {
+     "word": " is",
+     "start": 164.16,
+     "end": 164.64,
+     "probability": 0.9991576671600342
+    },
+    {
+     "word": " part",
+     "start": 164.64,
+     "end": 164.84,
+     "probability": 0.9988481998443604
+    },
+    {
+     "word": " of",
+     "start": 164.84,
+     "end": 164.96,
+     "probability": 0.9999853372573853
+    },
+    {
+     "word": " a",
+     "start": 164.96,
+     "end": 165.04,
+     "probability": 0.9995778203010559
+    },
+    {
+     "word": " relationship",
+     "start": 165.04,
+     "end": 165.54,
+     "probability": 0.9998421669006348
+    },
+    {
+     "word": " with",
+     "start": 165.54,
+     "end": 165.84,
+     "probability": 0.9995530247688293
+    },
+    {
+     "word": " its",
+     "start": 165.84,
+     "end": 166,
+     "probability": 0.9996572732925415
+    },
+    {
+     "word": " own",
+     "start": 166,
+     "end": 166.18,
+     "probability": 0.9998581409454346
+    },
+    {
+     "word": " rules.",
+     "start": 166.18,
+     "end": 166.64,
+     "probability": 0.9999009370803833
+    }
+   ]
+  },
+  {
+   "start": 167.4,
+   "end": 171.64,
+   "text": " Dogs who grow up with attentive owners learn very quickly which signals get a response.",
+   "words": [
+    {
+     "word": " Dogs",
+     "start": 167.4,
+     "end": 167.66,
+     "probability": 0.9993206262588501
+    },
+    {
+     "word": " who",
+     "start": 167.66,
+     "end": 167.84,
+     "probability": 0.9997816681861877
+    },
+    {
+     "word": " grow",
+     "start": 167.84,
+     "end": 168.02,
+     "probability": 0.9997251629829407
+    },
+    {
+     "word": " up",
+     "start": 168.02,
+     "end": 168.2,
+     "probability": 0.9999681711196899
+    },
+    {
+     "word": " with",
+     "start": 168.2,
+     "end": 168.36,
+     "probability": 0.9997696280479431
+    },
+    {
+     "word": " attentive",
+     "start": 168.36,
+     "end": 168.7,
+     "probability": 0.9989610910415649
+    },
+    {
+     "word": " owners",
+     "start": 168.7,
+     "end": 169.06,
+     "probability": 0.9997599720954895
+    },
+    {
+     "word": " learn",
+     "start": 169.06,
+     "end": 169.6,
+     "probability": 0.9980410933494568
+    },
+    {
+     "word": " very",
+     "start": 169.6,
+     "end": 169.86,
+     "probability": 0.9998335838317871
+    },
+    {
+     "word": " quickly",
+     "start": 169.86,
+     "end": 170.22,
+     "probability": 0.9998958110809326
+    },
+    {
+     "word": " which",
+     "start": 170.22,
+     "end": 170.5,
+     "probability": 0.9992006421089172
+    },
+    {
+     "word": " signals",
+     "start": 170.5,
+     "end": 170.86,
+     "probability": 0.9999420642852783
+    },
+    {
+     "word": " get",
+     "start": 170.86,
+     "end": 171.08,
+     "probability": 0.9998176693916321
+    },
+    {
+     "word": " a",
+     "start": 171.08,
+     "end": 171.2,
+     "probability": 0.9999303817749023
+    },
+    {
+     "word": " response.",
+     "start": 171.2,
+     "end": 171.64,
+     "probability": 0.9997904896736145
+    }
+   ]
+  },
+  {
+   "start": 172.02,
+   "end": 177.96,
+   "text": " If you've ever knelt down, smiled, and started petting your dog when they did the bow, you confirm",
+   "words": [
+    {
+     "word": " If",
+     "start": 172.02,
+     "end": 172.54,
+     "probability": 0.9997374415397644
+    },
+    {
+     "word": " you've",
+     "start": 172.54,
+     "end": 172.72,
+     "probability": 0.9998199939727783
+    },
+    {
+     "word": " ever",
+     "start": 172.72,
+     "end": 172.9,
+     "probability": 0.9984431862831116
+    },
+    {
+     "word": " knelt",
+     "start": 172.9,
+     "end": 173.22,
+     "probability": 0.9996880292892456
+    },
+    {
+     "word": " down,",
+     "start": 173.22,
+     "end": 173.56,
+     "probability": 0.9999591112136841
+    },
+    {
+     "word": " smiled,",
+     "start": 173.92,
+     "end": 174.32,
+     "probability": 0.9995071887969971
+    },
+    {
+     "word": " and",
+     "start": 174.38,
+     "end": 174.92,
+     "probability": 0.9998443126678467
+    },
+    {
+     "word": " started",
+     "start": 174.92,
+     "end": 175.24,
+     "probability": 0.9998544454574585
+    },
+    {
+     "word": " petting",
+     "start": 175.24,
+     "end": 175.58,
+     "probability": 0.999711662530899
+    },
+    {
+     "word": " your",
+     "start": 175.58,
+     "end": 175.72,
+     "probability": 0.9999513626098633
+    },
+    {
+     "word": " dog",
+     "start": 175.72,
+     "end": 176.04,
+     "probability": 0.9999172687530518
+    },
+    {
+     "word": " when",
+     "start": 176.04,
+     "end": 176.34,
+     "probability": 0.9995054006576538
+    },
+    {
+     "word": " they",
+     "start": 176.34,
+     "end": 176.46,
+     "probability": 0.9998818635940552
+    },
+    {
+     "word": " did",
+     "start": 176.46,
+     "end": 176.62,
+     "probability": 0.9998712539672852
+    },
+    {
+     "word": " the",
+     "start": 176.62,
+     "end": 176.74,
+     "probability": 0.9997168183326721
+    },
+    {
+     "word": " bow,",
+     "start": 176.74,
+     "end": 176.98,
+     "probability": 0.9988333582878113
+    },
+    {
+     "word": " you",
+     "start": 177.18,
+     "end": 177.62,
+     "probability": 0.9995243549346924
+    },
+    {
+     "word": " confirm",
+     "start": 177.62,
+     "end": 177.96,
+     "probability": 0.974963903427124
+    }
+   ]
+  },
+  {
+   "start": 177.96,
+   "end": 183.64,
+   "text": " to them that this works. So part of what you're seeing is ancient instinct, and part is your dog",
+   "words": [
+    {
+     "word": " to",
+     "start": 177.96,
+     "end": 178.14,
+     "probability": 0.9999872446060181
+    },
+    {
+     "word": " them",
+     "start": 178.14,
+     "end": 178.42,
+     "probability": 0.9999616146087646
+    },
+    {
+     "word": " that",
+     "start": 178.42,
+     "end": 178.88,
+     "probability": 0.9998538494110107
+    },
+    {
+     "word": " this",
+     "start": 178.88,
+     "end": 179.12,
+     "probability": 0.9998373985290527
+    },
+    {
+     "word": " works.",
+     "start": 179.12,
+     "end": 179.46,
+     "probability": 0.9998897314071655
+    },
+    {
+     "word": " So",
+     "start": 179.68,
+     "end": 180.2,
+     "probability": 0.9994107484817505
+    },
+    {
+     "word": " part",
+     "start": 180.2,
+     "end": 180.46,
+     "probability": 0.9993463158607483
+    },
+    {
+     "word": " of",
+     "start": 180.46,
+     "end": 180.58,
+     "probability": 0.9999701976776123
+    },
+    {
+     "word": " what",
+     "start": 180.58,
+     "end": 180.7,
+     "probability": 0.999562680721283
+    },
+    {
+     "word": " you're",
+     "start": 180.7,
+     "end": 180.88,
+     "probability": 0.999820739030838
+    },
+    {
+     "word": " seeing",
+     "start": 180.88,
+     "end": 181.14,
+     "probability": 0.9996992349624634
+    },
+    {
+     "word": " is",
+     "start": 181.14,
+     "end": 181.38,
+     "probability": 0.9996387958526611
+    },
+    {
+     "word": " ancient",
+     "start": 181.38,
+     "end": 181.72,
+     "probability": 0.9815296530723572
+    },
+    {
+     "word": " instinct,",
+     "start": 181.72,
+     "end": 182.18,
+     "probability": 0.9998470544815063
+    },
+    {
+     "word": " and",
+     "start": 182.38,
+     "end": 182.72,
+     "probability": 0.9999152421951294
+    },
+    {
+     "word": " part",
+     "start": 182.72,
+     "end": 183,
+     "probability": 0.9999465942382812
+    },
+    {
+     "word": " is",
+     "start": 183,
+     "end": 183.16,
+     "probability": 0.9993810653686523
+    },
+    {
+     "word": " your",
+     "start": 183.16,
+     "end": 183.32,
+     "probability": 0.9998204112052917
+    },
+    {
+     "word": " dog",
+     "start": 183.32,
+     "end": 183.64,
+     "probability": 0.9997676014900208
+    }
+   ]
+  },
+  {
+   "start": 183.64,
+   "end": 188.38,
+   "text": " having figured you out. They've been running that experiment their whole life, and you've been",
+   "words": [
+    {
+     "word": " having",
+     "start": 183.64,
+     "end": 183.9,
+     "probability": 0.9994741082191467
+    },
+    {
+     "word": " figured",
+     "start": 183.9,
+     "end": 184.2,
+     "probability": 0.9995396137237549
+    },
+    {
+     "word": " you",
+     "start": 184.2,
+     "end": 184.38,
+     "probability": 0.9997720122337341
+    },
+    {
+     "word": " out.",
+     "start": 184.38,
+     "end": 184.64,
+     "probability": 0.9999635219573975
+    },
+    {
+     "word": " They've",
+     "start": 184.9,
+     "end": 185.42,
+     "probability": 0.9998564422130585
+    },
+    {
+     "word": " been",
+     "start": 185.42,
+     "end": 185.56,
+     "probability": 0.999800980091095
+    },
+    {
+     "word": " running",
+     "start": 185.56,
+     "end": 185.82,
+     "probability": 0.9998704195022583
+    },
+    {
+     "word": " that",
+     "start": 185.82,
+     "end": 186.04,
+     "probability": 0.9998961687088013
+    },
+    {
+     "word": " experiment",
+     "start": 186.04,
+     "end": 186.5,
+     "probability": 0.9998652935028076
+    },
+    {
+     "word": " their",
+     "start": 186.5,
+     "end": 186.78,
+     "probability": 0.9990917444229126
+    },
+    {
+     "word": " whole",
+     "start": 186.78,
+     "end": 186.98,
+     "probability": 0.9998587369918823
+    },
+    {
+     "word": " life,",
+     "start": 186.98,
+     "end": 187.32,
+     "probability": 0.9999444484710693
+    },
+    {
+     "word": " and",
+     "start": 187.48,
+     "end": 187.82,
+     "probability": 0.9999209642410278
+    },
+    {
+     "word": " you've",
+     "start": 187.82,
+     "end": 188.16,
+     "probability": 0.9999602437019348
+    },
+    {
+     "word": " been",
+     "start": 188.16,
+     "end": 188.38,
+     "probability": 0.9998797178268433
+    }
+   ]
+  },
+  {
+   "start": 188.38,
+   "end": 194.66,
+   "text": " the data. Now, for the number that actually reframes this, in that same study published in 2016,",
+   "words": [
+    {
+     "word": " the",
+     "start": 188.38,
+     "end": 188.64,
+     "probability": 0.9104267358779907
+    },
+    {
+     "word": " data.",
+     "start": 188.64,
+     "end": 188.9,
+     "probability": 0.9965376853942871
+    },
+    {
+     "word": " Now,",
+     "start": 189.3,
+     "end": 189.86,
+     "probability": 0.9994358420372009
+    },
+    {
+     "word": " for",
+     "start": 190.02,
+     "end": 190.08,
+     "probability": 0.999954342842102
+    },
+    {
+     "word": " the",
+     "start": 190.08,
+     "end": 190.2,
+     "probability": 0.9999617338180542
+    },
+    {
+     "word": " number",
+     "start": 190.2,
+     "end": 190.42,
+     "probability": 0.9998218417167664
+    },
+    {
+     "word": " that",
+     "start": 190.42,
+     "end": 190.6,
+     "probability": 0.9999234676361084
+    },
+    {
+     "word": " actually",
+     "start": 190.6,
+     "end": 191,
+     "probability": 0.9998492002487183
+    },
+    {
+     "word": " reframes",
+     "start": 191,
+     "end": 191.68,
+     "probability": 0.9957844018936157
+    },
+    {
+     "word": " this,",
+     "start": 191.68,
+     "end": 191.98,
+     "probability": 0.9999603033065796
+    },
+    {
+     "word": " in",
+     "start": 192.2,
+     "end": 192.56,
+     "probability": 0.9989834427833557
+    },
+    {
+     "word": " that",
+     "start": 192.56,
+     "end": 192.7,
+     "probability": 0.9997630715370178
+    },
+    {
+     "word": " same",
+     "start": 192.7,
+     "end": 192.96,
+     "probability": 0.9997336268424988
+    },
+    {
+     "word": " study",
+     "start": 192.96,
+     "end": 193.32,
+     "probability": 0.9999510049819946
+    },
+    {
+     "word": " published",
+     "start": 193.32,
+     "end": 193.74,
+     "probability": 0.9174584746360779
+    },
+    {
+     "word": " in",
+     "start": 193.74,
+     "end": 193.94,
+     "probability": 0.9999510049819946
+    },
+    {
+     "word": " 2016,",
+     "start": 193.94,
+     "end": 194.66,
+     "probability": 0.999144434928894
+    }
+   ]
+  },
+  {
+   "start": 195.48,
+   "end": 201.98,
+   "text": " 409 of the 414 bows were given while the two dogs were within each other's visual field. In most of",
+   "words": [
+    {
+     "word": " 409",
+     "start": 195.48,
+     "end": 196.04,
+     "probability": 0.9971214532852173
+    },
+    {
+     "word": " of",
+     "start": 196.04,
+     "end": 196.32,
+     "probability": 0.9999028444290161
+    },
+    {
+     "word": " the",
+     "start": 196.32,
+     "end": 196.42,
+     "probability": 0.9997093081474304
+    },
+    {
+     "word": " 414",
+     "start": 196.42,
+     "end": 197.26,
+     "probability": 0.9990165531635284
+    },
+    {
+     "word": " bows",
+     "start": 197.26,
+     "end": 197.64,
+     "probability": 0.9873260259628296
+    },
+    {
+     "word": " were",
+     "start": 197.64,
+     "end": 197.94,
+     "probability": 0.9997953772544861
+    },
+    {
+     "word": " given",
+     "start": 197.94,
+     "end": 198.2,
+     "probability": 0.9998728036880493
+    },
+    {
+     "word": " while",
+     "start": 198.2,
+     "end": 198.66,
+     "probability": 0.9912620782852173
+    },
+    {
+     "word": " the",
+     "start": 198.66,
+     "end": 198.82,
+     "probability": 0.9999557733535767
+    },
+    {
+     "word": " two",
+     "start": 198.82,
+     "end": 198.96,
+     "probability": 0.9964920878410339
+    },
+    {
+     "word": " dogs",
+     "start": 198.96,
+     "end": 199.3,
+     "probability": 0.9997058510780334
+    },
+    {
+     "word": " were",
+     "start": 199.3,
+     "end": 199.48,
+     "probability": 0.9998767375946045
+    },
+    {
+     "word": " within",
+     "start": 199.48,
+     "end": 199.76,
+     "probability": 0.9992641806602478
+    },
+    {
+     "word": " each",
+     "start": 199.76,
+     "end": 200.06,
+     "probability": 0.9999839067459106
+    },
+    {
+     "word": " other's",
+     "start": 200.06,
+     "end": 200.38,
+     "probability": 0.9997574090957642
+    },
+    {
+     "word": " visual",
+     "start": 200.38,
+     "end": 200.7,
+     "probability": 0.9978931546211243
+    },
+    {
+     "word": " field.",
+     "start": 200.7,
+     "end": 201.14,
+     "probability": 0.9999783039093018
+    },
+    {
+     "word": " In",
+     "start": 201.3,
+     "end": 201.6,
+     "probability": 0.9998352527618408
+    },
+    {
+     "word": " most",
+     "start": 201.6,
+     "end": 201.84,
+     "probability": 0.9998538494110107
+    },
+    {
+     "word": " of",
+     "start": 201.84,
+     "end": 201.98,
+     "probability": 0.9999480247497559
+    }
+   ]
+  },
+  {
+   "start": 201.98,
+   "end": 207.82,
+   "text": " the few bows where they couldn't see each other, the bowing dog barked. Dogs aren't bowing into empty",
+   "words": [
+    {
+     "word": " the",
+     "start": 201.98,
+     "end": 202.08,
+     "probability": 0.9997277855873108
+    },
+    {
+     "word": " few",
+     "start": 202.08,
+     "end": 202.28,
+     "probability": 0.9991769194602966
+    },
+    {
+     "word": " bows",
+     "start": 202.28,
+     "end": 202.62,
+     "probability": 0.9999220371246338
+    },
+    {
+     "word": " where",
+     "start": 202.62,
+     "end": 202.84,
+     "probability": 0.9960976839065552
+    },
+    {
+     "word": " they",
+     "start": 202.84,
+     "end": 202.98,
+     "probability": 0.9994739890098572
+    },
+    {
+     "word": " couldn't",
+     "start": 202.98,
+     "end": 203.26,
+     "probability": 0.9997837841510773
+    },
+    {
+     "word": " see",
+     "start": 203.26,
+     "end": 203.44,
+     "probability": 0.9996383190155029
+    },
+    {
+     "word": " each",
+     "start": 203.44,
+     "end": 203.64,
+     "probability": 0.9999154806137085
+    },
+    {
+     "word": " other,",
+     "start": 203.64,
+     "end": 203.84,
+     "probability": 0.9998705387115479
+    },
+    {
+     "word": " the",
+     "start": 204.12,
+     "end": 204.38,
+     "probability": 0.999836802482605
+    },
+    {
+     "word": " bowing",
+     "start": 204.38,
+     "end": 204.74,
+     "probability": 0.9984774589538574
+    },
+    {
+     "word": " dog",
+     "start": 204.74,
+     "end": 205.02,
+     "probability": 0.9987000226974487
+    },
+    {
+     "word": " barked.",
+     "start": 205.02,
+     "end": 205.5,
+     "probability": 0.9999350309371948
+    },
+    {
+     "word": " Dogs",
+     "start": 205.9,
+     "end": 206.44,
+     "probability": 0.9987149238586426
+    },
+    {
+     "word": " aren't",
+     "start": 206.44,
+     "end": 206.82,
+     "probability": 0.9998936951160431
+    },
+    {
+     "word": " bowing",
+     "start": 206.82,
+     "end": 207.22,
+     "probability": 0.9998140931129456
+    },
+    {
+     "word": " into",
+     "start": 207.22,
+     "end": 207.48,
+     "probability": 0.9995735287666321
+    },
+    {
+     "word": " empty",
+     "start": 207.48,
+     "end": 207.82,
+     "probability": 0.9999337196350098
+    }
+   ]
+  },
+  {
+   "start": 207.82,
+   "end": 214.74,
+   "text": " space. They're almost always making sure the other party can see them. The bow is directed. It's a message",
+   "words": [
+    {
+     "word": " space.",
+     "start": 207.82,
+     "end": 208.24,
+     "probability": 0.9999381303787231
+    },
+    {
+     "word": " They're",
+     "start": 208.52,
+     "end": 209.08,
+     "probability": 0.9995157420635223
+    },
+    {
+     "word": " almost",
+     "start": 209.08,
+     "end": 209.4,
+     "probability": 0.9993027448654175
+    },
+    {
+     "word": " always",
+     "start": 209.4,
+     "end": 209.78,
+     "probability": 0.9998373985290527
+    },
+    {
+     "word": " making",
+     "start": 209.78,
+     "end": 210.06,
+     "probability": 0.9998809099197388
+    },
+    {
+     "word": " sure",
+     "start": 210.06,
+     "end": 210.34,
+     "probability": 0.9998931884765625
+    },
+    {
+     "word": " the",
+     "start": 210.34,
+     "end": 210.52,
+     "probability": 0.9998310804367065
+    },
+    {
+     "word": " other",
+     "start": 210.52,
+     "end": 210.68,
+     "probability": 0.9996349811553955
+    },
+    {
+     "word": " party",
+     "start": 210.68,
+     "end": 211,
+     "probability": 0.9987362027168274
+    },
+    {
+     "word": " can",
+     "start": 211,
+     "end": 211.32,
+     "probability": 0.9999057054519653
+    },
+    {
+     "word": " see",
+     "start": 211.32,
+     "end": 211.52,
+     "probability": 0.999840497970581
+    },
+    {
+     "word": " them.",
+     "start": 211.52,
+     "end": 211.7,
+     "probability": 0.999286949634552
+    },
+    {
+     "word": " The",
+     "start": 212.02,
+     "end": 212.5,
+     "probability": 0.9996463060379028
+    },
+    {
+     "word": " bow",
+     "start": 212.5,
+     "end": 212.76,
+     "probability": 0.9996337890625
+    },
+    {
+     "word": " is",
+     "start": 212.76,
+     "end": 213.04,
+     "probability": 0.9998828172683716
+    },
+    {
+     "word": " directed.",
+     "start": 213.04,
+     "end": 213.4,
+     "probability": 0.9996128678321838
+    },
+    {
+     "word": " It's",
+     "start": 213.76,
+     "end": 214.32,
+     "probability": 0.999903529882431
+    },
+    {
+     "word": " a",
+     "start": 214.32,
+     "end": 214.38,
+     "probability": 0.9997416138648987
+    },
+    {
+     "word": " message",
+     "start": 214.38,
+     "end": 214.74,
+     "probability": 0.9984762072563171
+    }
+   ]
+  },
+  {
+   "start": 214.74,
+   "end": 219.96,
+   "text": " with a specific recipient in mind. And when you're the one walking through the door, that recipient is",
+   "words": [
+    {
+     "word": " with",
+     "start": 214.74,
+     "end": 214.9,
+     "probability": 0.8595308065414429
+    },
+    {
+     "word": " a",
+     "start": 214.9,
+     "end": 215.02,
+     "probability": 0.9971518516540527
+    },
+    {
+     "word": " specific",
+     "start": 215.02,
+     "end": 215.4,
+     "probability": 0.999305248260498
+    },
+    {
+     "word": " recipient",
+     "start": 215.4,
+     "end": 215.84,
+     "probability": 0.9997155070304871
+    },
+    {
+     "word": " in",
+     "start": 215.84,
+     "end": 216.1,
+     "probability": 0.9996511936187744
+    },
+    {
+     "word": " mind.",
+     "start": 216.1,
+     "end": 216.4,
+     "probability": 0.999884843826294
+    },
+    {
+     "word": " And",
+     "start": 216.6,
+     "end": 216.96,
+     "probability": 0.9982631802558899
+    },
+    {
+     "word": " when",
+     "start": 216.96,
+     "end": 217.1,
+     "probability": 0.999382495880127
+    },
+    {
+     "word": " you're",
+     "start": 217.1,
+     "end": 217.32,
+     "probability": 0.99955815076828
+    },
+    {
+     "word": " the",
+     "start": 217.32,
+     "end": 217.42,
+     "probability": 0.9997895359992981
+    },
+    {
+     "word": " one",
+     "start": 217.42,
+     "end": 217.58,
+     "probability": 0.9998835325241089
+    },
+    {
+     "word": " walking",
+     "start": 217.58,
+     "end": 217.86,
+     "probability": 0.9995916485786438
+    },
+    {
+     "word": " through",
+     "start": 217.86,
+     "end": 218.08,
+     "probability": 0.999879002571106
+    },
+    {
+     "word": " the",
+     "start": 218.08,
+     "end": 218.22,
+     "probability": 0.9998903274536133
+    },
+    {
+     "word": " door,",
+     "start": 218.22,
+     "end": 218.5,
+     "probability": 0.9997805953025818
+    },
+    {
+     "word": " that",
+     "start": 218.76,
+     "end": 219.04,
+     "probability": 0.9995142221450806
+    },
+    {
+     "word": " recipient",
+     "start": 219.04,
+     "end": 219.46,
+     "probability": 0.9999517202377319
+    },
+    {
+     "word": " is",
+     "start": 219.46,
+     "end": 219.96,
+     "probability": 0.9998055100440979
+    }
+   ]
+  },
+  {
+   "start": 219.96,
+   "end": 226.42,
+   "text": " you. What would you actually do? You walk in after a full day, your dog immediately drops into the",
+   "words": [
+    {
+     "word": " you.",
+     "start": 219.96,
+     "end": 220.22,
+     "probability": 0.9998972415924072
+    },
+    {
+     "word": " What",
+     "start": 220.54,
+     "end": 221.02,
+     "probability": 0.9990131855010986
+    },
+    {
+     "word": " would",
+     "start": 221.02,
+     "end": 221.16,
+     "probability": 0.9998241066932678
+    },
+    {
+     "word": " you",
+     "start": 221.16,
+     "end": 221.26,
+     "probability": 0.9999767541885376
+    },
+    {
+     "word": " actually",
+     "start": 221.26,
+     "end": 221.7,
+     "probability": 0.9996181726455688
+    },
+    {
+     "word": " do?",
+     "start": 221.7,
+     "end": 221.96,
+     "probability": 0.9999775886535645
+    },
+    {
+     "word": " You",
+     "start": 222.36,
+     "end": 222.88,
+     "probability": 0.9994460940361023
+    },
+    {
+     "word": " walk",
+     "start": 222.88,
+     "end": 223.16,
+     "probability": 0.9998019337654114
+    },
+    {
+     "word": " in",
+     "start": 223.16,
+     "end": 223.38,
+     "probability": 0.999984622001648
+    },
+    {
+     "word": " after",
+     "start": 223.38,
+     "end": 223.7,
+     "probability": 0.999771773815155
+    },
+    {
+     "word": " a",
+     "start": 223.7,
+     "end": 223.86,
+     "probability": 0.999967098236084
+    },
+    {
+     "word": " full",
+     "start": 223.86,
+     "end": 224.12,
+     "probability": 0.9998915195465088
+    },
+    {
+     "word": " day,",
+     "start": 224.12,
+     "end": 224.42,
+     "probability": 0.999948263168335
+    },
+    {
+     "word": " your",
+     "start": 224.68,
+     "end": 224.92,
+     "probability": 0.9996036887168884
+    },
+    {
+     "word": " dog",
+     "start": 224.92,
+     "end": 225.18,
+     "probability": 0.9997722506523132
+    },
+    {
+     "word": " immediately",
+     "start": 225.18,
+     "end": 225.66,
+     "probability": 0.9998267292976379
+    },
+    {
+     "word": " drops",
+     "start": 225.66,
+     "end": 226.02,
+     "probability": 0.999755322933197
+    },
+    {
+     "word": " into",
+     "start": 226.02,
+     "end": 226.26,
+     "probability": 0.9997342228889465
+    },
+    {
+     "word": " the",
+     "start": 226.26,
+     "end": 226.42,
+     "probability": 0.9999277591705322
+    }
+   ]
+  },
+  {
+   "start": 226.42,
+   "end": 232.6,
+   "text": " bow, and you've got three realistic options. You could walk past them, say a quick, hey buddy, and head to",
+   "words": [
+    {
+     "word": " bow,",
+     "start": 226.42,
+     "end": 226.64,
+     "probability": 0.9418081641197205
+    },
+    {
+     "word": " and",
+     "start": 226.8,
+     "end": 227.12,
+     "probability": 0.9999290704727173
+    },
+    {
+     "word": " you've",
+     "start": 227.12,
+     "end": 227.32,
+     "probability": 0.9999760389328003
+    },
+    {
+     "word": " got",
+     "start": 227.32,
+     "end": 227.46,
+     "probability": 0.9999834299087524
+    },
+    {
+     "word": " three",
+     "start": 227.46,
+     "end": 227.74,
+     "probability": 0.9984801411628723
+    },
+    {
+     "word": " realistic",
+     "start": 227.74,
+     "end": 228.34,
+     "probability": 0.9995111227035522
+    },
+    {
+     "word": " options.",
+     "start": 228.34,
+     "end": 228.84,
+     "probability": 0.9997819066047668
+    },
+    {
+     "word": " You",
+     "start": 229.14,
+     "end": 229.66,
+     "probability": 0.9998922348022461
+    },
+    {
+     "word": " could",
+     "start": 229.66,
+     "end": 229.78,
+     "probability": 0.9999419450759888
+    },
+    {
+     "word": " walk",
+     "start": 229.78,
+     "end": 229.98,
+     "probability": 0.9998949766159058
+    },
+    {
+     "word": " past",
+     "start": 229.98,
+     "end": 230.3,
+     "probability": 0.9995300769805908
+    },
+    {
+     "word": " them,",
+     "start": 230.3,
+     "end": 230.52,
+     "probability": 0.9999328851699829
+    },
+    {
+     "word": " say",
+     "start": 230.8,
+     "end": 230.96,
+     "probability": 0.9997021555900574
+    },
+    {
+     "word": " a",
+     "start": 230.96,
+     "end": 231.08,
+     "probability": 0.9999758005142212
+    },
+    {
+     "word": " quick,",
+     "start": 231.08,
+     "end": 231.28,
+     "probability": 0.9999560117721558
+    },
+    {
+     "word": " hey",
+     "start": 231.38,
+     "end": 231.62,
+     "probability": 0.9535216689109802
+    },
+    {
+     "word": " buddy,",
+     "start": 231.62,
+     "end": 231.84,
+     "probability": 0.3884683847427368
+    },
+    {
+     "word": " and",
+     "start": 232.06,
+     "end": 232.32,
+     "probability": 0.9998925924301147
+    },
+    {
+     "word": " head",
+     "start": 232.32,
+     "end": 232.48,
+     "probability": 0.9997116923332214
+    },
+    {
+     "word": " to",
+     "start": 232.48,
+     "end": 232.6,
+     "probability": 0.9999608993530273
+    }
+   ]
+  },
+  {
+   "start": 232.6,
+   "end": 238.98,
+   "text": " the kitchen to decompress first. You could stop, crouch down, and really greet them. Eye contact, petting,",
+   "words": [
+    {
+     "word": " the",
+     "start": 232.6,
+     "end": 232.7,
+     "probability": 0.9997454285621643
+    },
+    {
+     "word": " kitchen",
+     "start": 232.7,
+     "end": 232.96,
+     "probability": 0.9981402158737183
+    },
+    {
+     "word": " to",
+     "start": 232.96,
+     "end": 233.16,
+     "probability": 0.9997205138206482
+    },
+    {
+     "word": " decompress",
+     "start": 233.16,
+     "end": 233.66,
+     "probability": 0.999798059463501
+    },
+    {
+     "word": " first.",
+     "start": 233.66,
+     "end": 233.98,
+     "probability": 0.9998266100883484
+    },
+    {
+     "word": " You",
+     "start": 234.34,
+     "end": 234.6,
+     "probability": 0.9998922348022461
+    },
+    {
+     "word": " could",
+     "start": 234.6,
+     "end": 234.74,
+     "probability": 0.9999715089797974
+    },
+    {
+     "word": " stop,",
+     "start": 234.74,
+     "end": 235.04,
+     "probability": 0.9997876286506653
+    },
+    {
+     "word": " crouch",
+     "start": 235.32,
+     "end": 235.5,
+     "probability": 0.9994120597839355
+    },
+    {
+     "word": " down,",
+     "start": 235.5,
+     "end": 235.82,
+     "probability": 0.9999722242355347
+    },
+    {
+     "word": " and",
+     "start": 235.98,
+     "end": 236.32,
+     "probability": 0.9999222755432129
+    },
+    {
+     "word": " really",
+     "start": 236.32,
+     "end": 236.62,
+     "probability": 0.9999234676361084
+    },
+    {
+     "word": " greet",
+     "start": 236.62,
+     "end": 236.88,
+     "probability": 0.9994495511054993
+    },
+    {
+     "word": " them.",
+     "start": 236.88,
+     "end": 237.12,
+     "probability": 0.9996224641799927
+    },
+    {
+     "word": " Eye",
+     "start": 237.5,
+     "end": 237.76,
+     "probability": 0.9980857372283936
+    },
+    {
+     "word": " contact,",
+     "start": 237.76,
+     "end": 238.18,
+     "probability": 0.9996962547302246
+    },
+    {
+     "word": " petting,",
+     "start": 238.66,
+     "end": 238.98,
+     "probability": 0.9993109405040741
+    }
+   ]
+  },
+  {
+   "start": 238.98,
+   "end": 244.64,
+   "text": " maybe a little play. Or you could glance at them, say their name warmly, and keep moving while you",
+   "words": [
+    {
+     "word": " maybe",
+     "start": 238.98,
+     "end": 239.48,
+     "probability": 0.7965923547744751
+    },
+    {
+     "word": " a",
+     "start": 239.48,
+     "end": 239.64,
+     "probability": 0.9996200799942017
+    },
+    {
+     "word": " little",
+     "start": 239.64,
+     "end": 239.76,
+     "probability": 0.9996471405029297
+    },
+    {
+     "word": " play.",
+     "start": 239.76,
+     "end": 240.08,
+     "probability": 0.9998546838760376
+    },
+    {
+     "word": " Or",
+     "start": 240.44,
+     "end": 240.84,
+     "probability": 0.9993477463722229
+    },
+    {
+     "word": " you",
+     "start": 240.84,
+     "end": 241.02,
+     "probability": 0.9963029623031616
+    },
+    {
+     "word": " could",
+     "start": 241.02,
+     "end": 241.18,
+     "probability": 0.9999204874038696
+    },
+    {
+     "word": " glance",
+     "start": 241.18,
+     "end": 241.46,
+     "probability": 0.9998125433921814
+    },
+    {
+     "word": " at",
+     "start": 241.46,
+     "end": 241.66,
+     "probability": 0.9999772310256958
+    },
+    {
+     "word": " them,",
+     "start": 241.66,
+     "end": 241.84,
+     "probability": 0.9999198913574219
+    },
+    {
+     "word": " say",
+     "start": 242.18,
+     "end": 242.36,
+     "probability": 0.9999234676361084
+    },
+    {
+     "word": " their",
+     "start": 242.36,
+     "end": 242.54,
+     "probability": 0.9999707937240601
+    },
+    {
+     "word": " name",
+     "start": 242.54,
+     "end": 242.78,
+     "probability": 0.9999480247497559
+    },
+    {
+     "word": " warmly,",
+     "start": 242.78,
+     "end": 243.24,
+     "probability": 0.999888688325882
+    },
+    {
+     "word": " and",
+     "start": 243.34,
+     "end": 243.7,
+     "probability": 0.9999361038208008
+    },
+    {
+     "word": " keep",
+     "start": 243.7,
+     "end": 243.9,
+     "probability": 0.9998120665550232
+    },
+    {
+     "word": " moving",
+     "start": 243.9,
+     "end": 244.24,
+     "probability": 0.9999024868011475
+    },
+    {
+     "word": " while",
+     "start": 244.24,
+     "end": 244.5,
+     "probability": 0.9997058510780334
+    },
+    {
+     "word": " you",
+     "start": 244.5,
+     "end": 244.64,
+     "probability": 0.9999008178710938
+    }
+   ]
+  },
+  {
+   "start": 244.64,
+   "end": 249.3,
+   "text": " settle in, planning to circle back in a few minutes. Pick one before I tell you which one",
+   "words": [
+    {
+     "word": " settle",
+     "start": 244.64,
+     "end": 244.92,
+     "probability": 0.9997981190681458
+    },
+    {
+     "word": " in,",
+     "start": 244.92,
+     "end": 245.22,
+     "probability": 0.9999750852584839
+    },
+    {
+     "word": " planning",
+     "start": 245.56,
+     "end": 245.78,
+     "probability": 0.9996820688247681
+    },
+    {
+     "word": " to",
+     "start": 245.78,
+     "end": 245.98,
+     "probability": 0.9999892711639404
+    },
+    {
+     "word": " circle",
+     "start": 245.98,
+     "end": 246.24,
+     "probability": 0.9996744394302368
+    },
+    {
+     "word": " back",
+     "start": 246.24,
+     "end": 246.56,
+     "probability": 0.9999532699584961
+    },
+    {
+     "word": " in",
+     "start": 246.56,
+     "end": 246.72,
+     "probability": 0.9997738003730774
+    },
+    {
+     "word": " a",
+     "start": 246.72,
+     "end": 246.8,
+     "probability": 0.999958872795105
+    },
+    {
+     "word": " few",
+     "start": 246.8,
+     "end": 246.9,
+     "probability": 0.9999221563339233
+    },
+    {
+     "word": " minutes.",
+     "start": 246.9,
+     "end": 247.26,
+     "probability": 0.999904990196228
+    },
+    {
+     "word": " Pick",
+     "start": 247.54,
+     "end": 247.94,
+     "probability": 0.9992724061012268
+    },
+    {
+     "word": " one",
+     "start": 247.94,
+     "end": 248.18,
+     "probability": 0.9999802112579346
+    },
+    {
+     "word": " before",
+     "start": 248.18,
+     "end": 248.4,
+     "probability": 0.999941349029541
+    },
+    {
+     "word": " I",
+     "start": 248.4,
+     "end": 248.58,
+     "probability": 0.999808132648468
+    },
+    {
+     "word": " tell",
+     "start": 248.58,
+     "end": 248.76,
+     "probability": 0.9999107122421265
+    },
+    {
+     "word": " you",
+     "start": 248.76,
+     "end": 248.9,
+     "probability": 0.9995501637458801
+    },
+    {
+     "word": " which",
+     "start": 248.9,
+     "end": 249.1,
+     "probability": 0.9993846416473389
+    },
+    {
+     "word": " one",
+     "start": 249.1,
+     "end": 249.3,
+     "probability": 0.9995784163475037
+    }
+   ]
+  },
+  {
+   "start": 249.3,
+   "end": 255.56,
+   "text": " actually lands. Option one misses the moment almost entirely. A half-hearted, hey, while you're already",
+   "words": [
+    {
+     "word": " actually",
+     "start": 249.3,
+     "end": 249.66,
+     "probability": 0.9996942281723022
+    },
+    {
+     "word": " lands.",
+     "start": 249.66,
+     "end": 250.06,
+     "probability": 0.9993078708648682
+    },
+    {
+     "word": " Option",
+     "start": 250.48,
+     "end": 251.02,
+     "probability": 0.9972586631774902
+    },
+    {
+     "word": " one",
+     "start": 251.02,
+     "end": 251.28,
+     "probability": 0.7238999009132385
+    },
+    {
+     "word": " misses",
+     "start": 251.28,
+     "end": 251.62,
+     "probability": 0.9994478821754456
+    },
+    {
+     "word": " the",
+     "start": 251.62,
+     "end": 251.84,
+     "probability": 0.9999220371246338
+    },
+    {
+     "word": " moment",
+     "start": 251.84,
+     "end": 252.06,
+     "probability": 0.9952499866485596
+    },
+    {
+     "word": " almost",
+     "start": 252.06,
+     "end": 252.42,
+     "probability": 0.9996315240859985
+    },
+    {
+     "word": " entirely.",
+     "start": 252.42,
+     "end": 252.88,
+     "probability": 0.9999634027481079
+    },
+    {
+     "word": " A",
+     "start": 253.26,
+     "end": 253.66,
+     "probability": 0.9998237490653992
+    },
+    {
+     "word": " half",
+     "start": 253.66,
+     "end": 253.86,
+     "probability": 0.9998251795768738
+    },
+    {
+     "word": "-hearted,",
+     "start": 253.86,
+     "end": 254.12,
+     "probability": 0.9988004565238953
+    },
+    {
+     "word": " hey,",
+     "start": 254.36,
+     "end": 254.5,
+     "probability": 0.9687590003013611
+    },
+    {
+     "word": " while",
+     "start": 254.7,
+     "end": 255.04,
+     "probability": 0.9993796348571777
+    },
+    {
+     "word": " you're",
+     "start": 255.04,
+     "end": 255.22,
+     "probability": 0.9998888671398163
+    },
+    {
+     "word": " already",
+     "start": 255.22,
+     "end": 255.56,
+     "probability": 0.999703586101532
+    }
+   ]
+  },
+  {
+   "start": 255.56,
+   "end": 261.46,
+   "text": " three steps away, registers as basically nothing. It's a little like someone holding out their hand for a",
+   "words": [
+    {
+     "word": " three",
+     "start": 255.56,
+     "end": 255.82,
+     "probability": 0.9988130331039429
+    },
+    {
+     "word": " steps",
+     "start": 255.82,
+     "end": 256.1,
+     "probability": 0.9998430013656616
+    },
+    {
+     "word": " away,",
+     "start": 256.1,
+     "end": 256.46,
+     "probability": 0.9999252557754517
+    },
+    {
+     "word": " registers",
+     "start": 256.86,
+     "end": 257.16,
+     "probability": 0.9998660087585449
+    },
+    {
+     "word": " as",
+     "start": 257.16,
+     "end": 257.58,
+     "probability": 0.9999823570251465
+    },
+    {
+     "word": " basically",
+     "start": 257.58,
+     "end": 258.06,
+     "probability": 0.9955902099609375
+    },
+    {
+     "word": " nothing.",
+     "start": 258.06,
+     "end": 258.54,
+     "probability": 0.991314709186554
+    },
+    {
+     "word": " It's",
+     "start": 259,
+     "end": 259.54,
+     "probability": 0.9999493956565857
+    },
+    {
+     "word": " a",
+     "start": 259.54,
+     "end": 259.64,
+     "probability": 0.9999014139175415
+    },
+    {
+     "word": " little",
+     "start": 259.64,
+     "end": 259.74,
+     "probability": 0.9992052912712097
+    },
+    {
+     "word": " like",
+     "start": 259.74,
+     "end": 260.02,
+     "probability": 0.9999347925186157
+    },
+    {
+     "word": " someone",
+     "start": 260.02,
+     "end": 260.32,
+     "probability": 0.9995872378349304
+    },
+    {
+     "word": " holding",
+     "start": 260.32,
+     "end": 260.62,
+     "probability": 0.9998109936714172
+    },
+    {
+     "word": " out",
+     "start": 260.62,
+     "end": 260.8,
+     "probability": 0.9999228715896606
+    },
+    {
+     "word": " their",
+     "start": 260.8,
+     "end": 260.94,
+     "probability": 0.9998313188552856
+    },
+    {
+     "word": " hand",
+     "start": 260.94,
+     "end": 261.18,
+     "probability": 0.9994012117385864
+    },
+    {
+     "word": " for",
+     "start": 261.18,
+     "end": 261.36,
+     "probability": 0.9996107220649719
+    },
+    {
+     "word": " a",
+     "start": 261.36,
+     "end": 261.46,
+     "probability": 0.9998028874397278
+    }
+   ]
+  },
+  {
+   "start": 261.46,
+   "end": 267.04,
+   "text": " handshake and you nodding at it. Option three is better than nothing, but the window matters.",
+   "words": [
+    {
+     "word": " handshake",
+     "start": 261.46,
+     "end": 261.92,
+     "probability": 0.9979391396045685
+    },
+    {
+     "word": " and",
+     "start": 261.92,
+     "end": 262.38,
+     "probability": 0.9147472977638245
+    },
+    {
+     "word": " you",
+     "start": 262.38,
+     "end": 262.56,
+     "probability": 0.9998894929885864
+    },
+    {
+     "word": " nodding",
+     "start": 262.56,
+     "end": 262.92,
+     "probability": 0.9995975196361542
+    },
+    {
+     "word": " at",
+     "start": 262.92,
+     "end": 263.06,
+     "probability": 0.9997567534446716
+    },
+    {
+     "word": " it.",
+     "start": 263.06,
+     "end": 263.24,
+     "probability": 0.9999164342880249
+    },
+    {
+     "word": " Option",
+     "start": 263.68,
+     "end": 264.16,
+     "probability": 0.9988144636154175
+    },
+    {
+     "word": " three",
+     "start": 264.16,
+     "end": 264.48,
+     "probability": 0.9984681010246277
+    },
+    {
+     "word": " is",
+     "start": 264.48,
+     "end": 264.8,
+     "probability": 0.9998313188552856
+    },
+    {
+     "word": " better",
+     "start": 264.8,
+     "end": 265.04,
+     "probability": 0.9997245669364929
+    },
+    {
+     "word": " than",
+     "start": 265.04,
+     "end": 265.24,
+     "probability": 0.9999191761016846
+    },
+    {
+     "word": " nothing,",
+     "start": 265.24,
+     "end": 265.52,
+     "probability": 0.9997009038925171
+    },
+    {
+     "word": " but",
+     "start": 265.74,
+     "end": 266.22,
+     "probability": 0.9997221827507019
+    },
+    {
+     "word": " the",
+     "start": 266.22,
+     "end": 266.34,
+     "probability": 0.9996814727783203
+    },
+    {
+     "word": " window",
+     "start": 266.34,
+     "end": 266.62,
+     "probability": 0.9989149570465088
+    },
+    {
+     "word": " matters.",
+     "start": 266.62,
+     "end": 267.04,
+     "probability": 0.9997970461845398
+    }
+   ]
+  },
+  {
+   "start": 267.04,
+   "end": 273.2,
+   "text": " The bow is a real-time signal. Circling back 10 minutes later, when they've already settled on",
+   "words": [
+    {
+     "word": " The",
+     "start": 267.04,
+     "end": 267.88,
+     "probability": 0.9335582256317139
+    },
+    {
+     "word": " bow",
+     "start": 267.88,
+     "end": 268.12,
+     "probability": 0.9774399995803833
+    },
+    {
+     "word": " is",
+     "start": 268.12,
+     "end": 268.38,
+     "probability": 0.9993098974227905
+    },
+    {
+     "word": " a",
+     "start": 268.38,
+     "end": 268.5,
+     "probability": 0.9992713332176208
+    },
+    {
+     "word": " real",
+     "start": 268.5,
+     "end": 268.74,
+     "probability": 0.9997345805168152
+    },
+    {
+     "word": "-time",
+     "start": 268.74,
+     "end": 269.06,
+     "probability": 0.9909569025039673
+    },
+    {
+     "word": " signal.",
+     "start": 269.06,
+     "end": 269.46,
+     "probability": 0.9998862743377686
+    },
+    {
+     "word": " Circling",
+     "start": 270.08,
+     "end": 270.68,
+     "probability": 0.9778628349304199
+    },
+    {
+     "word": " back",
+     "start": 270.68,
+     "end": 270.92,
+     "probability": 0.999948263168335
+    },
+    {
+     "word": " 10",
+     "start": 270.92,
+     "end": 271.12,
+     "probability": 0.6847732067108154
+    },
+    {
+     "word": " minutes",
+     "start": 271.12,
+     "end": 271.36,
+     "probability": 0.9999139308929443
+    },
+    {
+     "word": " later,",
+     "start": 271.36,
+     "end": 271.66,
+     "probability": 0.9999285936355591
+    },
+    {
+     "word": " when",
+     "start": 271.76,
+     "end": 272.22,
+     "probability": 0.9996863603591919
+    },
+    {
+     "word": " they've",
+     "start": 272.22,
+     "end": 272.42,
+     "probability": 0.9998661577701569
+    },
+    {
+     "word": " already",
+     "start": 272.42,
+     "end": 272.72,
+     "probability": 0.9998965263366699
+    },
+    {
+     "word": " settled",
+     "start": 272.72,
+     "end": 273.04,
+     "probability": 0.9999467134475708
+    },
+    {
+     "word": " on",
+     "start": 273.04,
+     "end": 273.2,
+     "probability": 0.9999005794525146
+    }
+   ]
+  },
+  {
+   "start": 273.2,
+   "end": 279.1,
+   "text": " the couch, is a different interaction entirely. Option two is the right one, and it doesn't need",
+   "words": [
+    {
+     "word": " the",
+     "start": 273.2,
+     "end": 273.3,
+     "probability": 0.9998210072517395
+    },
+    {
+     "word": " couch,",
+     "start": 273.3,
+     "end": 273.64,
+     "probability": 0.9991242289543152
+    },
+    {
+     "word": " is",
+     "start": 273.84,
+     "end": 274.28,
+     "probability": 0.9997010231018066
+    },
+    {
+     "word": " a",
+     "start": 274.28,
+     "end": 274.38,
+     "probability": 0.9999531507492065
+    },
+    {
+     "word": " different",
+     "start": 274.38,
+     "end": 274.66,
+     "probability": 0.999931812286377
+    },
+    {
+     "word": " interaction",
+     "start": 274.66,
+     "end": 275.2,
+     "probability": 0.9998775720596313
+    },
+    {
+     "word": " entirely.",
+     "start": 275.2,
+     "end": 275.74,
+     "probability": 0.9999130964279175
+    },
+    {
+     "word": " Option",
+     "start": 276.58,
+     "end": 276.84,
+     "probability": 0.9976123571395874
+    },
+    {
+     "word": " two",
+     "start": 276.84,
+     "end": 277.16,
+     "probability": 0.47384440898895264
+    },
+    {
+     "word": " is",
+     "start": 277.16,
+     "end": 277.48,
+     "probability": 0.9998179078102112
+    },
+    {
+     "word": " the",
+     "start": 277.48,
+     "end": 277.6,
+     "probability": 0.9998749494552612
+    },
+    {
+     "word": " right",
+     "start": 277.6,
+     "end": 277.78,
+     "probability": 0.9998757839202881
+    },
+    {
+     "word": " one,",
+     "start": 277.78,
+     "end": 278.02,
+     "probability": 0.9999513626098633
+    },
+    {
+     "word": " and",
+     "start": 278.06,
+     "end": 278.56,
+     "probability": 0.9999406337738037
+    },
+    {
+     "word": " it",
+     "start": 278.56,
+     "end": 278.66,
+     "probability": 0.9999508857727051
+    },
+    {
+     "word": " doesn't",
+     "start": 278.66,
+     "end": 278.94,
+     "probability": 0.9998895227909088
+    },
+    {
+     "word": " need",
+     "start": 278.94,
+     "end": 279.1,
+     "probability": 0.9998375177383423
+    }
+   ]
+  },
+  {
+   "start": 279.1,
+   "end": 286.06,
+   "text": " to be long. Get low. Make eye contact. Give them 30 seconds of genuine focused attention. Some",
+   "words": [
+    {
+     "word": " to",
+     "start": 279.1,
+     "end": 279.2,
+     "probability": 0.9999614953994751
+    },
+    {
+     "word": " be",
+     "start": 279.2,
+     "end": 279.32,
+     "probability": 0.9996998310089111
+    },
+    {
+     "word": " long.",
+     "start": 279.32,
+     "end": 279.64,
+     "probability": 0.9998975992202759
+    },
+    {
+     "word": " Get",
+     "start": 280.06,
+     "end": 280.5,
+     "probability": 0.9985731840133667
+    },
+    {
+     "word": " low.",
+     "start": 280.5,
+     "end": 280.8,
+     "probability": 0.9998769760131836
+    },
+    {
+     "word": " Make",
+     "start": 281.16,
+     "end": 281.62,
+     "probability": 0.9997299313545227
+    },
+    {
+     "word": " eye",
+     "start": 281.62,
+     "end": 281.82,
+     "probability": 0.9999731779098511
+    },
+    {
+     "word": " contact.",
+     "start": 281.82,
+     "end": 282.24,
+     "probability": 0.9998146891593933
+    },
+    {
+     "word": " Give",
+     "start": 282.68,
+     "end": 283.04,
+     "probability": 0.9990848302841187
+    },
+    {
+     "word": " them",
+     "start": 283.04,
+     "end": 283.18,
+     "probability": 0.9999449253082275
+    },
+    {
+     "word": " 30",
+     "start": 283.18,
+     "end": 283.46,
+     "probability": 0.9998477697372437
+    },
+    {
+     "word": " seconds",
+     "start": 283.46,
+     "end": 283.86,
+     "probability": 0.9999649524688721
+    },
+    {
+     "word": " of",
+     "start": 283.86,
+     "end": 284.06,
+     "probability": 0.999822199344635
+    },
+    {
+     "word": " genuine",
+     "start": 284.06,
+     "end": 284.42,
+     "probability": 0.9987668991088867
+    },
+    {
+     "word": " focused",
+     "start": 284.42,
+     "end": 284.88,
+     "probability": 0.7172011137008667
+    },
+    {
+     "word": " attention.",
+     "start": 284.88,
+     "end": 285.34,
+     "probability": 0.9999188184738159
+    },
+    {
+     "word": " Some",
+     "start": 285.6,
+     "end": 286.06,
+     "probability": 0.9988340735435486
+    }
+   ]
+  },
+  {
+   "start": 286.06,
+   "end": 292.04,
+   "text": " petting, maybe a little play if they're amped up. Remember what the science showed? The bow is their",
+   "words": [
+    {
+     "word": " petting,",
+     "start": 286.06,
+     "end": 286.36,
+     "probability": 0.9967887103557587
+    },
+    {
+     "word": " maybe",
+     "start": 286.54,
+     "end": 287.06,
+     "probability": 0.9998670816421509
+    },
+    {
+     "word": " a",
+     "start": 287.06,
+     "end": 287.22,
+     "probability": 0.9999905824661255
+    },
+    {
+     "word": " little",
+     "start": 287.22,
+     "end": 287.34,
+     "probability": 0.9999599456787109
+    },
+    {
+     "word": " play",
+     "start": 287.34,
+     "end": 287.72,
+     "probability": 0.9999487400054932
+    },
+    {
+     "word": " if",
+     "start": 287.72,
+     "end": 288.04,
+     "probability": 0.9809198975563049
+    },
+    {
+     "word": " they're",
+     "start": 288.04,
+     "end": 288.2,
+     "probability": 0.9999631643295288
+    },
+    {
+     "word": " amped",
+     "start": 288.2,
+     "end": 288.44,
+     "probability": 0.9996691346168518
+    },
+    {
+     "word": " up.",
+     "start": 288.44,
+     "end": 288.6,
+     "probability": 0.9998840093612671
+    },
+    {
+     "word": " Remember",
+     "start": 289,
+     "end": 289.6,
+     "probability": 0.9996488094329834
+    },
+    {
+     "word": " what",
+     "start": 289.6,
+     "end": 289.8,
+     "probability": 0.9998231530189514
+    },
+    {
+     "word": " the",
+     "start": 289.8,
+     "end": 289.94,
+     "probability": 0.9996312856674194
+    },
+    {
+     "word": " science",
+     "start": 289.94,
+     "end": 290.28,
+     "probability": 0.9992127418518066
+    },
+    {
+     "word": " showed?",
+     "start": 290.28,
+     "end": 290.68,
+     "probability": 0.9998520612716675
+    },
+    {
+     "word": " The",
+     "start": 290.68,
+     "end": 291.24,
+     "probability": 0.999269425868988
+    },
+    {
+     "word": " bow",
+     "start": 291.24,
+     "end": 291.54,
+     "probability": 0.9998683929443359
+    },
+    {
+     "word": " is",
+     "start": 291.54,
+     "end": 291.84,
+     "probability": 0.9999115467071533
+    },
+    {
+     "word": " their",
+     "start": 291.84,
+     "end": 292.04,
+     "probability": 0.9997119307518005
+    }
+   ]
+  },
+  {
+   "start": 292.04,
+   "end": 297.6,
+   "text": " way of restarting the action after a pause. The right response is to actually resume the connection,",
+   "words": [
+    {
+     "word": " way",
+     "start": 292.04,
+     "end": 292.22,
+     "probability": 0.9674816727638245
+    },
+    {
+     "word": " of",
+     "start": 292.22,
+     "end": 292.4,
+     "probability": 0.9998716115951538
+    },
+    {
+     "word": " restarting",
+     "start": 292.4,
+     "end": 292.94,
+     "probability": 0.9999440312385559
+    },
+    {
+     "word": " the",
+     "start": 292.94,
+     "end": 293.08,
+     "probability": 0.9999610185623169
+    },
+    {
+     "word": " action",
+     "start": 293.08,
+     "end": 293.4,
+     "probability": 0.9998231530189514
+    },
+    {
+     "word": " after",
+     "start": 293.4,
+     "end": 293.78,
+     "probability": 0.9985536932945251
+    },
+    {
+     "word": " a",
+     "start": 293.78,
+     "end": 293.92,
+     "probability": 0.9999803304672241
+    },
+    {
+     "word": " pause.",
+     "start": 293.92,
+     "end": 294.34,
+     "probability": 0.9998674392700195
+    },
+    {
+     "word": " The",
+     "start": 294.64,
+     "end": 295.16,
+     "probability": 0.9997348189353943
+    },
+    {
+     "word": " right",
+     "start": 295.16,
+     "end": 295.34,
+     "probability": 0.9999486207962036
+    },
+    {
+     "word": " response",
+     "start": 295.34,
+     "end": 295.8,
+     "probability": 0.9999678134918213
+    },
+    {
+     "word": " is",
+     "start": 295.8,
+     "end": 296.14,
+     "probability": 0.9997653365135193
+    },
+    {
+     "word": " to",
+     "start": 296.14,
+     "end": 296.26,
+     "probability": 0.9998136162757874
+    },
+    {
+     "word": " actually",
+     "start": 296.26,
+     "end": 296.62,
+     "probability": 0.9993206262588501
+    },
+    {
+     "word": " resume",
+     "start": 296.62,
+     "end": 297.06,
+     "probability": 0.9998397827148438
+    },
+    {
+     "word": " the",
+     "start": 297.06,
+     "end": 297.22,
+     "probability": 0.9998840093612671
+    },
+    {
+     "word": " connection,",
+     "start": 297.22,
+     "end": 297.6,
+     "probability": 0.9991891980171204
+    }
+   ]
+  },
+  {
+   "start": 297.84,
+   "end": 304.88,
+   "text": " not to defer it. That 30 seconds tells them the pause is over. You're back. Now here's the part",
+   "words": [
+    {
+     "word": " not",
+     "start": 297.84,
+     "end": 298.3,
+     "probability": 0.9999115467071533
+    },
+    {
+     "word": " to",
+     "start": 298.3,
+     "end": 298.46,
+     "probability": 0.9997872710227966
+    },
+    {
+     "word": " defer",
+     "start": 298.46,
+     "end": 298.7,
+     "probability": 0.9995705485343933
+    },
+    {
+     "word": " it.",
+     "start": 298.7,
+     "end": 298.94,
+     "probability": 0.9998692274093628
+    },
+    {
+     "word": " That",
+     "start": 299.3,
+     "end": 299.78,
+     "probability": 0.9997853636741638
+    },
+    {
+     "word": " 30",
+     "start": 299.78,
+     "end": 300.04,
+     "probability": 0.9954103827476501
+    },
+    {
+     "word": " seconds",
+     "start": 300.04,
+     "end": 300.44,
+     "probability": 0.9999480247497559
+    },
+    {
+     "word": " tells",
+     "start": 300.44,
+     "end": 300.76,
+     "probability": 0.9999077320098877
+    },
+    {
+     "word": " them",
+     "start": 300.76,
+     "end": 300.98,
+     "probability": 0.9999110698699951
+    },
+    {
+     "word": " the",
+     "start": 300.98,
+     "end": 301.24,
+     "probability": 0.9991569519042969
+    },
+    {
+     "word": " pause",
+     "start": 301.24,
+     "end": 301.6,
+     "probability": 0.9998871088027954
+    },
+    {
+     "word": " is",
+     "start": 301.6,
+     "end": 301.78,
+     "probability": 0.9999665021896362
+    },
+    {
+     "word": " over.",
+     "start": 301.78,
+     "end": 302.1,
+     "probability": 0.9999570846557617
+    },
+    {
+     "word": " You're",
+     "start": 302.44,
+     "end": 303.04,
+     "probability": 0.9962529540061951
+    },
+    {
+     "word": " back.",
+     "start": 303.04,
+     "end": 303.36,
+     "probability": 0.9999046325683594
+    },
+    {
+     "word": " Now",
+     "start": 303.76,
+     "end": 304.24,
+     "probability": 0.9997636675834656
+    },
+    {
+     "word": " here's",
+     "start": 304.24,
+     "end": 304.54,
+     "probability": 0.9585128426551819
+    },
+    {
+     "word": " the",
+     "start": 304.54,
+     "end": 304.66,
+     "probability": 0.9992334842681885
+    },
+    {
+     "word": " part",
+     "start": 304.66,
+     "end": 304.88,
+     "probability": 0.9986863732337952
+    }
+   ]
+  },
+  {
+   "start": 304.88,
+   "end": 310.46,
+   "text": " that flips the whole thing. Remember how I said most owners read this as a simple stretch? Here's the",
+   "words": [
+    {
+     "word": " that",
+     "start": 304.88,
+     "end": 305.06,
+     "probability": 0.9998834133148193
+    },
+    {
+     "word": " flips",
+     "start": 305.06,
+     "end": 305.32,
+     "probability": 0.999744713306427
+    },
+    {
+     "word": " the",
+     "start": 305.32,
+     "end": 305.52,
+     "probability": 0.9999383687973022
+    },
+    {
+     "word": " whole",
+     "start": 305.52,
+     "end": 305.7,
+     "probability": 0.9997971653938293
+    },
+    {
+     "word": " thing.",
+     "start": 305.7,
+     "end": 306.02,
+     "probability": 0.9999659061431885
+    },
+    {
+     "word": " Remember",
+     "start": 306.4,
+     "end": 306.86,
+     "probability": 0.9998792409896851
+    },
+    {
+     "word": " how",
+     "start": 306.86,
+     "end": 307.06,
+     "probability": 0.9999624490737915
+    },
+    {
+     "word": " I",
+     "start": 307.06,
+     "end": 307.18,
+     "probability": 0.9999262094497681
+    },
+    {
+     "word": " said",
+     "start": 307.18,
+     "end": 307.42,
+     "probability": 0.9998869895935059
+    },
+    {
+     "word": " most",
+     "start": 307.42,
+     "end": 307.7,
+     "probability": 0.9998757839202881
+    },
+    {
+     "word": " owners",
+     "start": 307.7,
+     "end": 307.98,
+     "probability": 0.9990530610084534
+    },
+    {
+     "word": " read",
+     "start": 307.98,
+     "end": 308.24,
+     "probability": 0.9999674558639526
+    },
+    {
+     "word": " this",
+     "start": 308.24,
+     "end": 308.44,
+     "probability": 0.9999687671661377
+    },
+    {
+     "word": " as",
+     "start": 308.44,
+     "end": 308.62,
+     "probability": 0.9999314546585083
+    },
+    {
+     "word": " a",
+     "start": 308.62,
+     "end": 308.76,
+     "probability": 0.9992467164993286
+    },
+    {
+     "word": " simple",
+     "start": 308.76,
+     "end": 309.06,
+     "probability": 0.999767005443573
+    },
+    {
+     "word": " stretch?",
+     "start": 309.06,
+     "end": 309.46,
+     "probability": 0.9998428821563721
+    },
+    {
+     "word": " Here's",
+     "start": 309.88,
+     "end": 310.38,
+     "probability": 0.9999517202377319
+    },
+    {
+     "word": " the",
+     "start": 310.38,
+     "end": 310.46,
+     "probability": 0.9994381070137024
+    }
+   ]
+  },
+  {
+   "start": 310.46,
+   "end": 316.44,
+   "text": " payoff. It's not that the stretch interpretation is completely wrong. Sometimes a dog really is just",
+   "words": [
+    {
+     "word": " payoff.",
+     "start": 310.46,
+     "end": 310.82,
+     "probability": 0.9992582201957703
+    },
+    {
+     "word": " It's",
+     "start": 311.18,
+     "end": 311.58,
+     "probability": 0.9999650716781616
+    },
+    {
+     "word": " not",
+     "start": 311.58,
+     "end": 311.72,
+     "probability": 0.9997783303260803
+    },
+    {
+     "word": " that",
+     "start": 311.72,
+     "end": 311.88,
+     "probability": 0.9997839331626892
+    },
+    {
+     "word": " the",
+     "start": 311.88,
+     "end": 312.04,
+     "probability": 0.9960953593254089
+    },
+    {
+     "word": " stretch",
+     "start": 312.04,
+     "end": 312.3,
+     "probability": 0.9970484375953674
+    },
+    {
+     "word": " interpretation",
+     "start": 312.3,
+     "end": 312.84,
+     "probability": 0.9993802309036255
+    },
+    {
+     "word": " is",
+     "start": 312.84,
+     "end": 313.14,
+     "probability": 0.9999711513519287
+    },
+    {
+     "word": " completely",
+     "start": 313.14,
+     "end": 313.54,
+     "probability": 0.9990355968475342
+    },
+    {
+     "word": " wrong.",
+     "start": 313.54,
+     "end": 313.96,
+     "probability": 0.9999552965164185
+    },
+    {
+     "word": " Sometimes",
+     "start": 314.28,
+     "end": 314.84,
+     "probability": 0.9998730421066284
+    },
+    {
+     "word": " a",
+     "start": 314.84,
+     "end": 315.08,
+     "probability": 0.9948273301124573
+    },
+    {
+     "word": " dog",
+     "start": 315.08,
+     "end": 315.32,
+     "probability": 0.9988504648208618
+    },
+    {
+     "word": " really",
+     "start": 315.32,
+     "end": 315.72,
+     "probability": 0.9997215867042542
+    },
+    {
+     "word": " is",
+     "start": 315.72,
+     "end": 316.08,
+     "probability": 0.9999347925186157
+    },
+    {
+     "word": " just",
+     "start": 316.08,
+     "end": 316.44,
+     "probability": 0.9993477463722229
+    }
+   ]
+  },
+  {
+   "start": 316.44,
+   "end": 322.66,
+   "text": " stretching. The key is context. If your dog is waking up alone in a quiet room, they're probably",
+   "words": [
+    {
+     "word": " stretching.",
+     "start": 316.44,
+     "end": 316.98,
+     "probability": 0.9051123857498169
+    },
+    {
+     "word": " The",
+     "start": 317.48,
+     "end": 317.94,
+     "probability": 0.9997534155845642
+    },
+    {
+     "word": " key",
+     "start": 317.94,
+     "end": 318.18,
+     "probability": 0.9997370839118958
+    },
+    {
+     "word": " is",
+     "start": 318.18,
+     "end": 318.46,
+     "probability": 0.9999446868896484
+    },
+    {
+     "word": " context.",
+     "start": 318.46,
+     "end": 318.9,
+     "probability": 0.9997186064720154
+    },
+    {
+     "word": " If",
+     "start": 319.36,
+     "end": 319.76,
+     "probability": 0.9999057054519653
+    },
+    {
+     "word": " your",
+     "start": 319.76,
+     "end": 319.9,
+     "probability": 0.9998593330383301
+    },
+    {
+     "word": " dog",
+     "start": 319.9,
+     "end": 320.12,
+     "probability": 0.9999566078186035
+    },
+    {
+     "word": " is",
+     "start": 320.12,
+     "end": 320.3,
+     "probability": 0.9999735355377197
+    },
+    {
+     "word": " waking",
+     "start": 320.3,
+     "end": 320.5,
+     "probability": 0.9996927976608276
+    },
+    {
+     "word": " up",
+     "start": 320.5,
+     "end": 320.68,
+     "probability": 0.9999750852584839
+    },
+    {
+     "word": " alone",
+     "start": 320.68,
+     "end": 320.94,
+     "probability": 0.9998480081558228
+    },
+    {
+     "word": " in",
+     "start": 320.94,
+     "end": 321.12,
+     "probability": 0.9993705153465271
+    },
+    {
+     "word": " a",
+     "start": 321.12,
+     "end": 321.2,
+     "probability": 0.9999586343765259
+    },
+    {
+     "word": " quiet",
+     "start": 321.2,
+     "end": 321.46,
+     "probability": 0.9996322393417358
+    },
+    {
+     "word": " room,",
+     "start": 321.46,
+     "end": 321.76,
+     "probability": 0.9999430179595947
+    },
+    {
+     "word": " they're",
+     "start": 321.94,
+     "end": 322.32,
+     "probability": 0.9990921318531036
+    },
+    {
+     "word": " probably",
+     "start": 322.32,
+     "end": 322.66,
+     "probability": 0.9990260601043701
+    }
+   ]
+  },
+  {
+   "start": 322.66,
+   "end": 328.04,
+   "text": " just loosening up. But if they drop into that exact same posture the moment they see you, that's not a",
+   "words": [
+    {
+     "word": " just",
+     "start": 322.66,
+     "end": 322.98,
+     "probability": 0.9999666213989258
+    },
+    {
+     "word": " loosening",
+     "start": 322.98,
+     "end": 323.36,
+     "probability": 0.9998733103275299
+    },
+    {
+     "word": " up.",
+     "start": 323.36,
+     "end": 323.62,
+     "probability": 0.9999682903289795
+    },
+    {
+     "word": " But",
+     "start": 323.82,
+     "end": 324.22,
+     "probability": 0.9995392560958862
+    },
+    {
+     "word": " if",
+     "start": 324.22,
+     "end": 324.36,
+     "probability": 0.9995204210281372
+    },
+    {
+     "word": " they",
+     "start": 324.36,
+     "end": 324.48,
+     "probability": 0.9999253749847412
+    },
+    {
+     "word": " drop",
+     "start": 324.48,
+     "end": 324.78,
+     "probability": 0.9997665286064148
+    },
+    {
+     "word": " into",
+     "start": 324.78,
+     "end": 325,
+     "probability": 0.9998645782470703
+    },
+    {
+     "word": " that",
+     "start": 325,
+     "end": 325.22,
+     "probability": 0.999919056892395
+    },
+    {
+     "word": " exact",
+     "start": 325.22,
+     "end": 325.56,
+     "probability": 0.999721109867096
+    },
+    {
+     "word": " same",
+     "start": 325.56,
+     "end": 325.84,
+     "probability": 0.9999382495880127
+    },
+    {
+     "word": " posture",
+     "start": 325.84,
+     "end": 326.24,
+     "probability": 0.999904990196228
+    },
+    {
+     "word": " the",
+     "start": 326.24,
+     "end": 326.4,
+     "probability": 0.9981983304023743
+    },
+    {
+     "word": " moment",
+     "start": 326.4,
+     "end": 326.6,
+     "probability": 0.9994927644729614
+    },
+    {
+     "word": " they",
+     "start": 326.6,
+     "end": 326.8,
+     "probability": 0.9999610185623169
+    },
+    {
+     "word": " see",
+     "start": 326.8,
+     "end": 327,
+     "probability": 0.9999616146087646
+    },
+    {
+     "word": " you,",
+     "start": 327,
+     "end": 327.22,
+     "probability": 0.9999059438705444
+    },
+    {
+     "word": " that's",
+     "start": 327.4,
+     "end": 327.8,
+     "probability": 0.9999728202819824
+    },
+    {
+     "word": " not",
+     "start": 327.8,
+     "end": 327.92,
+     "probability": 0.9998488426208496
+    },
+    {
+     "word": " a",
+     "start": 327.92,
+     "end": 328.04,
+     "probability": 0.9989720582962036
+    }
+   ]
+  },
+  {
+   "start": 328.04,
+   "end": 334.36,
+   "text": " coincidence. The shape is identical, but the trigger is completely different, which is exactly why owners",
+   "words": [
+    {
+     "word": " coincidence.",
+     "start": 328.04,
+     "end": 328.48,
+     "probability": 0.9996477365493774
+    },
+    {
+     "word": " The",
+     "start": 328.96,
+     "end": 329.44,
+     "probability": 0.9999040365219116
+    },
+    {
+     "word": " shape",
+     "start": 329.44,
+     "end": 329.64,
+     "probability": 0.999592125415802
+    },
+    {
+     "word": " is",
+     "start": 329.64,
+     "end": 329.82,
+     "probability": 0.9999415874481201
+    },
+    {
+     "word": " identical,",
+     "start": 329.82,
+     "end": 330.22,
+     "probability": 0.9998890161514282
+    },
+    {
+     "word": " but",
+     "start": 330.42,
+     "end": 330.72,
+     "probability": 0.9999045133590698
+    },
+    {
+     "word": " the",
+     "start": 330.72,
+     "end": 330.86,
+     "probability": 0.9999047517776489
+    },
+    {
+     "word": " trigger",
+     "start": 330.86,
+     "end": 331.1,
+     "probability": 0.9991602897644043
+    },
+    {
+     "word": " is",
+     "start": 331.1,
+     "end": 331.34,
+     "probability": 0.9999822378158569
+    },
+    {
+     "word": " completely",
+     "start": 331.34,
+     "end": 331.88,
+     "probability": 0.9997280240058899
+    },
+    {
+     "word": " different,",
+     "start": 331.88,
+     "end": 332.26,
+     "probability": 0.9999314546585083
+    },
+    {
+     "word": " which",
+     "start": 332.26,
+     "end": 333.16,
+     "probability": 0.9999703168869019
+    },
+    {
+     "word": " is",
+     "start": 333.16,
+     "end": 333.3,
+     "probability": 0.999993085861206
+    },
+    {
+     "word": " exactly",
+     "start": 333.3,
+     "end": 333.7,
+     "probability": 0.9997666478157043
+    },
+    {
+     "word": " why",
+     "start": 333.7,
+     "end": 334,
+     "probability": 0.999757707118988
+    },
+    {
+     "word": " owners",
+     "start": 334,
+     "end": 334.36,
+     "probability": 0.9995562434196472
+    }
+   ]
+  },
+  {
+   "start": 334.36,
+   "end": 341.36,
+   "text": " miss it. What set it off was you. So go back to that moment at the door. Key in the lock, bag in hand,",
+   "words": [
+    {
+     "word": " miss",
+     "start": 334.36,
+     "end": 334.62,
+     "probability": 0.9998144507408142
+    },
+    {
+     "word": " it.",
+     "start": 334.62,
+     "end": 334.78,
+     "probability": 0.9998013377189636
+    },
+    {
+     "word": " What",
+     "start": 335.16,
+     "end": 335.64,
+     "probability": 0.9998507499694824
+    },
+    {
+     "word": " set",
+     "start": 335.64,
+     "end": 335.84,
+     "probability": 0.9983296990394592
+    },
+    {
+     "word": " it",
+     "start": 335.84,
+     "end": 335.94,
+     "probability": 0.9998444318771362
+    },
+    {
+     "word": " off",
+     "start": 335.94,
+     "end": 336.2,
+     "probability": 0.9998254179954529
+    },
+    {
+     "word": " was",
+     "start": 336.2,
+     "end": 336.7,
+     "probability": 0.9958861470222473
+    },
+    {
+     "word": " you.",
+     "start": 336.7,
+     "end": 336.94,
+     "probability": 0.9999301433563232
+    },
+    {
+     "word": " So",
+     "start": 337.32,
+     "end": 337.8,
+     "probability": 0.9996316432952881
+    },
+    {
+     "word": " go",
+     "start": 337.8,
+     "end": 337.94,
+     "probability": 0.9866804480552673
+    },
+    {
+     "word": " back",
+     "start": 337.94,
+     "end": 338.16,
+     "probability": 0.9999351501464844
+    },
+    {
+     "word": " to",
+     "start": 338.16,
+     "end": 338.28,
+     "probability": 0.9999216794967651
+    },
+    {
+     "word": " that",
+     "start": 338.28,
+     "end": 338.44,
+     "probability": 0.9991692304611206
+    },
+    {
+     "word": " moment",
+     "start": 338.44,
+     "end": 338.68,
+     "probability": 0.9993703961372375
+    },
+    {
+     "word": " at",
+     "start": 338.68,
+     "end": 338.84,
+     "probability": 0.999908447265625
+    },
+    {
+     "word": " the",
+     "start": 338.84,
+     "end": 338.92,
+     "probability": 0.998525083065033
+    },
+    {
+     "word": " door.",
+     "start": 338.92,
+     "end": 339.18,
+     "probability": 0.9996039271354675
+    },
+    {
+     "word": " Key",
+     "start": 339.7,
+     "end": 339.92,
+     "probability": 0.9961115717887878
+    },
+    {
+     "word": " in",
+     "start": 339.92,
+     "end": 340.04,
+     "probability": 0.9978795051574707
+    },
+    {
+     "word": " the",
+     "start": 340.04,
+     "end": 340.1,
+     "probability": 0.9998551607131958
+    },
+    {
+     "word": " lock,",
+     "start": 340.1,
+     "end": 340.36,
+     "probability": 0.9994828701019287
+    },
+    {
+     "word": " bag",
+     "start": 340.66,
+     "end": 340.9,
+     "probability": 0.9985981583595276
+    },
+    {
+     "word": " in",
+     "start": 340.9,
+     "end": 341.02,
+     "probability": 0.9996028542518616
+    },
+    {
+     "word": " hand,",
+     "start": 341.02,
+     "end": 341.36,
+     "probability": 0.997692346572876
+    }
+   ]
+  },
+  {
+   "start": 341.36,
+   "end": 350.26,
+   "text": " that familiar huff. Your dog drops into the bow, front paws out, rear end up, tail going. Now you know what's",
+   "words": [
+    {
+     "word": " that",
+     "start": 341.36,
+     "end": 341.98,
+     "probability": 0.7461556792259216
+    },
+    {
+     "word": " familiar",
+     "start": 341.98,
+     "end": 342.32,
+     "probability": 0.9996098875999451
+    },
+    {
+     "word": " huff.",
+     "start": 342.32,
+     "end": 342.7,
+     "probability": 0.9950665831565857
+    },
+    {
+     "word": " Your",
+     "start": 342.96,
+     "end": 343.52,
+     "probability": 0.9985755681991577
+    },
+    {
+     "word": " dog",
+     "start": 343.52,
+     "end": 343.84,
+     "probability": 0.9999192953109741
+    },
+    {
+     "word": " drops",
+     "start": 343.84,
+     "end": 344.22,
+     "probability": 0.9997161030769348
+    },
+    {
+     "word": " into",
+     "start": 344.22,
+     "end": 344.4,
+     "probability": 0.9998931884765625
+    },
+    {
+     "word": " the",
+     "start": 344.4,
+     "end": 344.54,
+     "probability": 0.9999774694442749
+    },
+    {
+     "word": " bow,",
+     "start": 344.54,
+     "end": 344.82,
+     "probability": 0.9899051785469055
+    },
+    {
+     "word": " front",
+     "start": 345.24,
+     "end": 345.62,
+     "probability": 0.9996688365936279
+    },
+    {
+     "word": " paws",
+     "start": 345.62,
+     "end": 345.98,
+     "probability": 0.9968910813331604
+    },
+    {
+     "word": " out,",
+     "start": 345.98,
+     "end": 346.26,
+     "probability": 0.9999583959579468
+    },
+    {
+     "word": " rear",
+     "start": 346.76,
+     "end": 346.96,
+     "probability": 0.9998654127120972
+    },
+    {
+     "word": " end",
+     "start": 346.96,
+     "end": 347.2,
+     "probability": 0.9992132186889648
+    },
+    {
+     "word": " up,",
+     "start": 347.2,
+     "end": 347.4,
+     "probability": 0.9999921321868896
+    },
+    {
+     "word": " tail",
+     "start": 347.96,
+     "end": 348.16,
+     "probability": 0.9986609220504761
+    },
+    {
+     "word": " going.",
+     "start": 348.16,
+     "end": 348.5,
+     "probability": 0.9999274015426636
+    },
+    {
+     "word": " Now",
+     "start": 348.9,
+     "end": 349.42,
+     "probability": 0.9994184970855713
+    },
+    {
+     "word": " you",
+     "start": 349.42,
+     "end": 349.62,
+     "probability": 0.9935114979743958
+    },
+    {
+     "word": " know",
+     "start": 349.62,
+     "end": 349.9,
+     "probability": 0.9999780654907227
+    },
+    {
+     "word": " what's",
+     "start": 349.9,
+     "end": 350.26,
+     "probability": 0.9996756911277771
+    }
+   ]
+  },
+  {
+   "start": 350.26,
+   "end": 357.26,
+   "text": " actually happening. They've been waiting. The pause is over. And they're telling you, in the clearest language",
+   "words": [
+    {
+     "word": " actually",
+     "start": 350.26,
+     "end": 350.66,
+     "probability": 0.9990861415863037
+    },
+    {
+     "word": " happening.",
+     "start": 350.66,
+     "end": 351.06,
+     "probability": 0.999932050704956
+    },
+    {
+     "word": " They've",
+     "start": 351.46,
+     "end": 351.98,
+     "probability": 0.9997410774230957
+    },
+    {
+     "word": " been",
+     "start": 351.98,
+     "end": 352.14,
+     "probability": 0.9999262094497681
+    },
+    {
+     "word": " waiting.",
+     "start": 352.14,
+     "end": 352.48,
+     "probability": 0.9999184608459473
+    },
+    {
+     "word": " The",
+     "start": 353.02,
+     "end": 353.32,
+     "probability": 0.9988489151000977
+    },
+    {
+     "word": " pause",
+     "start": 353.32,
+     "end": 353.76,
+     "probability": 0.9699864983558655
+    },
+    {
+     "word": " is",
+     "start": 353.76,
+     "end": 354.24,
+     "probability": 0.9997071623802185
+    },
+    {
+     "word": " over.",
+     "start": 354.24,
+     "end": 354.54,
+     "probability": 0.9999614953994751
+    },
+    {
+     "word": " And",
+     "start": 354.82,
+     "end": 355.32,
+     "probability": 0.9989826083183289
+    },
+    {
+     "word": " they're",
+     "start": 355.32,
+     "end": 355.48,
+     "probability": 0.9999231696128845
+    },
+    {
+     "word": " telling",
+     "start": 355.48,
+     "end": 355.7,
+     "probability": 0.9999440908432007
+    },
+    {
+     "word": " you,",
+     "start": 355.7,
+     "end": 355.98,
+     "probability": 0.9999852180480957
+    },
+    {
+     "word": " in",
+     "start": 356.16,
+     "end": 356.44,
+     "probability": 0.9996834993362427
+    },
+    {
+     "word": " the",
+     "start": 356.44,
+     "end": 356.54,
+     "probability": 0.9998899698257446
+    },
+    {
+     "word": " clearest",
+     "start": 356.54,
+     "end": 356.9,
+     "probability": 0.9995954632759094
+    },
+    {
+     "word": " language",
+     "start": 356.9,
+     "end": 357.26,
+     "probability": 0.9999744892120361
+    }
+   ]
+  },
+  {
+   "start": 357.26,
+   "end": 363.08,
+   "text": " they have, that you are the best thing that walked through that door today. Probably the best thing that walked",
+   "words": [
+    {
+     "word": " they",
+     "start": 357.26,
+     "end": 357.48,
+     "probability": 0.9999575614929199
+    },
+    {
+     "word": " have,",
+     "start": 357.48,
+     "end": 357.84,
+     "probability": 0.9999716281890869
+    },
+    {
+     "word": " that",
+     "start": 358.12,
+     "end": 358.56,
+     "probability": 0.9998486042022705
+    },
+    {
+     "word": " you",
+     "start": 358.56,
+     "end": 358.78,
+     "probability": 0.9999793767929077
+    },
+    {
+     "word": " are",
+     "start": 358.78,
+     "end": 359.1,
+     "probability": 0.9999443292617798
+    },
+    {
+     "word": " the",
+     "start": 359.1,
+     "end": 359.24,
+     "probability": 0.9999655485153198
+    },
+    {
+     "word": " best",
+     "start": 359.24,
+     "end": 359.5,
+     "probability": 0.9999575614929199
+    },
+    {
+     "word": " thing",
+     "start": 359.5,
+     "end": 359.72,
+     "probability": 0.9998780488967896
+    },
+    {
+     "word": " that",
+     "start": 359.72,
+     "end": 359.88,
+     "probability": 0.9998811483383179
+    },
+    {
+     "word": " walked",
+     "start": 359.88,
+     "end": 360.12,
+     "probability": 0.9998700618743896
+    },
+    {
+     "word": " through",
+     "start": 360.12,
+     "end": 360.32,
+     "probability": 0.9999219179153442
+    },
+    {
+     "word": " that",
+     "start": 360.32,
+     "end": 360.52,
+     "probability": 0.9999511241912842
+    },
+    {
+     "word": " door",
+     "start": 360.52,
+     "end": 360.74,
+     "probability": 0.9999222755432129
+    },
+    {
+     "word": " today.",
+     "start": 360.74,
+     "end": 361.06,
+     "probability": 0.99968421459198
+    },
+    {
+     "word": " Probably",
+     "start": 361.56,
+     "end": 362.12,
+     "probability": 0.999419093132019
+    },
+    {
+     "word": " the",
+     "start": 362.12,
+     "end": 362.28,
+     "probability": 0.9999769926071167
+    },
+    {
+     "word": " best",
+     "start": 362.28,
+     "end": 362.5,
+     "probability": 0.9999086856842041
+    },
+    {
+     "word": " thing",
+     "start": 362.5,
+     "end": 362.68,
+     "probability": 0.999955415725708
+    },
+    {
+     "word": " that",
+     "start": 362.68,
+     "end": 362.84,
+     "probability": 0.9999192953109741
+    },
+    {
+     "word": " walked",
+     "start": 362.84,
+     "end": 363.08,
+     "probability": 0.9998383522033691
+    }
+   ]
+  },
+  {
+   "start": 363.08,
+   "end": 369.9,
+   "text": " through any door, ever, in their opinion. Which, honestly, is a lot of pressure. But 30 seconds of crouching",
+   "words": [
+    {
+     "word": " through",
+     "start": 363.08,
+     "end": 363.26,
+     "probability": 0.9999107122421265
+    },
+    {
+     "word": " any",
+     "start": 363.26,
+     "end": 363.52,
+     "probability": 0.9998456239700317
+    },
+    {
+     "word": " door,",
+     "start": 363.52,
+     "end": 363.84,
+     "probability": 0.9999713897705078
+    },
+    {
+     "word": " ever,",
+     "start": 364.04,
+     "end": 364.56,
+     "probability": 0.9998427629470825
+    },
+    {
+     "word": " in",
+     "start": 364.92,
+     "end": 365.24,
+     "probability": 0.9998113512992859
+    },
+    {
+     "word": " their",
+     "start": 365.24,
+     "end": 365.4,
+     "probability": 0.9999502897262573
+    },
+    {
+     "word": " opinion.",
+     "start": 365.4,
+     "end": 365.74,
+     "probability": 0.9999778270721436
+    },
+    {
+     "word": " Which,",
+     "start": 366.14,
+     "end": 366.7,
+     "probability": 0.9997521042823792
+    },
+    {
+     "word": " honestly,",
+     "start": 366.78,
+     "end": 367.08,
+     "probability": 0.999885082244873
+    },
+    {
+     "word": " is",
+     "start": 367.34,
+     "end": 367.66,
+     "probability": 0.9999388456344604
+    },
+    {
+     "word": " a",
+     "start": 367.66,
+     "end": 367.78,
+     "probability": 0.9999861717224121
+    },
+    {
+     "word": " lot",
+     "start": 367.78,
+     "end": 367.86,
+     "probability": 0.9999436140060425
+    },
+    {
+     "word": " of",
+     "start": 367.86,
+     "end": 367.96,
+     "probability": 0.9999562501907349
+    },
+    {
+     "word": " pressure.",
+     "start": 367.96,
+     "end": 368.28,
+     "probability": 0.9998481273651123
+    },
+    {
+     "word": " But",
+     "start": 368.4,
+     "end": 368.84,
+     "probability": 0.9998219609260559
+    },
+    {
+     "word": " 30",
+     "start": 368.84,
+     "end": 369.06,
+     "probability": 0.9087384939193726
+    },
+    {
+     "word": " seconds",
+     "start": 369.06,
+     "end": 369.38,
+     "probability": 0.9999501705169678
+    },
+    {
+     "word": " of",
+     "start": 369.38,
+     "end": 369.54,
+     "probability": 0.9999111890792847
+    },
+    {
+     "word": " crouching",
+     "start": 369.54,
+     "end": 369.9,
+     "probability": 0.9990352690219879
+    }
+   ]
+  },
+  {
+   "start": 369.9,
+   "end": 374.74,
+   "text": " down seems like a fair trade. That's what your dog was telling you. If there's a behavior you want",
+   "words": [
+    {
+     "word": " down",
+     "start": 369.9,
+     "end": 370.14,
+     "probability": 0.8469440937042236
+    },
+    {
+     "word": " seems",
+     "start": 370.14,
+     "end": 370.44,
+     "probability": 0.9844911694526672
+    },
+    {
+     "word": " like",
+     "start": 370.44,
+     "end": 370.62,
+     "probability": 0.9943271279335022
+    },
+    {
+     "word": " a",
+     "start": 370.62,
+     "end": 370.72,
+     "probability": 0.9950238466262817
+    },
+    {
+     "word": " fair",
+     "start": 370.72,
+     "end": 370.9,
+     "probability": 0.9952045679092407
+    },
+    {
+     "word": " trade.",
+     "start": 370.9,
+     "end": 371.28,
+     "probability": 0.9982284903526306
+    },
+    {
+     "word": " That's",
+     "start": 371.74,
+     "end": 372.14,
+     "probability": 0.9786932170391083
+    },
+    {
+     "word": " what",
+     "start": 372.14,
+     "end": 372.24,
+     "probability": 0.9985759258270264
+    },
+    {
+     "word": " your",
+     "start": 372.24,
+     "end": 372.36,
+     "probability": 0.9916369318962097
+    },
+    {
+     "word": " dog",
+     "start": 372.36,
+     "end": 372.54,
+     "probability": 0.996567964553833
+    },
+    {
+     "word": " was",
+     "start": 372.54,
+     "end": 372.72,
+     "probability": 0.9948639273643494
+    },
+    {
+     "word": " telling",
+     "start": 372.72,
+     "end": 372.92,
+     "probability": 0.9985548853874207
+    },
+    {
+     "word": " you.",
+     "start": 372.92,
+     "end": 373.14,
+     "probability": 0.9983646273612976
+    },
+    {
+     "word": " If",
+     "start": 373.34,
+     "end": 373.74,
+     "probability": 0.9947165846824646
+    },
+    {
+     "word": " there's",
+     "start": 373.74,
+     "end": 373.94,
+     "probability": 0.9752532541751862
+    },
+    {
+     "word": " a",
+     "start": 373.94,
+     "end": 374.02,
+     "probability": 0.9939350485801697
+    },
+    {
+     "word": " behavior",
+     "start": 374.02,
+     "end": 374.36,
+     "probability": 0.9845437407493591
+    },
+    {
+     "word": " you",
+     "start": 374.36,
+     "end": 374.56,
+     "probability": 0.9975173473358154
+    },
+    {
+     "word": " want",
+     "start": 374.56,
+     "end": 374.74,
+     "probability": 0.9987564086914062
+    }
+   ]
+  },
+  {
+   "start": 374.74,
+   "end": 380.5,
+   "text": " decoded next, drop it in the comments. I read them. And if you want another one like this, it's right here.",
+   "words": [
+    {
+     "word": " decoded",
+     "start": 374.74,
+     "end": 375.16,
+     "probability": 0.9911685585975647
+    },
+    {
+     "word": " next,",
+     "start": 375.16,
+     "end": 375.42,
+     "probability": 0.9979975819587708
+    },
+    {
+     "word": " drop",
+     "start": 375.68,
+     "end": 375.94,
+     "probability": 0.9981312155723572
+    },
+    {
+     "word": " it",
+     "start": 375.94,
+     "end": 376.06,
+     "probability": 0.995311975479126
+    },
+    {
+     "word": " in",
+     "start": 376.06,
+     "end": 376.16,
+     "probability": 0.9982494711875916
+    },
+    {
+     "word": " the",
+     "start": 376.16,
+     "end": 376.24,
+     "probability": 0.9982147216796875
+    },
+    {
+     "word": " comments.",
+     "start": 376.24,
+     "end": 376.64,
+     "probability": 0.9950123429298401
+    },
+    {
+     "word": " I",
+     "start": 376.98,
+     "end": 377.3,
+     "probability": 0.9942870736122131
+    },
+    {
+     "word": " read",
+     "start": 377.3,
+     "end": 377.48,
+     "probability": 0.997195839881897
+    },
+    {
+     "word": " them.",
+     "start": 377.48,
+     "end": 377.64,
+     "probability": 0.998188316822052
+    },
+    {
+     "word": " And",
+     "start": 377.86,
+     "end": 378.26,
+     "probability": 0.9820553660392761
+    },
+    {
+     "word": " if",
+     "start": 378.26,
+     "end": 378.38,
+     "probability": 0.9940140843391418
+    },
+    {
+     "word": " you",
+     "start": 378.38,
+     "end": 378.48,
+     "probability": 0.9986506104469299
+    },
+    {
+     "word": " want",
+     "start": 378.48,
+     "end": 378.68,
+     "probability": 0.999038577079773
+    },
+    {
+     "word": " another",
+     "start": 378.68,
+     "end": 378.94,
+     "probability": 0.9970003962516785
+    },
+    {
+     "word": " one",
+     "start": 378.94,
+     "end": 379.1,
+     "probability": 0.9937952756881714
+    },
+    {
+     "word": " like",
+     "start": 379.1,
+     "end": 379.32,
+     "probability": 0.9981809854507446
+    },
+    {
+     "word": " this,",
+     "start": 379.32,
+     "end": 379.6,
+     "probability": 0.999082088470459
+    },
+    {
+     "word": " it's",
+     "start": 379.74,
+     "end": 380.06,
+     "probability": 0.9983916580677032
+    },
+    {
+     "word": " right",
+     "start": 380.06,
+     "end": 380.3,
+     "probability": 0.999110996723175
+    },
+    {
+     "word": " here.",
+     "start": 380.3,
+     "end": 380.5,
+     "probability": 0.9994204044342041
+    }
+   ]
+  }
+ ]
+}
