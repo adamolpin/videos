@@ -154,6 +154,13 @@ const head = (x, o, m, B, D, L, g) => {
       x.quadraticCurveTo(92, 62, 114, 40);
       x.stroke();
       x.restore();
+    } else if (mo === "yawn") {
+      // a wide yawn: the lower jaw swings open from a hinge at the back of the mouth by yawnK (0-1), tongue along it
+      const h = 8 + 86 * clamp(o.yawnK ?? 1);
+      path(x, `M 34 40 L 130 30 Q 134 ${34 + h * 0.6} 116 ${40 + h} Z`, "#3a1414");
+      line(x, 40, 52, 112, 46 + h, 24, B);
+      line(x, 52, 44 + h * 0.12, 102, 32 + h * 0.86, 13, "#e5707a");
+      circle(x, 104, 30 + h * 0.86, 9, "#e5707a");
     } else if (mo === "o") ellipse(x, 92, 50, 10, 12, "#3a1414");
     else if (mo === "lick") {
       path(x, "M 70 42 Q 96 64 120 38 Z", "#3a1414");

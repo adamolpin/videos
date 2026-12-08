@@ -78,4 +78,5 @@ export { SOUND as DogStretch } from "./videos/dog-stretch/DogStretch";
 export { SOUND as DogZoomies } from "./videos/dog-zoomies/DogZoomies";
 export { SOUND as DogClimbs } from "./videos/dog-climbs/DogClimbs";
 export { SOUND as DogBelly } from "./videos/dog-belly/DogBelly";
+export { SOUND as DogYawn } from "./videos/dog-yawn/DogYawn";
 // @videos-soundtracks
