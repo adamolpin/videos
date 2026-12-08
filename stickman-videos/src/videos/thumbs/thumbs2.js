@@ -4,9 +4,10 @@
 // Frames: 0 = V1 leave · 1 = V2 walks · 2 = V3 talk · 3 = V4 bed · 4 = V5 favorite. Drawn at 1920×1080.
 import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
+import { darkGround, etchedRetriever, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 14;
+export const FRAMES = 15;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -456,7 +457,18 @@ const V14 = (x) => {
   headline(x, [[["IT'S"], ["NOT"], ["A"]], [["REQUEST", true]]], 70, 210, 150);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14];
+// ── Depth Theory format (V15+): near-black ground, an engraved dog right, a small owner lower left, white caps with one
+// red word ending "..", a red curved arrow from the text to the key detail; the bottom-right corner stays clear.
+const V15 = (x) => {
+  // IT'S NOT THE [TOY].. — the retriever facing left with a worn stuffed toy in its mouth; the owner just inside the door
+  darkGround(x, 15);
+  etchedRetriever(x, { toy: true, seed: 15 });
+  ownerFromBehind(x, 330, 1040, 0.85);
+  dtHeadline(x, [[["IT'S"], ["NOT"], ["THE"]], [["TOY..", true]]], 70, 200, 150);
+  dtArrow(x, 560, 330, 860, 500, -0.3);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);

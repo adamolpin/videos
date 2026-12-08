@@ -1,0 +1,265 @@
+// etch.js — the "Depth Theory"-format thumbnail look in our own drawing: a near-black ground, one engraved / ink-etching
+// dog made of thousands of short cream fur strokes (lit from the upper left), a small owner silhouette, heavy white
+// caps with one red word ending in "..", and a plain red curved arrow. Everything is drawn in code, deterministic.
+
+const CREAM = "#efe4cc";
+export const DT_RED = "#e3262f";
+const FONT = (s) => `800 ${s}px "Open Sans"`;
+
+/** seeded random (mulberry32) so every render draws the same strokes */
+export const rng = (seed) => () => {
+  seed |= 0;
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+/** a near-black ground with a faint vignette and paper grain */
+export const darkGround = (x, seed = 7) => {
+  x.fillStyle = "#07080a";
+  x.fillRect(0, 0, 1920, 1080);
+  const g = x.createRadialGradient(1300, 520, 80, 1300, 520, 1100);
+  g.addColorStop(0, "rgba(60,52,40,0.35)");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  x.fillStyle = g;
+  x.fillRect(0, 0, 1920, 1080);
+  const r = rng(seed);
+  x.fillStyle = "rgba(239,228,204,0.035)";
+  for (let i = 0; i < 2500; i++) x.fillRect(r() * 1920, r() * 1080, 1.4, 1.4);
+};
+
+/**
+ * Fill a region with engraved fur strokes.
+ * shape(x) adds the region's subpaths (it is used as a clip); dir(px, py) gives the stroke angle (radians);
+ * light(px, py) gives 0..1 brightness. n strokes, length len, seeded.
+ */
+export const furFill = (x, shape, box, dir, light, o = {}) => {
+  const r = rng(o.seed ?? 1);
+  const n = o.n ?? 2500, len = o.len ?? 22, w = o.w ?? 2.1;
+  x.save();
+  x.beginPath();
+  shape(x);
+  x.clip();
+  x.lineCap = "round";
+  const [x0, y0, x1, y1] = box;
+  for (let i = 0; i < n; i++) {
+    const px = x0 + r() * (x1 - x0), py = y0 + r() * (y1 - y0);
+    const b = clamp(light(px, py));
+    if (r() > Math.pow(b, 0.8) * 0.95 + 0.05) continue; // shadows: fewer strokes, the black shows through
+    const a = dir(px, py) + (r() - 0.5) * 0.35;
+    const l = len * (0.6 + r() * 0.8);
+    const c = Math.cos(a), s = Math.sin(a);
+    x.strokeStyle = o.color ?? CREAM;
+    x.globalAlpha = clamp(0.25 + 0.75 * b);
+    x.lineWidth = w * (0.7 + 0.6 * b);
+    x.beginPath();
+    // a slightly curved hair
+    const bend = (r() - 0.5) * l * 0.25;
+    x.moveTo(px, py);
+    x.quadraticCurveTo(px + c * l * 0.5 - s * bend, py + s * l * 0.5 + c * bend, px + c * l, py + s * l);
+    x.stroke();
+  }
+  x.restore();
+};
+
+/** parallel engraving hatch (straight lines at angle ang, spacing sp) inside a shape, fading with light */
+export const hatch = (x, shape, box, ang, sp, light, o = {}) => {
+  const [x0, y0, x1, y1] = box;
+  x.save();
+  x.beginPath();
+  shape(x);
+  x.clip();
+  x.strokeStyle = o.color ?? CREAM;
+  x.lineWidth = o.w ?? 1.6;
+  const c = Math.cos(ang), s = Math.sin(ang);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.hypot(x1 - x0, y1 - y0) / 2;
+  for (let d = -R; d <= R; d += sp) {
+    const steps = 40;
+    for (let k = 0; k < steps; k++) {
+      const t0 = -R + (2 * R * k) / steps, t1 = t0 + (2 * R) / steps;
+      const ax = cx + c * t0 - s * d, ay = cy + s * t0 + c * d;
+      const bx = cx + c * t1 - s * d, by = cy + s * t1 + c * d;
+      const b = clamp(light((ax + bx) / 2, (ay + by) / 2));
+      if (b < 0.08) continue;
+      x.globalAlpha = clamp(b * (o.a ?? 0.8));
+      x.beginPath();
+      x.moveTo(ax, ay);
+      x.lineTo(bx, by);
+      x.stroke();
+    }
+  }
+  x.restore();
+};
+
+/** an engraved contour line (varying width along it, thicker in shadow) */
+export const contour = (x, pts, w = 4, col = CREAM, a = 0.95) => {
+  x.save();
+  x.strokeStyle = col;
+  x.globalAlpha = a;
+  x.lineCap = "round";
+  x.lineJoin = "round";
+  x.lineWidth = w;
+  x.beginPath();
+  x.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+    x.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+  }
+  const L = pts[pts.length - 1];
+  x.lineTo(L[0], L[1]);
+  x.stroke();
+  x.restore();
+};
+
+const ell = (x, cx, cy, rx, ry, rot = 0) => { x.moveTo(cx + rx * Math.cos(rot), cy + rx * Math.sin(rot)); x.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2); };
+
+/** light from the upper left: brightness falls off from a highlight point h inside each part */
+const litFrom = (hx, hy, R, base = 0.12) => (px, py) => base + (1 - base) * clamp(1 - Math.hypot(px - hx, py - hy) / R);
+
+/**
+ * A sitting golden-retriever type, three-quarter view facing left, engraved. o.toy: draw a small stuffed toy in its
+ * mouth. Coordinates are for the dog's head at about (1180, 380) and paws at y ≈ 1060; place with at().
+ */
+export const etchedRetriever = (x, o = {}) => {
+  const seed = o.seed ?? 11;
+  // body parts (one union for the overall clip)
+  const torso = (x) => { ell(x, 1330, 690, 215, 270, -0.15); ell(x, 1540, 820, 250, 230, 0.1); ell(x, 1640, 930, 190, 150, 0); };
+  const legs = (x) => { x.moveTo(1215, 760); x.lineTo(1300, 760); x.lineTo(1310, 1050); x.lineTo(1205, 1050); x.closePath(); x.moveTo(1335, 780); x.lineTo(1420, 780); x.lineTo(1425, 1050); x.lineTo(1325, 1050); x.closePath(); ell(x, 1245, 1050, 75, 32); ell(x, 1370, 1052, 75, 32); };
+  const head = (x) => { ell(x, 1190, 370, 160, 150, 0); ell(x, 1035, 440, 125, 80, 0.12); };
+  const ear = (x) => { x.moveTo(1235, 300); x.bezierCurveTo(1340, 300, 1370, 470, 1330, 610); x.bezierCurveTo(1300, 660, 1230, 650, 1215, 590); x.bezierCurveTo(1200, 480, 1200, 360, 1235, 300); };
+  const tail = (x) => { x.moveTo(1760, 860); x.bezierCurveTo(1860, 760, 1880, 600, 1830, 470); x.bezierCurveTo(1810, 560, 1760, 680, 1700, 780); x.closePath(); };
+
+  // fur
+  furFill(x, torso, [1100, 400, 1900, 1080], (px, py) => (py < 700 && px < 1450 ? 1.45 : 1.75), litFrom(1220, 520, 560, 0.08), { seed, n: 9000, len: 26 });
+  furFill(x, legs, [1190, 740, 1460, 1090], () => Math.PI / 2, litFrom(1230, 800, 360, 0.1), { seed: seed + 1, n: 2600, len: 18 });
+  furFill(x, tail, [1680, 440, 1900, 880], (px, py) => -1.2 + (py - 440) / 900, litFrom(1800, 560, 360, 0.1), { seed: seed + 2, n: 1300, len: 30 });
+  furFill(x, head, [900, 210, 1360, 530], (px, py) => Math.atan2(py - 420, px - 980) * 0.5 + 0.1, litFrom(1120, 300, 330, 0.12), { seed: seed + 3, n: 6500, len: 14, w: 1.8 });
+  furFill(x, ear, [1190, 290, 1380, 670], (px, py) => 1.45 + (px - 1280) / 900, litFrom(1250, 360, 360, 0.06), { seed: seed + 4, n: 2600, len: 30, w: 2.2 });
+  // shading hatch in the shadow side (adds engraving texture)
+  hatch(x, torso, [1100, 400, 1900, 1080], 0.6, 9, (px, py) => clamp((px - 1400) / 600 + (py - 700) / 800) * 0.6, { w: 1.3, a: 0.5 });
+  // contours
+  contour(x, [[1135, 230], [1080, 250], [1010, 320], [960, 380], [915, 420]], 4); // brow to nose bridge
+  contour(x, [[930, 470], [990, 505], [1070, 512], [1140, 495]], 3.5); // lower jaw
+  contour(x, [[1235, 300], [1340, 330], [1370, 470], [1330, 610], [1270, 650], [1215, 590]], 3.2); // ear
+  contour(x, [[1150, 520], [1130, 620], [1150, 740], [1210, 800]], 3.5); // chest front
+  contour(x, [[1360, 430], [1480, 480], [1600, 560], [1740, 680], [1790, 820], [1780, 960]], 3); // back line
+  // eye: wide and soft, a cream highlight
+  const ex = o.eyeX ?? 1095, ey = o.eyeY ?? 355;
+  x.save();
+  x.fillStyle = "#07080a";
+  x.beginPath(); ell(x, ex, ey, 30, 24, -0.15); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 3.5; x.globalAlpha = 0.95;
+  x.beginPath(); x.ellipse(ex, ey, 34, 28, -0.15, Math.PI * 1.05, Math.PI * 1.95); x.stroke(); // upper lid
+  x.lineWidth = 2; x.globalAlpha = 0.6;
+  x.beginPath(); x.ellipse(ex, ey + 3, 34, 28, -0.15, Math.PI * 0.15, Math.PI * 0.85); x.stroke(); // lower lid
+  x.globalAlpha = 1; x.fillStyle = CREAM;
+  x.beginPath(); x.arc(ex - 9, ey - 8, 7, 0, Math.PI * 2); x.fill();
+  x.globalAlpha = 0.55; x.beginPath(); x.arc(ex + 9, ey + 6, 3, 0, Math.PI * 2); x.fill();
+  // nose
+  x.globalAlpha = 1; x.fillStyle = "#07080a";
+  x.beginPath(); ell(x, 922, 425, 40, 30, 0.2); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 2.5;
+  x.beginPath(); x.ellipse(922, 425, 42, 32, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+  x.globalAlpha = 0.85; x.beginPath(); x.arc(912, 414, 6, 0, Math.PI * 2); x.fill();
+  x.restore();
+  // a small stuffed toy held in the mouth
+  if (o.toy) etchedPlush(x, 960, 520, 1, seed + 5);
+};
+
+/** a slightly worn stuffed bear, engraved, centred at (cx, cy) */
+export const etchedPlush = (x, cx, cy, s = 1, seed = 3) => {
+  x.save();
+  x.translate(cx, cy);
+  x.rotate(-0.25);
+  x.scale(s, s);
+  const shape = (x) => { ell(x, 0, 0, 78, 62); ell(x, -58, -52, 26, 26); ell(x, 44, -60, 26, 26); ell(x, 0, 92, 62, 52); ell(x, -66, 112, 24, 30, 0.4); ell(x, 70, 104, 24, 30, -0.4); };
+  // a soft fill first so the toy reads as one object, then the strokes
+  x.save(); x.beginPath(); shape(x); x.clip(); x.fillStyle = "rgba(196,150,96,0.32)"; x.fillRect(-140, -120, 280, 280); x.restore();
+  furFill(x, shape, [-110, -100, 110, 160], (px, py) => Math.atan2(py, px) + Math.PI / 2, (px, py) => 0.25 + 0.75 * clamp(1 - Math.hypot(px + 30, py + 30) / 190), { seed, n: 1400, len: 9, w: 1.6, color: "#e9c99a" });
+  x.fillStyle = "#07080a";
+  x.beginPath(); ell(x, -24, -10, 7, 7); ell(x, 24, -14, 7, 7); x.fill();
+  x.beginPath(); ell(x, 0, 14, 12, 9); x.fill();
+  // a worn seam
+  contour(x, [[-30, 50], [-10, 62], [10, 56], [30, 66]], 2.5, "#e9c99a", 0.9);
+  x.restore();
+};
+
+/** a small owner silhouette seen from behind (one person), with a bag, standing in a doorway at (cx, floor y) */
+export const ownerFromBehind = (x, cx, fy, s = 1, o = {}) => {
+  x.save();
+  x.translate(cx, fy);
+  x.scale(s, s);
+  // doorway light
+  if (o.door !== false) {
+    const g = x.createLinearGradient(0, -520, 0, 0);
+    g.addColorStop(0, "rgba(239,228,204,0.10)");
+    g.addColorStop(1, "rgba(239,228,204,0.22)");
+    x.fillStyle = g;
+    x.fillRect(-150, -520, 300, 520);
+    x.strokeStyle = CREAM; x.globalAlpha = 0.5; x.lineWidth = 4;
+    x.strokeRect(-150, -520, 300, 520);
+    x.globalAlpha = 1;
+  }
+  // the person, dark against the light, with a thin cream rim
+  const body = (x) => {
+    x.beginPath();
+    x.arc(0, -390, 46, 0, Math.PI * 2);
+    x.moveTo(-70, -330); x.quadraticCurveTo(0, -350, 70, -330); x.lineTo(80, -150); x.lineTo(-80, -150); x.closePath();
+    x.moveTo(-62, -160); x.lineTo(-10, -160); x.lineTo(-18, 0); x.lineTo(-58, 0); x.closePath();
+    x.moveTo(10, -160); x.lineTo(62, -160); x.lineTo(58, 0); x.lineTo(18, 0); x.closePath();
+    x.moveTo(-70, -325); x.lineTo(-96, -170); x.lineTo(-74, -166); x.lineTo(-56, -300); x.closePath();
+    x.moveTo(70, -325); x.lineTo(96, -170); x.lineTo(74, -166); x.lineTo(56, -300); x.closePath();
+  };
+  x.save(); x.translate(3, -3); x.fillStyle = CREAM; x.globalAlpha = 0.55; body(x); x.fill(); x.restore();
+  x.fillStyle = "#0b0c0f"; body(x); x.fill();
+  // the bag on the shoulder strap
+  x.strokeStyle = CREAM; x.globalAlpha = 0.6; x.lineWidth = 3;
+  x.beginPath(); x.moveTo(-50, -330); x.lineTo(70, -200); x.stroke();
+  x.globalAlpha = 1; x.fillStyle = "#0b0c0f"; x.fillRect(60, -230, 70, 64);
+  x.globalAlpha = 0.7; x.strokeRect(60, -230, 70, 64);
+  x.restore();
+};
+
+/** heavy white caps; lines = [[word, red?], …]; the red word ends the last line with ".." */
+export const dtHeadline = (x, lines, X, Y, size) => {
+  x.save();
+  x.font = FONT(size);
+  x.textBaseline = "alphabetic";
+  const sp = x.measureText(" ").width;
+  lines.forEach((ws, li) => {
+    let px = X;
+    const by = Y + li * size * 1.05;
+    ws.forEach(([w, red]) => {
+      x.save();
+      x.shadowColor = "rgba(0,0,0,0.8)";
+      x.shadowBlur = 20;
+      x.fillStyle = red ? DT_RED : "#ffffff";
+      x.fillText(w, px, by);
+      x.restore();
+      px += x.measureText(w).width + sp;
+    });
+  });
+  x.restore();
+};
+
+/** a plain red curved arrow from (x1, y1) to (x2, y2) */
+export const dtArrow = (x, x1, y1, x2, y2, bend = 0.25, lw = 22) => {
+  const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend;
+  const ang = Math.atan2(y2 - my, x2 - mx);
+  const hl = 62, hw = 44;
+  x.save();
+  x.strokeStyle = DT_RED; x.fillStyle = DT_RED; x.lineWidth = lw; x.lineCap = "round";
+  x.beginPath();
+  x.moveTo(x1, y1);
+  x.quadraticCurveTo(mx, my, x2 - Math.cos(ang) * hl * 0.8, y2 - Math.sin(ang) * hl * 0.8);
+  x.stroke();
+  x.beginPath();
+  x.moveTo(x2, y2);
+  x.lineTo(x2 - Math.cos(ang) * hl + Math.cos(ang + Math.PI / 2) * hw, y2 - Math.sin(ang) * hl + Math.sin(ang + Math.PI / 2) * hw);
+  x.lineTo(x2 - Math.cos(ang) * hl - Math.cos(ang + Math.PI / 2) * hw, y2 - Math.sin(ang) * hl - Math.sin(ang + Math.PI / 2) * hw);
+  x.closePath();
+  x.fill();
+  x.restore();
+};
