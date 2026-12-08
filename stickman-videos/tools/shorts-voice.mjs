@@ -13,7 +13,7 @@ for (const s of SHORTS) {
   // the window, or two pieces around a cut, each with 10 ms edge fades, joined end to end
   const parts = s.cut ? [[s.s0, s.cut[0]], [s.cut[1], s.s1]] : [[s.s0, s.s1]];
   const d = parts.reduce((a, [p0, p1]) => a + p1 - p0, 0);
-  const chains = parts.map(([p0, p1], k) => `[0:a]atrim=start=${p0}:end=${p1},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=${(p1 - p0 - 0.01).toFixed(3)}:d=0.01[p${k}]`);
+  const chains = parts.map(([p0, p1], k) => `[0:a]atrim=start=${p0}:end=${p1},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=${(p1 - p0 - 0.06).toFixed(3)}:d=0.06${k === parts.length - 1 && s.pad ? `,apad=pad_dur=${s.pad}` : ""}[p${k}]`);
   const fc = [...chains, `${parts.map((_, k) => `[p${k}]`).join("")}concat=n=${parts.length}:v=0:a=1[out]`].join(";");
   const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-filter_complex", fc, "-map", "[out]", "-c:a", "pcm_s16le", out], { stdio: "inherit" });
   if (r.status) process.exit(r.status);

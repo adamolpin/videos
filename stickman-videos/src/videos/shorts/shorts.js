@@ -106,10 +106,10 @@ export const SHORTS = [
   { id: "ShortLove1", slug: "dog-love", n: 1, s0: 0.01, s1: 52.84, cut: [20.0, 28.4], hook: "IT'S NOT THE FOOD" },
   { id: "ShortLove2", slug: "dog-love", n: 2, s0: 103.2, s1: 140.87, hook: "YOUR SCENT IS A REWARD" },
   { id: "ShortLove3", slug: "dog-love", n: 3, s0: 166.34, s1: 202.86, hook: "THE GREETING IS A REUNION" },
-  { id: "ShortGaze1", slug: "dog-gaze", n: 1, s0: 0.0, s1: 26.96, hook: "IT'S NOT A REQUEST" },
+  { id: "ShortGaze1", slug: "dog-gaze", n: 1, s0: 0.0, s1: 27.62, pad: 0.15, hook: "IT'S NOT A REQUEST" },
   { id: "ShortGaze2", slug: "dog-gaze", n: 2, s0: 114.48, s1: 159.14, hook: "THE STARE IS A LOOP" },
-  { id: "ShortGaze3", slug: "dog-gaze", n: 3, s0: 207.96, s1: 248.2, hook: "NOT EVERY STARE IS THE SAME" },
-].map((s) => { const gap = s.cut ? s.cut[1] - s.cut[0] : 0; return { ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0 - gap, seconds: +(s.s1 - s.s0 - gap + CARD).toFixed(3) }; });
+  { id: "ShortGaze3", slug: "dog-gaze", n: 3, s0: 207.96, s1: 248.85, hook: "NOT EVERY STARE IS THE SAME" },
+].map((s) => { const gap = s.cut ? s.cut[1] - s.cut[0] : 0; return { ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0 - gap + (s.pad || 0), seconds: +(s.s1 - s.s0 - gap + (s.pad || 0) + CARD).toFixed(3) }; });
 // source time ↔ Short time, across an optional cut
 const gapOf = (sh) => (sh.cut ? sh.cut[1] - sh.cut[0] : 0);
 export const toSrc = (sh, t) => sh.s0 + t + (sh.cut && sh.s0 + t >= sh.cut[0] ? gapOf(sh) : 0);

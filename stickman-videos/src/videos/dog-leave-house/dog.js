@@ -155,6 +155,8 @@ const head = (x, o, m, B, D, L, g) => {
       path(x, "M 104 40 Q 150 30 156 50 Q 150 70 110 56 Z", "#e5707a");
     }
     else line(x, 76, 48, 108, 44, 5, "#3a1d12");
+    // something carried in the mouth (drawn in head space, mouth at about (92, 46))
+    if (o.hold) o.hold(x);
     // eye
     const ey = o.eyes ?? "dot";
     const ex = 30, eyY = -12;
