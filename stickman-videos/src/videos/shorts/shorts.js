@@ -118,10 +118,16 @@ export const SHORTS = [
   { id: "ShortToys1", slug: "dog-toys", n: 1, s0: 0.0, s1: 28.15, hook: "IT'S NOT THE TOY" },
   { id: "ShortToys2", slug: "dog-toys", n: 2, s0: 157.62, s1: 190.42, hook: "131 VS 35" },
   { id: "ShortToys3", slug: "dog-toys", n: 3, s0: 297.3, s1: 338.08, hook: "IT'S AN OFFER" },
-  { id: "ShortStretch1", slug: "dog-stretch", n: 1, s0: 0.0, s1: 39.45, hook: "THAT'S THE WRONG READ" },
-  { id: "ShortStretch2", slug: "dog-stretch", n: 2, s0: 189.55, s1: 220.8, hook: "409 OF 414 BOWS" },
-  { id: "ShortStretch3", slug: "dog-stretch", n: 3, s0: 303.95, s1: 337.52, hook: "WHAT SET IT OFF WAS YOU" },
-].map((s) => { const gap = s.cut ? s.cut[1] - s.cut[0] : 0; return { ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0 - gap + (s.pad || 0), seconds: +(s.s1 - s.s0 - gap + (s.pad || 0) + CARD).toFixed(3) }; });
+  { id: "ShortStretch1", slug: "dog-stretch", n: 1, s0: 0.0, s1: 39.45, tight: true, wEnd: 38.88, hook: "THAT'S THE WRONG READ" },
+  { id: "ShortStretch2", slug: "dog-stretch", n: 2, s0: 189.55, s1: 220.8, tight: true, wEnd: 220.29, hook: "409 OF 414 BOWS" },
+  { id: "ShortStretch3", slug: "dog-stretch", n: 3, s0: 303.95, s1: 337.52, tight: true, wEnd: 337.01, hook: "WHAT SET IT OFF WAS YOU" },
+].map((s) => {
+  const gap = s.cut ? s.cut[1] - s.cut[0] : 0;
+  const voice = s.s1 - s.s0 - gap + (s.pad || 0);
+  // tight (V16+): the Short ends ~0.5 s after the last word (wEnd, source time); the end card plays fast inside that tail
+  const cardAt = s.tight ? s.wEnd - s.s0 - gap : voice;
+  return { ...s, title: SRC[s.slug].title, voice, cardAt, seconds: +(voice + (s.tight ? 0 : CARD)).toFixed(3) };
+});
 // source time ↔ Short time, across an optional cut
 const gapOf = (sh) => (sh.cut ? sh.cut[1] - sh.cut[0] : 0);
 export const toSrc = (sh, t) => sh.s0 + t + (sh.cut && sh.s0 + t >= sh.cut[0] ? gapOf(sh) : 0);
@@ -319,13 +325,15 @@ export const makeDraw = (sh) => (x, t, frame) => {
   canvases();
   const { mod, T } = SRC[sh.slug];
   x.setTransform(1, 0, 0, 1, 0, 0);
-  if (t >= sh.voice) {
-    card(x, sh, t - sh.voice);
-    const fadeIn = 1 - ramp(t, sh.voice, sh.voice + 0.3);
+  if (t >= sh.cardAt) {
+    card(x, sh, (t - sh.cardAt) * (sh.tight ? 3 : 1));
+    const fadeIn = 1 - ramp(t, sh.cardAt, sh.cardAt + (sh.tight ? 0.08 : 0.3));
     if (fadeIn > 0) alpha(x, fadeIn, () => rect(x, 0, 0, 1080, 1920, "#000"));
     return;
   }
-  const st = toSrc(sh, t);
+  let st = toSrc(sh, t);
+  // never show the next shot: hold the last spoken shot's final frame if the window runs past a shot cut
+  if (sh.tight) { const iL = shotAt(T, sh.wEnd); if (iL + 1 < T.length) st = Math.min(st, T[iL + 1] - 1 / FPS); }
   const i = shotAt(T, st);
   const after = sh.cut && st >= sh.cut[1];
   const a = Math.max(T[i], after ? sh.cut[1] : sh.s0), b = Math.min(i + 1 < T.length ? T[i + 1] : 1e9, sh.cut && !after ? sh.cut[0] : sh.s1);
@@ -382,7 +390,7 @@ export const makeDraw = (sh) => (x, t, frame) => {
   }
   // fades: a 0.15 s rise at the top, and into the card
   const open = 1 - ramp(t, 0, 0.15);
-  const end = ramp(t, sh.voice - 0.25, sh.voice);
+  const end = ramp(t, sh.cardAt - (sh.tight ? 0.08 : 0.25), sh.cardAt);
   if (open > 0 || end > 0) alpha(x, Math.max(open, end), () => rect(x, 0, 0, 1080, 1920, "#000"));
 };
 
