@@ -4,10 +4,10 @@
 // Frames: 0 = V1 leave · 1 = V2 walks · 2 = V3 talk · 3 = V4 bed · 4 = V5 favorite. Drawn at 1920×1080.
 import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
-import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
+import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 17;
+export const FRAMES = 18;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -486,7 +486,18 @@ const V17 = (x) => {
   dtArrow(x, 760, 280, 1560, 620, -0.3);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17];
+const V18 = (x) => {
+  // NOT [DOMINANCE].. — the retriever reared up, both front paws on the seated owner's chest, face close and soft
+  darkGround(x, 18);
+  x.save(); x.translate(0, 30);
+  ownerSeated(x);
+  etchedClimbRetriever(x, { seed: 18 });
+  x.restore();
+  dtHeadline(x, [[["NOT"]], [["DOMINANCE..", true]]], 70, 150, 125);
+  dtArrow(x, 280, 330, 640, 690, 0.4);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
