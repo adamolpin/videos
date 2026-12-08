@@ -214,11 +214,22 @@ export const ownerFromBehind = (x, cx, fy, s = 1, o = {}) => {
   };
   x.save(); x.translate(3, -3); x.fillStyle = CREAM; x.globalAlpha = 0.55; body(x); x.fill(); x.restore();
   x.fillStyle = "#0b0c0f"; body(x); x.fill();
-  // the bag on the shoulder strap
-  x.strokeStyle = CREAM; x.globalAlpha = 0.6; x.lineWidth = 3;
-  x.beginPath(); x.moveTo(-50, -330); x.lineTo(70, -200); x.stroke();
-  x.globalAlpha = 1; x.fillStyle = "#0b0c0f"; x.fillRect(60, -230, 70, 64);
-  x.globalAlpha = 0.7; x.strokeRect(60, -230, 70, 64);
+  if (o.keys) {
+    // still in the coat (a longer hem), keys in the hand
+    const coat = (x) => { x.beginPath(); x.moveTo(-70, -332); x.quadraticCurveTo(0, -350, 70, -332); x.lineTo(94, -92); x.lineTo(-94, -92); x.closePath(); };
+    x.save(); x.translate(3, -3); x.fillStyle = CREAM; x.globalAlpha = 0.5; coat(x); x.fill(); x.restore();
+    x.fillStyle = "#0b0c0f"; coat(x); x.fill();
+    x.strokeStyle = CREAM; x.globalAlpha = 0.35; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -330); x.lineTo(0, -96); x.stroke();
+    x.globalAlpha = 0.9; x.lineWidth = 4;
+    x.beginPath(); x.arc(112, -150, 13, 0, Math.PI * 2); x.stroke();
+    x.beginPath(); x.moveTo(116, -138); x.lineTo(124, -104); x.moveTo(106, -138); x.lineTo(100, -110); x.stroke();
+  } else {
+    // the bag on the shoulder strap
+    x.strokeStyle = CREAM; x.globalAlpha = 0.6; x.lineWidth = 3;
+    x.beginPath(); x.moveTo(-50, -330); x.lineTo(70, -200); x.stroke();
+    x.globalAlpha = 1; x.fillStyle = "#0b0c0f"; x.fillRect(60, -230, 70, 64);
+    x.globalAlpha = 0.7; x.strokeRect(60, -230, 70, 64);
+  }
   x.restore();
 };
 
@@ -306,5 +317,55 @@ export const etchedBowRetriever = (x, o = {}) => {
   x.strokeStyle = CREAM; x.lineWidth = 2.5;
   x.beginPath(); x.ellipse(778, 650, 42, 32, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
   x.globalAlpha = 0.85; x.beginPath(); x.arc(768, 638, 6, 0, Math.PI * 2); x.fill();
+  x.restore();
+};
+
+/**
+ * A golden-retriever type mid-zoomie, engraved: low and stretched out at full speed toward the left, back end tucked
+ * under, front legs reaching, ears and tail streaming back, a loose open-mouthed face, speed trails behind.
+ */
+export const etchedZoomRetriever = (x, o = {}) => {
+  const seed = o.seed ?? 17;
+  // speed trails first (behind everything)
+  x.save(); x.strokeStyle = CREAM; x.lineCap = "round";
+  [[600, 30, 0.35], [660, 18, 0.25], [740, 12, 0.18], [820, 8, 0.12]].forEach(([y, w, a], i) => { x.globalAlpha = a; x.lineWidth = w * 0.4; x.beginPath(); x.moveTo(1700 + i * 20, y); x.quadraticCurveTo(1810, y - 30 - i * 6, 1900, y - 10 + i * 30); x.stroke(); });
+  x.globalAlpha = 0.18; x.lineWidth = 5; x.beginPath(); x.moveTo(820, 960); x.quadraticCurveTo(1350, 1010, 1900, 900); x.stroke();
+  x.restore();
+  const torso = (x) => { ell(x, 1300, 700, 290, 112, -0.06); ell(x, 1560, 715, 150, 128, 0.1); ell(x, 1110, 712, 140, 118, -0.25); };
+  const legs = (x) => {
+    x.moveTo(1080, 760); x.lineTo(1150, 800); x.lineTo(900, 890); x.lineTo(870, 850); x.closePath(); ell(x, 870, 878, 48, 26, -0.3); // front, reaching
+    x.moveTo(1150, 770); x.lineTo(1215, 760); x.lineTo(1265, 880); x.lineTo(1215, 895); x.closePath(); ell(x, 1252, 898, 44, 22, 0.2); // front, tucked
+    x.moveTo(1470, 760); x.lineTo(1555, 780); x.lineTo(1420, 890); x.lineTo(1370, 860); x.closePath(); ell(x, 1385, 885, 48, 24, -0.4); // hind, tucked under
+    x.moveTo(1600, 760); x.lineTo(1670, 730); x.lineTo(1800, 820); x.lineTo(1770, 860); x.closePath(); ell(x, 1800, 846, 44, 22, 0.5); // hind, kicking back
+  };
+  const head = (x) => { ell(x, 1000, 620, 118, 108, 0); ell(x, 870, 662, 108, 62, 0.1); };
+  const ear = (x) => { x.moveTo(1040, 540); x.bezierCurveTo(1120, 520, 1230, 560, 1250, 610); x.bezierCurveTo(1220, 640, 1120, 640, 1070, 620); x.bezierCurveTo(1040, 600, 1030, 570, 1040, 540); };
+  const tail = (x) => { x.moveTo(1680, 680); x.bezierCurveTo(1760, 650, 1840, 660, 1890, 700); x.bezierCurveTo(1830, 710, 1760, 720, 1690, 730); x.closePath(); };
+  furFill(x, legs, [840, 720, 1840, 930], (px, py) => (px < 1300 ? Math.PI - 0.4 : 0.6), litFrom(1100, 780, 700, 0.45), { seed: seed + 1, n: 4200, len: 16 });
+  furFill(x, torso, [960, 560, 1720, 860], () => Math.PI + 0.03, litFrom(1200, 620, 520, 0.08), { seed, n: 8500, len: 28 });
+  furFill(x, tail, [1670, 630, 1900, 740], () => 0.05, litFrom(1760, 680, 200, 0.15), { seed: seed + 2, n: 900, len: 30 });
+  furFill(x, head, [750, 500, 1130, 740], (px, py) => Math.atan2(py - 640, px - 880) * 0.4 + Math.PI, litFrom(960, 560, 300, 0.12), { seed: seed + 3, n: 5800, len: 13, w: 1.8 });
+  furFill(x, ear, [1030, 515, 1260, 650], () => 0.15, litFrom(1100, 570, 300, 0.4), { seed: seed + 4, n: 2000, len: 30, w: 2.2, color: "#d9c7a0" });
+  contour(x, [[1040, 540], [1120, 522], [1230, 560], [1250, 610], [1220, 640], [1120, 640], [1070, 620]], 3); // ear
+  contour(x, [[1020, 760], [1080, 800], [1200, 815], [1360, 815], [1500, 830], [1600, 830]], 3); // belly
+  contour(x, [[1150, 800], [1000, 845], [900, 890]], 2.5, CREAM, 0.7); // reaching leg
+  contour(x, [[1555, 780], [1470, 830], [1420, 890]], 2.5, CREAM, 0.7); // tucked hind leg
+  hatch(x, torso, [960, 560, 1720, 860], 0.6, 9, (px, py) => clamp((py - 700) / 200 + (px - 1450) / 900) * 0.6, { w: 1.3, a: 0.5 });
+  contour(x, [[1060, 520], [980, 515], [900, 570], [840, 610], [770, 630]], 4); // brow to nose
+  contour(x, [[1180, 600], [1330, 588], [1480, 600], [1620, 600], [1690, 650]], 3); // back line, flat at speed
+  // an open, loose mouth with the tongue out (playful, not fearful)
+  x.save();
+  x.fillStyle = "#07080a"; x.beginPath(); x.moveTo(800, 688); x.quadraticCurveTo(880, 740, 960, 700); x.quadraticCurveTo(880, 712, 800, 688); x.fill();
+  x.fillStyle = "#c46a6a"; x.beginPath(); x.ellipse(880, 728, 26, 34, 0.25, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 3; x.globalAlpha = 0.9; x.beginPath(); x.moveTo(800, 688); x.quadraticCurveTo(880, 745, 965, 700); x.stroke();
+  // eye: soft and happy, a little squint
+  const ex = 950, ey = 600;
+  x.globalAlpha = 1; x.fillStyle = "#07080a"; x.beginPath(); ell(x, ex, ey, 26, 20, -0.1); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 3.5; x.beginPath(); x.ellipse(ex, ey, 30, 24, -0.1, Math.PI * 1.05, Math.PI * 1.95); x.stroke();
+  x.fillStyle = CREAM; x.beginPath(); x.arc(ex - 8, ey - 6, 6, 0, Math.PI * 2); x.fill();
+  // nose
+  x.fillStyle = "#07080a"; x.beginPath(); ell(x, 772, 645, 36, 27, 0.2); x.fill();
+  x.lineWidth = 2.5; x.beginPath(); x.ellipse(772, 645, 38, 29, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+  x.globalAlpha = 0.85; x.beginPath(); x.arc(762, 634, 5, 0, Math.PI * 2); x.fill();
   x.restore();
 };

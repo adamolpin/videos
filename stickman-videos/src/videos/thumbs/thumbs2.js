@@ -4,10 +4,10 @@
 // Frames: 0 = V1 leave · 1 = V2 walks · 2 = V3 talk · 3 = V4 bed · 4 = V5 favorite. Drawn at 1920×1080.
 import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
-import { darkGround, etchedRetriever, etchedBowRetriever, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
+import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 16;
+export const FRAMES = 17;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -477,7 +477,16 @@ const V16 = (x) => {
   dtArrow(x, 430, 400, 730, 905, 0.3);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16];
+const V17 = (x) => {
+  // NOT [CRAZY].. — the retriever mid-zoomie, low and loose at full speed; the owner in the doorway, coat on, keys in hand
+  darkGround(x, 17);
+  etchedZoomRetriever(x, { seed: 17 });
+  ownerFromBehind(x, 330, 1040, 0.85, { keys: true });
+  dtHeadline(x, [[["NOT"]], [["CRAZY..", true]]], 70, 200, 150);
+  dtArrow(x, 760, 280, 1560, 620, -0.3);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
