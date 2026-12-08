@@ -135,6 +135,8 @@ export const etchedRetriever = (x, o = {}) => {
   furFill(x, torso, [1100, 400, 1900, 1080], (px, py) => (py < 700 && px < 1450 ? 1.45 : 1.75), litFrom(1220, 520, 560, 0.08), { seed, n: 9000, len: 26 });
   furFill(x, legs, [1190, 740, 1460, 1090], () => Math.PI / 2, litFrom(1230, 800, 360, 0.1), { seed: seed + 1, n: 2600, len: 18 });
   furFill(x, tail, [1680, 440, 1900, 880], (px, py) => -1.2 + (py - 440) / 900, litFrom(1800, 560, 360, 0.1), { seed: seed + 2, n: 1300, len: 30 });
+  // a small stuffed toy, drawn under the head so the muzzle grips its top
+  if (o.toy) etchedPlush(x, 1000, 585, 1.08, seed + 5, 0.12);
   furFill(x, head, [900, 210, 1360, 530], (px, py) => Math.atan2(py - 420, px - 980) * 0.5 + 0.1, litFrom(1120, 300, 330, 0.12), { seed: seed + 3, n: 6500, len: 14, w: 1.8 });
   furFill(x, ear, [1190, 290, 1380, 670], (px, py) => 1.45 + (px - 1280) / 900, litFrom(1250, 360, 360, 0.06), { seed: seed + 4, n: 2600, len: 30, w: 2.2 });
   // shading hatch in the shadow side (adds engraving texture)
@@ -164,15 +166,13 @@ export const etchedRetriever = (x, o = {}) => {
   x.beginPath(); x.ellipse(922, 425, 42, 32, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
   x.globalAlpha = 0.85; x.beginPath(); x.arc(912, 414, 6, 0, Math.PI * 2); x.fill();
   x.restore();
-  // a small stuffed toy held in the mouth
-  if (o.toy) etchedPlush(x, 960, 520, 1, seed + 5);
 };
 
 /** a slightly worn stuffed bear, engraved, centred at (cx, cy) */
-export const etchedPlush = (x, cx, cy, s = 1, seed = 3) => {
+export const etchedPlush = (x, cx, cy, s = 1, seed = 3, rot = -0.25) => {
   x.save();
   x.translate(cx, cy);
-  x.rotate(-0.25);
+  x.rotate(rot);
   x.scale(s, s);
   const shape = (x) => { ell(x, 0, 0, 78, 62); ell(x, -58, -52, 26, 26); ell(x, 44, -60, 26, 26); ell(x, 0, 92, 62, 52); ell(x, -66, 112, 24, 30, 0.4); ell(x, 70, 104, 24, 30, -0.4); };
   // a soft fill first so the toy reads as one object, then the strokes

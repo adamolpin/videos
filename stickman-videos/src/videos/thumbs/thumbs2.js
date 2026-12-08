@@ -465,7 +465,7 @@ const V15 = (x) => {
   etchedRetriever(x, { toy: true, seed: 15 });
   ownerFromBehind(x, 330, 1040, 0.85);
   dtHeadline(x, [[["IT'S"], ["NOT"], ["THE"]], [["TOY..", true]]], 70, 200, 150);
-  dtArrow(x, 560, 330, 860, 500, -0.3);
+  dtArrow(x, 560, 330, 875, 590, -0.3);
 };
 
 const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15];

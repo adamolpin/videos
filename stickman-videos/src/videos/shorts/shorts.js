@@ -21,6 +21,7 @@ import * as V11 from "../dog-tilt/dog-tilt.js";
 import * as V12 from "../dog-sleep/dog-sleep.js";
 import * as V13 from "../dog-love/dog-love.js";
 import * as V14 from "../dog-gaze/dog-gaze.js";
+import * as V15 from "../dog-toys/dog-toys.js";
 import { T as T1 } from "../dog-leave-house/times.js";
 import { T as T2 } from "../dog-walks/times.js";
 import { T as T3 } from "../dog-talk/times.js";
@@ -41,6 +42,7 @@ import { WORDS as W11 } from "../dog-tilt/words.js";
 import { WORDS as W12 } from "../dog-sleep/words.js";
 import { WORDS as W13 } from "../dog-love/words.js";
 import { WORDS as W14 } from "../dog-gaze/words.js";
+import { WORDS as W15 } from "../dog-toys/words.js";
 
 export const FPS = 24;
 export const WIDTH = 1080;
@@ -62,6 +64,7 @@ const SRC = {
   "dog-sleep": { mod: V12, T: V12.T, WORDS: W12, title: "Psychology of Dogs That Sleep With You" },
   "dog-love": { mod: V13, T: V13.T, WORDS: W13, title: "Psychology of How Dogs Feel Your Love" },
   "dog-gaze": { mod: V14, T: V14.T, WORDS: W14, title: "Psychology of Dogs That Stare at You" },
+  "dog-toys": { mod: V15, T: V15.T, WORDS: W15, title: "Why Your Dog Brings You Toys" },
 };
 
 // id · source · part number · voice window [s0, s1) in the source's seconds
@@ -109,6 +112,9 @@ export const SHORTS = [
   { id: "ShortGaze1", slug: "dog-gaze", n: 1, s0: 0.0, s1: 27.62, pad: 0.15, hook: "IT'S NOT A REQUEST" },
   { id: "ShortGaze2", slug: "dog-gaze", n: 2, s0: 114.48, s1: 159.14, hook: "THE STARE IS A LOOP" },
   { id: "ShortGaze3", slug: "dog-gaze", n: 3, s0: 207.96, s1: 248.85, hook: "NOT EVERY STARE IS THE SAME" },
+  { id: "ShortToys1", slug: "dog-toys", n: 1, s0: 0.0, s1: 28.15, hook: "IT'S NOT THE TOY" },
+  { id: "ShortToys2", slug: "dog-toys", n: 2, s0: 157.62, s1: 190.42, hook: "131 VS 35" },
+  { id: "ShortToys3", slug: "dog-toys", n: 3, s0: 297.3, s1: 338.08, hook: "IT'S AN OFFER" },
 ].map((s) => { const gap = s.cut ? s.cut[1] - s.cut[0] : 0; return { ...s, title: SRC[s.slug].title, voice: s.s1 - s.s0 - gap + (s.pad || 0), seconds: +(s.s1 - s.s0 - gap + (s.pad || 0) + CARD).toFixed(3) }; });
 // source time ↔ Short time, across an optional cut
 const gapOf = (sh) => (sh.cut ? sh.cut[1] - sh.cut[0] : 0);
@@ -117,7 +123,7 @@ const inWin = (sh, st) => st >= sh.s0 - 0.05 && st < sh.s1 && !(sh.cut && st >= 
 const toShort = (sh, st) => (sh.cut && st >= sh.cut[0] - 0.05 ? (st < sh.cut[1] - 0.05 ? sh.cut[0] : st - gapOf(sh)) : st) - sh.s0;
 
 // caption spellings where the word list (lower case, no punctuation) needs help; keyed "slug:index"
-const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": "", "dog-tilt:185": "43%", "dog-tilt:186": "", "dog-sleep:191": "problem-solving", "dog-sleep:192": "", "dog-sleep:245": "eötvös", "dog-sleep:246": "loránd", "dog-sleep:281": "non-REM", "dog-sleep:282": "", "dog-love:412": "t-shirt", "dog-love:413": "", "dog-love:528": "long-running", "dog-love:529": "", "dog-love:570": "longer-lasting", "dog-love:571": "", "dog-love:585": "long-term", "dog-love:586": "", "dog-gaze:360": "twenty-fifteen", "dog-gaze:364": "azabu", "dog-gaze:375": "thirty", "dog-gaze:381": "thirty"};
+const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": "", "dog-tilt:185": "43%", "dog-tilt:186": "", "dog-sleep:191": "problem-solving", "dog-sleep:192": "", "dog-sleep:245": "eötvös", "dog-sleep:246": "loránd", "dog-sleep:281": "non-REM", "dog-sleep:282": "", "dog-love:412": "t-shirt", "dog-love:413": "", "dog-love:528": "long-running", "dog-love:529": "", "dog-love:570": "longer-lasting", "dog-love:571": "", "dog-love:585": "long-term", "dog-love:586": "", "dog-gaze:360": "twenty-fifteen", "dog-gaze:364": "azabu", "dog-gaze:375": "thirty", "dog-gaze:381": "thirty", "dog-toys:489": "twenty-twenty-two", "dog-toys:498": "eighty-two", "dog-toys:512": "forty-five", "dog-toys:539": "re-engage", "dog-toys:540": "", "dog-toys:913": "re-engagement", "dog-toys:914": ""};
 
 // ── the scene window ─────────────────────────────────────────────────────────────────────────────────────────────
 const BAR = 62; // the source's letterbox
