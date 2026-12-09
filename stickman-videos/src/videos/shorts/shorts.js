@@ -27,6 +27,7 @@ import * as V17 from "../dog-zoomies/dog-zoomies.js";
 import * as V18 from "../dog-climbs/dog-climbs.js";
 import * as V19 from "../dog-belly/dog-belly.js";
 import * as V20 from "../dog-yawn/dog-yawn.js";
+import * as V21 from "../dog-bathroom/dog-bathroom.js";
 import { T as T1 } from "../dog-leave-house/times.js";
 import { T as T2 } from "../dog-walks/times.js";
 import { T as T3 } from "../dog-talk/times.js";
@@ -53,6 +54,7 @@ import { WORDS as W17 } from "../dog-zoomies/words.js";
 import { WORDS as W18 } from "../dog-climbs/words.js";
 import { WORDS as W19 } from "../dog-belly/words.js";
 import { WORDS as W20 } from "../dog-yawn/words.js";
+import { WORDS as W21 } from "../dog-bathroom/words.js";
 
 export const FPS = 24;
 export const WIDTH = 1080;
@@ -80,6 +82,7 @@ const SRC = {
   "dog-climbs": { mod: V18, T: V18.T, WORDS: W18, title: "Why Your Dog Climbs On You" },
   "dog-belly": { mod: V19, T: V19.T, WORDS: W19, title: "Why Your Dog Shows You Their Belly" },
   "dog-yawn": { mod: V20, T: V20.T, WORDS: W20, title: "Why Your Dog Yawns When You're Around" },
+  "dog-bathroom": { mod: V21, T: V21.T, WORDS: W21, title: "Why Your Dog Follows You Into The Bathroom" },
 };
 
 // id · source · part number · voice window [s0, s1) in the source's seconds
@@ -145,6 +148,9 @@ export const SHORTS = [
   { id: "ShortYawn1", slug: "dog-yawn", n: 1, s0: 0.0, s1: 34.42, tight: true, wEnd: 33.92, hook: "NOT SLEEPY" },
   { id: "ShortYawn2", slug: "dog-yawn", n: 2, s0: 149.0, s1: 196.48, tight: true, wEnd: 195.98, hook: "PICK ONE" },
   { id: "ShortYawn3", slug: "dog-yawn", n: 3, s0: 251.65, s1: 310.39, tight: true, wEnd: 309.89, hook: "NOT EMPATHY" },
+  { id: "ShortBath1", slug: "dog-bathroom", n: 1, s0: 0.0, s1: 47.83, tight: true, wEnd: 47.33, hook: "NOT LOYALTY" },
+  { id: "ShortBath2", slug: "dog-bathroom", n: 2, s0: 237.3, s1: 293.55, tight: true, wEnd: 293.05, hook: "PICK ONE" },
+  { id: "ShortBath3", slug: "dog-bathroom", n: 3, s0: 155.2, s1: 211.68, tight: true, wEnd: 211.2, hook: "RELAXED OR ANXIOUS" },
 ].map((s) => {
   const gap = s.cut ? s.cut[1] - s.cut[0] : 0;
   const voice = s.s1 - s.s0 - gap + (s.pad || 0);
@@ -159,7 +165,7 @@ const inWin = (sh, st) => st >= sh.s0 - 0.05 && st < sh.s1 && !(sh.cut && st >= 
 const toShort = (sh, st) => (sh.cut && st >= sh.cut[0] - 0.05 ? (st < sh.cut[1] - 0.05 ? sh.cut[0] : st - gapOf(sh)) : st) - sh.s0;
 
 // caption spellings where the word list (lower case, no punctuation) needs help; keyed "slug:index"
-const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": "", "dog-tilt:185": "43%", "dog-tilt:186": "", "dog-sleep:191": "problem-solving", "dog-sleep:192": "", "dog-sleep:245": "eötvös", "dog-sleep:246": "loránd", "dog-sleep:281": "non-REM", "dog-sleep:282": "", "dog-love:412": "t-shirt", "dog-love:413": "", "dog-love:528": "long-running", "dog-love:529": "", "dog-love:570": "longer-lasting", "dog-love:571": "", "dog-love:585": "long-term", "dog-love:586": "", "dog-gaze:360": "twenty-fifteen", "dog-gaze:364": "azabu", "dog-gaze:375": "thirty", "dog-gaze:381": "thirty", "dog-toys:489": "twenty-twenty-two", "dog-toys:498": "eighty-two", "dog-toys:512": "forty-five", "dog-toys:539": "re-engage", "dog-toys:540": "", "dog-toys:913": "re-engagement", "dog-toys:914": "", "dog-stretch:587": "twenty-sixteen", "dog-zoomies:34": "forty", "dog-climbs:12": "half-watching", "dog-climbs:13": "", "dog-climbs:232": "twenty-thirteen", "dog-climbs:236": "one", "dog-climbs:298": "owner-specific", "dog-climbs:299": "", "dog-climbs:341": "", "dog-belly:59": "belly-up", "dog-belly:60": "", "dog-belly:489": "submission", "dog-belly:497": "twenty-fifteen", "dog-belly:503": "kerri", "dog-belly:513": "dog-dog", "dog-belly:514": "", "dog-belly:527": "medium-sized", "dog-belly:528": "", "dog-belly:533": "thirty-three", "dog-belly:537": "twenty", "dog-belly:546": "two hundred forty-eight", "dog-belly:572": "co-author", "dog-belly:573": "", "dog-belly:626": "one", "dog-belly:634": "two", "dog-belly:641": "three", "dog-belly:668": "one", "dog-belly:698": "two", "dog-belly:712": "three", "dog-yawn:203": "rugaas", "dog-yawn:220": "rugaas", "dog-yawn:332": "rugaas", "dog-yawn:737": "two thousand eight", "dog-yawn:742": "twenty-one", "dog-yawn:744": "twenty-nine", "dog-yawn:747": "seventy-two percent", "dog-yawn:777": "twenty-twenty", "dog-yawn:797": "two hundred fifty-seven"};
+const FIX = {"dog-favorite:142": "y-shaped", "dog-favorite:143": "", "dog-favorite:192": "chowhounds", "dog-favorite:193": "", "dog-favorite:229": "hid", "dog-follows:348": "83%", "dog-follows:349": "", "dog-licks:158": "81%", "dog-licks:159": "", "dog-five-things:289": "one-minute", "dog-five-things:290": "", "dog-five-things:391": "rough-and-tumble", "dog-five-things:392": "", "dog-five-things:393": "", "dog-five-things:404": "separation-related", "dog-five-things:405": "", "dog-five-things:422": "sitting-on-the-floor", "dog-five-things:423": "", "dog-five-things:424": "", "dog-five-things:425": "", "dog-five-things:596": "reward-based", "dog-five-things:597": "", "dog-tilt:185": "43%", "dog-tilt:186": "", "dog-sleep:191": "problem-solving", "dog-sleep:192": "", "dog-sleep:245": "eötvös", "dog-sleep:246": "loránd", "dog-sleep:281": "non-REM", "dog-sleep:282": "", "dog-love:412": "t-shirt", "dog-love:413": "", "dog-love:528": "long-running", "dog-love:529": "", "dog-love:570": "longer-lasting", "dog-love:571": "", "dog-love:585": "long-term", "dog-love:586": "", "dog-gaze:360": "twenty-fifteen", "dog-gaze:364": "azabu", "dog-gaze:375": "thirty", "dog-gaze:381": "thirty", "dog-toys:489": "twenty-twenty-two", "dog-toys:498": "eighty-two", "dog-toys:512": "forty-five", "dog-toys:539": "re-engage", "dog-toys:540": "", "dog-toys:913": "re-engagement", "dog-toys:914": "", "dog-stretch:587": "twenty-sixteen", "dog-zoomies:34": "forty", "dog-climbs:12": "half-watching", "dog-climbs:13": "", "dog-climbs:232": "twenty-thirteen", "dog-climbs:236": "one", "dog-climbs:298": "owner-specific", "dog-climbs:299": "", "dog-climbs:341": "", "dog-belly:59": "belly-up", "dog-belly:60": "", "dog-belly:489": "submission", "dog-belly:497": "twenty-fifteen", "dog-belly:503": "kerri", "dog-belly:513": "dog-dog", "dog-belly:514": "", "dog-belly:527": "medium-sized", "dog-belly:528": "", "dog-belly:533": "thirty-three", "dog-belly:537": "twenty", "dog-belly:546": "two hundred forty-eight", "dog-belly:572": "co-author", "dog-belly:573": "", "dog-belly:626": "one", "dog-belly:634": "two", "dog-belly:641": "three", "dog-belly:668": "one", "dog-belly:698": "two", "dog-belly:712": "three", "dog-yawn:203": "rugaas", "dog-yawn:220": "rugaas", "dog-yawn:332": "rugaas", "dog-yawn:737": "two thousand eight", "dog-yawn:742": "twenty-one", "dog-yawn:744": "twenty-nine", "dog-yawn:747": "seventy-two percent", "dog-yawn:777": "twenty-twenty", "dog-yawn:797": "two hundred fifty-seven", "dog-bathroom:157": "twenty-thirteen", "dog-bathroom:161": "one", "dog-bathroom:208": "twenty-twelve", "dog-bathroom:212": "one", "dog-bathroom:344": "twenty-seventeen", "dog-bathroom:536": "two thousand one", "dog-bathroom:549": "two hundred", "dog-bathroom:555": "two hundred"};
 
 // ── the scene window ─────────────────────────────────────────────────────────────────────────────────────────────
 const BAR = 62; // the source's letterbox

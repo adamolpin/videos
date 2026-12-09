@@ -235,7 +235,7 @@ export const ownerFromBehind = (x, cx, fy, s = 1, o = {}) => {
     x.globalAlpha = 0.9; x.lineWidth = 4;
     x.beginPath(); x.arc(112, -150, 13, 0, Math.PI * 2); x.stroke();
     x.beginPath(); x.moveTo(116, -138); x.lineTo(124, -104); x.moveTo(106, -138); x.lineTo(100, -110); x.stroke();
-  } else {
+  } else if (!o.bare) {
     // the bag on the shoulder strap
     x.strokeStyle = CREAM; x.globalAlpha = 0.6; x.lineWidth = 3;
     x.beginPath(); x.moveTo(-50, -330); x.lineTo(70, -200); x.stroke();
@@ -581,5 +581,93 @@ export const etchedLyingYawn = (x, o = {}) => {
   x.globalAlpha = 1; x.fillStyle = "#07080a"; x.beginPath(); ell(x, 922, 425, 40, 30, 0.2); x.fill();
   x.strokeStyle = CREAM; x.lineWidth = 2.5; x.beginPath(); x.ellipse(922, 425, 42, 32, 0.2, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
   x.globalAlpha = 0.85; x.beginPath(); x.arc(912, 414, 6, 0, Math.PI * 2); x.fill();
+  x.restore();
+};
+
+/**
+ * A sitting golden-retriever type seen from behind (V21), engraved: wide haunches on the floor, the back rising to the
+ * shoulders, head up and turned a little left toward the door, both ears hanging, tail curled on the floor to the right.
+ * Centre cx, floor fy, scale s. Light from the door on the left (o.lx).
+ */
+export const etchedRearRetriever = (x, o = {}) => {
+  const seed = o.seed ?? 21, cx = o.cx ?? 1560, fy = o.fy ?? 1080, s = o.s ?? 1;
+  x.save();
+  x.translate(cx, fy);
+  x.scale(s, s);
+  const haunch = (x) => { ell(x, -150, -150, 150, 150, 0.2); ell(x, 150, -150, 150, 150, -0.2); ell(x, 0, -120, 200, 120); };
+  const back = (x) => { x.moveTo(-190, -180); x.bezierCurveTo(-200, -360, -150, -470, -90, -520); x.lineTo(90, -520); x.bezierCurveTo(150, -470, 200, -360, 190, -180); x.closePath(); };
+  const neck = (x) => { ell(x, -10, -540, 115, 90); };
+  const head = (x) => { ell(x, -30, -640, 118, 108, -0.1); };
+  const earL = (x) => { x.moveTo(-120, -700); x.bezierCurveTo(-190, -680, -200, -560, -175, -480); x.bezierCurveTo(-150, -455, -110, -470, -100, -520); x.bezierCurveTo(-95, -590, -100, -660, -120, -700); };
+  const earR = (x) => { x.moveTo(60, -705); x.bezierCurveTo(120, -690, 130, -580, 110, -500); x.bezierCurveTo(90, -475, 55, -490, 48, -540); x.bezierCurveTo(45, -600, 45, -660, 60, -705); };
+  const tail = (x) => { x.moveTo(150, -40); x.bezierCurveTo(260, -30, 330, -60, 360, -120); x.bezierCurveTo(330, -40, 250, 10, 140, 0); x.closePath(); };
+  const lx = o.lx ?? -400;
+  const lit = (hx, hy, R, b) => (px, py) => b + (1 - b) * clamp(1 - Math.hypot(px - hx, py - hy) / R);
+  const muzzle = (x) => { ell(x, -150, -600, 62, 40, -0.25); };
+  // a dark underfill so nothing behind shows through the fur
+  x.save(); x.fillStyle = "#07080a"; x.beginPath(); haunch(x); back(x); neck(x); head(x); earL(x); earR(x); tail(x); muzzle(x); x.fill(); x.restore();
+  furFill(x, muzzle, [-215, -645, -90, -560], () => Math.PI, lit(-170, -615, 110, 0.2), { seed: seed + 7, n: 500, len: 11, w: 1.7 });
+  furFill(x, tail, [130, -140, 370, 20], (px) => -0.25 + (px - 150) / 600, lit(200, -60, 260, 0.15), { seed: seed + 5, n: 900, len: 24 });
+  furFill(x, haunch, [-320, -320, 320, 10], (px) => (px < 0 ? 2.2 : 0.95), lit(lx * 0.35, -260, 420, 0.1), { seed, n: 5200, len: 24 });
+  furFill(x, back, [-210, -540, 210, -170], (px) => Math.PI / 2 + px / 900, lit(lx * 0.3, -420, 420, 0.1), { seed: seed + 1, n: 5200, len: 26 });
+  furFill(x, neck, [-130, -630, 110, -450], () => Math.PI / 2, lit(-80, -580, 220, 0.12), { seed: seed + 2, n: 1600, len: 18 });
+  furFill(x, head, [-150, -750, 90, -530], (px, py) => Math.atan2(py + 640, px + 30) * 0.4 + Math.PI / 2, lit(-90, -700, 230, 0.15), { seed: seed + 3, n: 3000, len: 13, w: 1.8 });
+  furFill(x, earL, [-205, -710, -90, -455], (px) => 1.75 + (px + 150) / 500, lit(-170, -620, 230, 0.12), { seed: seed + 4, n: 1300, len: 26, w: 2.1, color: "#c9a774" });
+  furFill(x, earR, [40, -710, 135, -470], (px) => 1.4 + (px - 80) / 500, lit(70, -640, 220, 0.06), { seed: seed + 6, n: 900, len: 26, w: 2.1, color: "#c9a774" });
+  hatch(x, (x) => { haunch(x); back(x); }, [-320, -540, 320, 10], 0.7, 9, (px, py) => clamp((px + 40) / 400) * 0.55, { w: 1.3, a: 0.5 });
+  // contours: the back line, haunches, head outline
+  contour(x, [[-185, -190], [-195, -330], [-160, -440], [-100, -505]], 3.4);
+  contour(x, [[185, -190], [195, -330], [160, -440], [100, -505]], 2.6, CREAM, 0.6);
+  contour(x, [[-300, -60], [-290, -200], [-210, -290]], 3);
+  contour(x, [[300, -60], [290, -200], [210, -290]], 2.4, CREAM, 0.55);
+  contour(x, [[-130, -700], [-90, -745], [-20, -752], [50, -730], [80, -690]], 3.2);
+  contour(x, [[-60, -40], [0, -10], [60, -40]], 2.2, CREAM, 0.5);
+  // ears, muzzle, the collar and the spine
+  contour(x, [[-120, -700], [-190, -670], [-200, -560], [-175, -480], [-140, -462], [-104, -505], [-100, -600], [-120, -700]], 3.6);
+  contour(x, [[60, -705], [120, -690], [130, -580], [110, -500], [80, -480], [50, -530], [45, -640], [60, -705]], 3);
+  contour(x, [[-150, -640], [-200, -625], [-212, -598], [-185, -570], [-120, -566]], 3);
+  x.save(); x.fillStyle = "#07080a"; x.beginPath(); x.moveTo(-118, -505); x.quadraticCurveTo(-10, -478, 100, -500); x.lineTo(104, -470); x.quadraticCurveTo(-10, -448, -122, -475); x.closePath(); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 2.5; x.globalAlpha = 0.85; x.stroke(); x.restore();
+  contour(x, [[0, -440], [6, -340], [0, -240]], 2.2, CREAM, 0.45);
+  contour(x, [[-110, -440], [-60, -400]], 2.4, CREAM, 0.6);
+  contour(x, [[110, -440], [60, -400]], 2, CREAM, 0.45);
+  x.restore();
+};
+
+/** an engraved door at (cx, floor fy), w × h, ajar: a sliver of warm light down the handle side and under it */
+export const etchedDoor = (x, cx, fy, w = 300, h = 520, o = {}) => {
+  const x0 = cx - w / 2, y0 = fy - h;
+  x.save();
+  // the light inside: a thin bright sliver at the right edge, and a glow under the door
+  const gap = o.gap ?? 18;
+  const g = x.createRadialGradient(x0 + w, fy - h * 0.45, 10, x0 + w, fy - h * 0.45, h * 0.9);
+  g.addColorStop(0, "rgba(255,226,170,0.30)");
+  g.addColorStop(1, "rgba(255,226,170,0)");
+  x.fillStyle = g; x.fillRect(x0 - 300, y0 - 200, w + 700, h + 300);
+  x.fillStyle = "#ffe8b8"; x.globalAlpha = 0.95; x.fillRect(x0 + w - gap, y0 + 6, gap, h - 6);
+  x.globalAlpha = 0.8; x.fillRect(x0, fy - 6, w, 6);
+  x.globalAlpha = 1;
+  // the frame and door panel, engraved
+  const panel = (x) => x.rect(x0, y0, w - gap, h);
+  hatch(x, panel, [x0, y0, x0 + w, fy], Math.PI / 2, 7, (px) => 0.15 + 0.5 * clamp((px - x0) / w), { w: 1.4, a: 0.55 });
+  x.strokeStyle = CREAM; x.lineWidth = 5; x.globalAlpha = 0.9;
+  x.strokeRect(x0 - 26, y0 - 26, w + 52, h + 26);
+  x.lineWidth = 3; x.globalAlpha = 0.6;
+  x.strokeRect(x0 + 30, y0 + 40, w - gap - 60, h * 0.36);
+  x.strokeRect(x0 + 30, y0 + 70 + h * 0.36, w - gap - 60, h * 0.5);
+  x.globalAlpha = 1;
+  x.fillStyle = "#d9b54a"; x.beginPath(); x.arc(x0 + w - gap - 30, fy - h * 0.47, 11, 0, Math.PI * 2); x.fill();
+  x.restore();
+};
+
+/** a small owner from behind (no bag), right arm out to the door handle at (hx, hy) */
+export const ownerAtDoor = (x, cx, fy, s, hx, hy) => {
+  ownerFromBehind(x, cx, fy, s, { door: false, bare: true });
+  // the reaching arm, dark with a cream rim
+  const sx = cx + 66 * s, sy = fy - 320 * s;
+  x.save();
+  x.lineCap = "round";
+  x.strokeStyle = CREAM; x.globalAlpha = 0.55; x.lineWidth = 30 * s; x.beginPath(); x.moveTo(sx + 2, sy - 2); x.lineTo(hx + 2, hy - 2); x.stroke();
+  x.globalAlpha = 1; x.strokeStyle = "#0b0c0f"; x.lineWidth = 26 * s; x.beginPath(); x.moveTo(sx, sy); x.lineTo(hx, hy); x.stroke();
   x.restore();
 };

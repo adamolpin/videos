@@ -4,10 +4,10 @@
 // Frames: 0 = V1 leave · 1 = V2 walks · 2 = V3 talk · 3 = V4 bed · 4 = V5 favorite. Drawn at 1920×1080.
 import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
 import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
-import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, dtHeadline, dtArrow } from "./etch.js";
+import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 20;
+export const FRAMES = 21;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -517,7 +517,19 @@ const V20 = (x) => {
   dtArrow(x, 725, 290, 860, 690, -0.35);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20];
+const V21 = (x) => {
+  // NOT [LOYALTY].. — the bathroom door just ajar (light down the edge, no fixtures), the owner small at the handle; the
+  // retriever seen from behind, sitting right outside, watching the door
+  darkGround(x, 21);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.25)"; x.lineWidth = 3; x.beginPath(); x.moveTo(760, 910); x.lineTo(1920, 910); x.stroke(); x.restore();
+  etchedDoor(x, 1150, 910, 300, 520);
+  ownerAtDoor(x, 1080, 912, 0.88, 1252, 668);
+  etchedRearRetriever(x, { seed: 21, cx: 1580, fy: 1075, s: 0.92, lx: -600 });
+  dtHeadline(x, [[["NOT"]], [["LOYALTY..", true]]], 60, 240, 172);
+  dtArrow(x, 1000, 300, 1420, 560, -0.3);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
