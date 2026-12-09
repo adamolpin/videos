@@ -1,0 +1,41 @@
+# Video 21 sources: "Why Your Dog Follows You Into The Bathroom (What They're Really Telling You)"
+
+Draft: Sollo Script Writer, reference Will Atherton Canine Training https://www.youtube.com/watch?v=I_erlSlMo34 (348x outlier; see reference.md). Sources checked Dec 9, 2026. Raw 1,374 words; script-v2 / vo-text 1,048 words.
+
+1. Horn L, Huber L, Range F (2013). "The importance of the secure base effect for domestic dogs: evidence from a manipulative problem-solving task." PLOS ONE 8(5):e65296. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0065296
+   - Dogs spent more time manipulating an impossible puzzle when their owner was present than when they were alone; an unfamiliar human's presence did not increase it. Supports the "secure-base effect": a familiar person gives the dog confidence to engage with a task.
+   - Script: "In a 2013 study in PLOS ONE, dogs worked longer at a puzzle when their owner was present than when they were alone, and a stranger didn't have the same effect."
+2. Merola I, Prato-Previde E, Marshall-Pescini S (2012). "Dogs' social referencing towards owners and strangers." PLOS ONE 7(10):e47653. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0047653
+   - Dogs faced a potentially scary object (a fan with ribbons) while the owner or a stranger delivered a positive (happy voice) or negative (worried voice) message. Most dogs looked back at the informant; with the owner, a positive message led to more time near/approaching the object, while a negative message meant longer to approach.
+   - Script: "In a 2012 study in PLOS ONE, dogs faced a potentially scary object while their owner or a stranger reacted in a happy or worried voice. Most dogs looked back at the person. But the owner's reaction changed what they did next..."
+3. Duranton C, Bedossa T, Gaunet F (2017). "Interspecific behavioural synchronization: dogs exhibit locomotor synchrony with humans." Scientific Reports 7:12384. https://www.nature.com/articles/s41598-017-12577-z
+   - In an unfamiliar indoor space, dogs stayed close to their owners and synchronized location and activity: moving when the owner moved, standing still when the owner stood still; dogs switched activity on average about 3.4 s after the owner.
+   - Script: "In a 2017 study in Scientific Reports, dogs in an unfamiliar indoor space stayed close to their owners and matched their activity..."
+4. Flannigan G, Dodman NH (2001). "Risk factors and behaviors associated with separation anxiety in dogs." Journal of the American Veterinary Medical Association 219(4):460–466. https://pubmed.ncbi.nlm.nih.gov/11518171/
+   - 200 dogs with separation anxiety vs 200 dogs with other behavior problems. Hyperattachment to the owner was significantly associated with separation anxiety; extreme following of the owner, anxiety at departure cues and excessive greeting may help distinguish separation anxiety from other problems.
+   - Counterpoint: Parthasarathy V, Crowell-Davis SL (2006), Journal of Veterinary Behavior 1(3), "Relationship between attachment to owners and separation anxiety in pet dogs (Canis lupus familiaris)": attachment-related behaviors were not clearly more common in dogs with separation anxiety. Hence the script: "Later studies haven't all agreed, so following alone doesn't diagnose anything."
+5. VCA Animal Hospitals (Horwitz DF, Landsberg GM), "Separation Anxiety in Dogs." https://vcahospitals.com/know-your-pet/separation-anxiety-in-dogs
+   - Follows the owner from room to room; anxiety can begin as the owner prepares to leave (departure cues such as picking up keys); signs include vocalization, destruction, house soiling, restlessness, shaking, salivation. Treatment can include working with a qualified behavior professional; rule out medical causes first.
+6. Whole Dog Journal (2026), on "Velcro dogs" and separation anxiety: a Velcro dog tends to be clingy at home but doesn't necessarily panic when alone; the link between attachment and separation anxiety "remains elusive." The Farmer's Dog expert interview (Coren/Dunbar): following the owner to the bathroom doesn't necessarily mean separation anxiety; destruction and excessive vocalization when alone are stronger markers.
+   - Script: "Some people call a dog who follows them everywhere a 'Velcro dog.' But a Velcro dog isn't automatically anxious."
+7. Petplan, behavior advice on attention for anxious dogs: avoid automatically giving attention every time the dog approaches, and encourage calm, independent relaxing instead. Supports the hedged reinforcement line: "you may be teaching them that finding you is the only way to feel better."
+
+## Changes from the Sollo draft
+- Added "Picture this." to the cold open; removed the spaced hyphen in "there they are - your dog".
+- Sollo's awkward early subscribe line ("If this kind of behavior breakdown is useful to you, subscribing is a good way to get more of it. Now, let's get into it.") was replaced with the standard template line after the first study payoff: "If this is changing how you see your dog, hit subscribe. There's more like this every week."
+- Added an open loop at the end of the promise: "We'll come back to that bathroom door."
+- Secure-base effect: Sollo said "research has found" with no study; now named (Horn 2013, PLOS ONE) with its actual finding (longer puzzle work with owner present, not with a stranger). Cut Sollo's "perform better in difficult tasks" restatement as duplication.
+- Social referencing: added a named study (Merola 2012, PLOS ONE). Cut Sollo's "If you're calm, they settle," which the study does not test directly.
+- Synchronization: Sollo's "recent behavioral studies ... researchers suggest this synchronization is a form of social regulation that helps the dog feel calm" (unsupported mechanism) → Duranton 2017, Scientific Reports, with only the observed finding (stayed close, matched activity).
+- Cut: "Dogs with anxious attachment may exhibit clingy behavior ... and this can escalate into separation anxiety if boundaries aren't gently established." No source supports the claim that lack of boundaries turns clinginess into separation anxiety.
+- Velcro dog: Sollo framed it as a securely attached, social personality trait. Kept the term but reframed it with the sources: a Velcro dog isn't automatically anxious; what matters is how they follow and what happens when you leave.
+- Hyperattachment: added the study (Flannigan & Dodman 2001, JAVMA; two hundred vs two hundred dogs) and a caveat ("Later studies haven't all agreed, so following alone doesn't diagnose anything," per Parthasarathy & Crowell-Davis 2006).
+- Merged Sollo's two overlapping separation-anxiety explanation paragraphs.
+- Third situation: Sollo's ending was cut off mid-sentence ("because / dogs with anxiety-related separation problems are prone to...") in the raw draft. Replaced with a complete, safe recommendation: "starting with your vet, who can rule out medical causes and refer you to a qualified trainer or veterinary behaviorist."
+- Reinforcement claim softened: Sollo's "you're teaching them that seeking you out when they feel uncertain always works" and "a dog who has no other way to regulate how they feel except to find you" → "you may be teaching them that finding you is the only way to feel better," plus "The goal is a dog who gets plenty of connection from you, but can also learn to settle on their own."
+- Added the closing beats: "That's what your dog was telling you." and a light joke ("And if they've made themselves your bathroom security, they're thorough.").
+- TTS: spaced hyphens and quote marks around "protecting" removed; counts spelled out ("two hundred"); years kept as digits, matching earlier videos.
+- Framing: the viewer is "you," the owner, throughout. No partner, couple or marriage framing.
+
+## Beat positions (% of 1,048 words)
+Cold open 0%; reversal ~4%; promise + open loop ~8%; basics ~13%; early subscribe ~30%; routine/synchronization ~32%; twist (anxious vs relaxed following) ~42%; "What would you actually do?" ~65%; "the part most owners miss" (reinforcement) ~81%; callback close ~89%; end CTA ~97%. The twist sits earlier than the template's 75–85% because the three situations and the reinforcement point follow it.
