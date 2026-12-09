@@ -514,7 +514,7 @@ const V20 = (x) => {
   etchedLyingYawn(x, { seed: 20 });
   ownerKneel(x, { x: 450, s: 0.85, hx: 760, hy: 950 });
   dtHeadline(x, [[["NOT"]], [["SLEEPY..", true]]], 70, 200, 150);
-  dtArrow(x, 640, 330, 845, 690, -0.35);
+  dtArrow(x, 725, 290, 860, 690, -0.35);
 };
 
 const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20];
