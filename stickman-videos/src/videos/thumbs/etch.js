@@ -671,3 +671,73 @@ export const ownerAtDoor = (x, cx, fy, s, hx, hy) => {
   x.globalAlpha = 1; x.strokeStyle = "#0b0c0f"; x.lineWidth = 26 * s; x.beginPath(); x.moveTo(sx, sy); x.lineTo(hx, hy); x.stroke();
   x.restore();
 };
+
+/**
+ * A standing golden-retriever type (V22), facing left, engraved, leaning its weight left into a person's legs: legs
+ * slanted under the shifted body, head lowered with the muzzle and cheek pressed in, eye soft and half-closed, tail low.
+ * Floor at y ≈ 1040; contact point about (1000, 700).
+ */
+export const etchedLeanRetriever = (x, o = {}) => {
+  const seed = o.seed ?? 22;
+  const torso = (x) => { ell(x, 1430, 690, 310, 165, 0.04); ell(x, 1200, 700, 165, 185, 0); ell(x, 1660, 690, 170, 175, 0); };
+  const legs = (x) => {
+    const leg = (tx, bx, w) => { x.moveTo(tx - w, 760); x.lineTo(tx + w, 760); x.lineTo(bx + w * 0.8, 1025); x.lineTo(bx - w * 0.8, 1025); x.closePath(); };
+    leg(1150, 1190, 46); leg(1270, 1310, 44); leg(1620, 1660, 52); leg(1730, 1770, 48);
+    ell(x, 1180, 1030, 62, 24); ell(x, 1300, 1030, 58, 22); ell(x, 1652, 1032, 64, 24); ell(x, 1762, 1030, 58, 22);
+  };
+  const head = (x) => { ell(x, 1060, 560, 128, 112, 0); ell(x, 935, 640, 112, 64, 0.5); ell(x, 1120, 640, 110, 130, 0.3); };
+  const ear = (x) => { x.moveTo(1095, 490); x.bezierCurveTo(1185, 500, 1200, 650, 1165, 740); x.bezierCurveTo(1135, 785, 1075, 765, 1070, 715); x.bezierCurveTo(1065, 630, 1065, 540, 1095, 490); };
+  const tail = (x) => { x.moveTo(1800, 640); x.bezierCurveTo(1880, 690, 1900, 800, 1880, 900); x.bezierCurveTo(1860, 820, 1820, 740, 1775, 700); x.closePath(); };
+  x.save(); x.fillStyle = "#07080a"; x.beginPath(); torso(x); legs(x); head(x); ear(x); tail(x); x.fill(); x.restore();
+  furFill(x, tail, [1760, 620, 1910, 910], (px, py) => 1.2 + (py - 640) / 600, litFrom(1820, 680, 260, 0.1), { seed: seed + 2, n: 900, len: 28 });
+  furFill(x, legs, [1100, 740, 1830, 1060], () => Math.PI / 2 + 0.12, litFrom(1200, 780, 520, 0.1), { seed: seed + 1, n: 3400, len: 18 });
+  furFill(x, torso, [1020, 500, 1850, 880], (px, py) => (px < 1260 ? 1.6 : 0.15 + (py - 690) / 900), litFrom(1240, 560, 620, 0.08), { seed, n: 10000, len: 26 });
+  furFill(x, head, [810, 440, 1240, 780], (px, py) => Math.atan2(py - 600, px - 900) * 0.5 + 0.3, litFrom(1010, 500, 330, 0.12), { seed: seed + 3, n: 6000, len: 14, w: 1.8 });
+  furFill(x, ear, [1060, 480, 1210, 790], (px) => 1.45 + (px - 1130) / 900, litFrom(1100, 540, 300, 0.06), { seed: seed + 4, n: 1300, len: 30, w: 2.0, color: "#c9a774" });
+  hatch(x, torso, [1020, 500, 1850, 880], 0.6, 9, (px, py) => clamp((py - 650) / 300) * 0.55, { w: 1.3, a: 0.5 });
+  contour(x, [[1100, 452], [1020, 458], [960, 500], [900, 560], [850, 615]], 4); // brow to nose
+  contour(x, [[868, 680], [930, 705], [1010, 702], [1070, 680]], 3.2); // lower jaw, resting
+  contour(x, [[1095, 490], [1185, 510], [1200, 650], [1165, 740], [1110, 775], [1070, 715]], 3.2); // ear
+  contour(x, [[1190, 480], [1330, 530], [1500, 530], [1660, 520], [1790, 580], [1810, 650]], 3); // back line
+  contour(x, [[1080, 760], [1110, 820], [1150, 860]], 3); // chest
+  // soft half-closed eye
+  const ex = 985, ey = 548;
+  x.save();
+  x.fillStyle = "#07080a"; x.beginPath(); ell(x, ex, ey + 4, 26, 13, -0.2); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 3.5; x.globalAlpha = 0.95;
+  x.beginPath(); x.ellipse(ex, ey, 31, 20, -0.2, Math.PI * 1.05, Math.PI * 1.95); x.stroke();
+  x.globalAlpha = 1; x.fillStyle = CREAM; x.beginPath(); x.arc(ex - 8, ey, 4.5, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#07080a"; x.beginPath(); ell(x, 842, 642, 36, 27, 0.5); x.fill();
+  x.strokeStyle = CREAM; x.lineWidth = 2.5; x.beginPath(); x.ellipse(842, 642, 38, 29, 0.5, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+  x.restore();
+};
+
+/** an owner seen from the side from the waist down (no face in frame), facing left, a hand resting on a counter */
+export const ownerLegsAtCounter = (x, o = {}) => {
+  const cx = o.cx ?? 880, fy = o.fy ?? 1040;
+  // the counter (engraved): top slab and cabinet front, left of the owner
+  const cab = (x) => x.rect(140, 620, 640, fy - 620);
+  hatch(x, cab, [140, 620, 780, fy], Math.PI / 2, 8, (px) => 0.12 + 0.35 * clamp((px - 140) / 640), { w: 1.4, a: 0.55 });
+  x.save();
+  x.strokeStyle = CREAM; x.globalAlpha = 0.9; x.lineWidth = 5;
+  x.strokeRect(120, 584, 690, 36);
+  x.lineWidth = 3; x.globalAlpha = 0.55;
+  x.strokeRect(160, 650, 280, fy - 690); x.strokeRect(470, 650, 280, fy - 690);
+  x.restore();
+  const body = (x) => {
+    x.beginPath();
+    x.moveTo(cx - 80, -20); x.lineTo(cx + 85, -20); x.lineTo(cx + 92, 520); x.lineTo(cx - 88, 520); x.closePath(); // torso and hips
+    x.moveTo(cx - 80, 500); x.lineTo(cx + 10, 500); x.lineTo(cx - 10, fy - 30); x.lineTo(cx - 70, fy - 30); x.closePath(); // far leg
+    x.moveTo(cx - 6, 500); x.lineTo(cx + 88, 500); x.lineTo(cx + 64, fy - 30); x.lineTo(cx + 2, fy - 30); x.closePath(); // near leg
+    x.moveTo(cx - 70, fy - 46); x.lineTo(cx - 10, fy - 46); x.lineTo(cx - 6, fy); x.lineTo(cx - 140, fy); x.quadraticCurveTo(cx - 140, fy - 30, cx - 70, fy - 46); // far shoe
+    x.moveTo(cx + 2, fy - 46); x.lineTo(cx + 64, fy - 46); x.lineTo(cx + 68, fy); x.lineTo(cx - 70, fy); x.quadraticCurveTo(cx - 70, fy - 30, cx + 2, fy - 46); // near shoe
+    // the arm, down and forward to the counter top
+    x.moveTo(cx - 40, 120); x.lineTo(cx + 10, 130); x.lineTo(cx - 190, 585); x.lineTo(cx - 250, 575); x.closePath();
+    x.moveTo(cx - 300, 572); x.lineTo(cx - 180, 566); x.lineTo(cx - 182, 592); x.lineTo(cx - 300, 594); x.closePath(); // hand flat on the top
+  };
+  const g = x.createRadialGradient(cx + 60, 420, 40, cx + 60, 420, 620);
+  g.addColorStop(0, "rgba(255,226,170,0.16)"); g.addColorStop(1, "rgba(255,226,170,0)");
+  x.fillStyle = g; x.fillRect(cx - 600, -100, 1200, 1200);
+  x.save(); x.lineJoin = "round"; x.strokeStyle = CREAM; x.globalAlpha = 0.85; x.lineWidth = 7; body(x); x.stroke(); x.restore();
+  x.fillStyle = "#101216"; body(x); x.fill();
+};
