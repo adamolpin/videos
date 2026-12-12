@@ -19,12 +19,14 @@ const wag = (t, k = 1) => 30 + 28 * k * Math.sin(t * 13);
 const pose = (o = {}) => ({ ...STAND, ...o });
 const FACELESS = { eyes: "none", mouth: "none" };
 const GREY = { hoodie: "#8b9096", dark: "#6e7276", shade: "#5a5e62", strings: "#e8eef8" };
-const owner = (x, o = {}) => figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, y: FLOOR, s: 0.92, ...o, face: FACELESS });
+// the owner has a face again (Adam, seq 442): white dot eyes and a small smile, as in the first videos
+const OWNER_FACE = { eyes: "dot", mouth: "smile" };
+const owner = (x, o = {}) => figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, y: FLOOR, s: 0.92, ...o, face: { ...OWNER_FACE, ...(o.face || {}) } });
 const grey = (x, o = {}) => figure(x, { tone: "hero", hair: "bun", outfit: GREY, rim: null, y: FLOOR, s: 0.92, ...o, face: FACELESS });
 const walker = (x, t, o = {}, who = owner) => who(x, { ...o, pose: pose(walk(t * 7.5)) });
 const pup = (x, t, o = {}) => dog(x, { x: 600, y: FLOOR, s: 1, rim: WARM, tail: wag(t, o.happy ? 1 : 0.25), head: 2 * wob(t, 3), ...o });
 const KNEEL = pose({ bob: 140, lean: 10, legL: [85, -90], legR: [5, -85], armR: [62, 14], armL: [48, 22] });
-const SEAT = pose({ bob: 105, legL: [82, -84], legR: [78, -80], armL: [30, 40], armR: [24, 46] });
+const SEAT = pose({ bob: 105, legL: [82, 86], legR: [78, 82], armL: [30, 40], armR: [24, 46] });
 const WAVE = pose({ armR: [150, 30] });
 const WOLF = { color: "#9aa0a8", dark: "#5d636b", light: "#d9dde2", ear: 1 };
 const TERRIER = { color: "#d9c39a", dark: "#8f7a55", light: "#f3e6c8" };
@@ -306,8 +308,8 @@ const sayWord = (x, cx, cy, word, k = 1) => bubble(x, cx, cy, 60 + word.length *
 const twoRooms = (x) => { rect(x, 0, 0, 1920, 1080, "#c4c9d2"); rect(x, 940, 200, 40, 680, "#9aa3b0"); };
 
 // ── video 13 props ──────────────────────────────────────────────────────────────────────────────────────────────
-const PET = pose({ bob: 105, legL: [82, -84], legR: [78, -80], armL: [30, 40], armR: [70, 30] });
-const FLOORSIT = pose({ bob: 150, legL: [90, -90], legR: [80, -80], armL: [40, 40], armR: [30, 50] });
+const PET = pose({ bob: 105, legL: [82, 86], legR: [78, 82], armL: [30, 40], armR: [70, 30] });
+const FLOORSIT = pose({ bob: 150, legL: [90, 94], legR: [80, 84], armL: [40, 40], armR: [30, 50] });
 /** the owner on the sofa, the dog lying against them; o.pet: a hand on the dog */
 const couchPet = (x, t, u, d, o = {}) =>
   living(x, t, u, d, {
@@ -558,7 +560,7 @@ const PUPPY = { color: "#e9c27a", dark: "#b88f4f", light: "#fbe9c6" };
 const SENIOR = { color: "#b9a487", dark: "#857360", light: "#efe6d8" };// ── V18 helpers ───────────────────────────────────────────────────────────────────────────────────────────────────
 // 1/2/3 as the narration says "option one / two / three"
 const OPTS16 = [["1", "PUSH THEM OFF\nBACK TO THE SCREEN"], ["2", "LET THEM STAY\nIGNORE THEM"], ["3", "30 SECONDS · EYE\nCONTACT · REDIRECT"]];
-const PUSHP = pose({ bob: 105, legL: [82, -84], legR: [78, -80], armL: [88, 6], armR: [96, 4] });
+const PUSHP = pose({ bob: 105, legL: [82, 86], legR: [78, 82], armL: [88, 6], armR: [96, 4] });
 /** a flat TV on a low cabinet, its screen flickering */
 const tv = (x, t, cx = 1420, cy = 600) => {
   rect(x, cx - 170, cy + 120, 340, 150, "#6b4b2f", 10);
@@ -595,14 +597,14 @@ const pctCard = (x, cx, cy, head, big, k = 1) =>
 const puzzleRoom = (x, t, u, d, o = {}) =>
   room(x, t, u, d, (x) => {
     chair(x, 1300);
-    if (o.who) alpha(x, o.k ?? 1, () => (o.who === "stranger" ? figure(x, { tone: "hero", hair: "quiff", outfit: { ...GREY, hoodie: "#70757b", dark: "#5c6066" }, rim: null, x: 1310, y: 860, s: 0.8, flip: true, pose: SEAT, face: FACELESS }) : grey(x, { x: 1310, y: 860, s: 0.8, flip: true, pose: o.cheer ? pose({ bob: 105, legL: [82, -84], legR: [78, -80], armL: [30, 40], armR: [120, 30] }) : SEAT })));
+    if (o.who) alpha(x, o.k ?? 1, () => (o.who === "stranger" ? figure(x, { tone: "hero", hair: "quiff", outfit: { ...GREY, hoodie: "#70757b", dark: "#5c6066" }, rim: null, x: 1310, y: 860, s: 0.8, flip: true, pose: SEAT, face: FACELESS }) : grey(x, { x: 1310, y: 860, s: 0.8, flip: true, pose: o.cheer ? pose({ bob: 105, legL: [82, 86], legR: [78, 82], armL: [30, 40], armR: [120, 30] }) : SEAT })));
     puzzle(x, 760, 860, o.box ?? 0);
     dog(x, { x: 560, y: 860, s: 0.7, look: -0.8, head: -8 + 6 * Math.sin(t * (o.busy ?? 4)), ear: 0.7, rim: WARM, tail: wag(t, 0.6), eyes: "dot" });
     if (o.extra) o.extra(x);
   }, { s0: 1.0 });
 
 // ── V22 helpers ───────────────────────────────────────────────────────────────────────────────────────────────────
-const LEANS = pose({ bob: 105, lean: 20, legL: [82, -84], legR: [78, -80], armL: [30, 40], armR: [62, 34] });
+const LEANS = pose({ bob: 105, lean: 20, legL: [82, 86], legR: [78, 82], armL: [30, 40], armR: [62, 34] });
 const COUNTER = pose({ armR: [42, 48], armL: [30, 20] });
 const LEANBACK = pose({ lean: -8, armR: [40, 30], armL: [30, 20] });
 const STIFF = { sit: 0, ear: 1, tail: 70, eyes: "wide", look: 0, head: -4 };
@@ -708,7 +710,7 @@ const SH = [
   /* 35 */ { k: "some people compare the pressure", f: (x, t, u, d, i) => vd(x, t, u, d, (x) => { dog(x, { x: 960, y: 860, s: 0.85, lie: 1, chin: 1, eyes: "closed", ear: 0.3, rim: WARM, tail: 10 }); blanket(x, 940, 760, wk(u, i, "weighted")); }), p: [["THE PRESSURE OF LEANING", 960, 160, "pressure", TEAL], ["LIKE A WEIGHTED BLANKET?", 960, 270, "weighted", GOLD]] },
   /* 36 */ { k: "it's a nice comparison but", f: (x, t, u, d, i) => vd(x, t, u, d, (x) => { journal(x, 960, 560, 1); crossOut(x, 960, 560, 150, ramp(u, wordTime(i, "study"), wordTime(i, "study") + 0.4)); }), p: [["NO STUDY HAS TESTED LEANING ITSELF", 960, 160, "study", RED], ["AN IDEA, NOT A FINDING", 960, 940, "idea", GOLD]] },
   /* 37 */ { k: "your dog may also be", f: (x, t, u, d) => vd(x, t, u, d, (x) => { owner(x, { x: 700, y: 870 }); dog(x, { x: 1150, y: 870, s: 0.8, sit: 1, flip: true, look: 0.6, eyes: "dot", ear: 0.8, rim: WARM, tail: wag(t, 0.3) }); dotLine(x, 1010, 560, 760, 420, u); }), p: [["READING YOU", 960, 160, "reading", GOLD], ["BODY LANGUAGE AND MOOD", 960, 270, "body", TEAL]] },
-  /* 38 */ { k: "if you're stressed or sad", f: (x, t, u, d, i) => { const m = wordTime(i, "move"); couchLean(x, t, u, d, { opose: pose({ bob: 105, lean: 26, legL: [82, -84], legR: [78, -80], armL: [60, 70], armR: [60, 70] }), extra: (x) => stormIcon(x, t, 420, 300), dog: { x: lerp(1250, 700, ramp(u, m - 0.4, m + 0.8)), walk: u < m + 0.8 ? t * 26 : undefined, k: ramp(u, m + 0.8, m + 1.3), eyes: "dot", look: 0.4 } }); }, p: [["STRESSED OR SAD", 960, 160, "stressed", ICE], ["THEY MOVE IN CLOSE", 960, 270, "move", GOLD]] },
+  /* 38 */ { k: "if you're stressed or sad", f: (x, t, u, d, i) => { const m = wordTime(i, "move"); couchLean(x, t, u, d, { opose: pose({ bob: 105, lean: 26, legL: [82, 86], legR: [78, 82], armL: [60, 70], armR: [60, 70] }), extra: (x) => stormIcon(x, t, 420, 300), dog: { x: lerp(1250, 700, ramp(u, m - 0.4, m + 0.8)), walk: u < m + 0.8 ? t * 26 : undefined, k: ramp(u, m + 0.8, m + 1.3), eyes: "dot", look: 0.4 } }); }, p: [["STRESSED OR SAD", 960, 160, "stressed", ICE], ["THEY MOVE IN CLOSE", 960, 270, "move", GOLD]] },
   /* 39 */ { k: "that lean during a tense", f: (x, t, u, d) => couchLean(x, t, u, d, { cam: { cx: 600, cy: 600, s0: 1.4, s1: 1.46 }, dog: { eyes: "closed" } }), p: [["MAY NOT BE A COINCIDENCE", 960, 200, "coincidence", GOLD]] },
   // 7 · WHAT WOULD YOU ACTUALLY DO?
   /* 40 */ { k: "what would you actually do", f: (x, t, u, d) => vd(x, t, u, d, (x) => { glow(x, 960, 540, 420, GOLD, 0.35); text(x, "WHAT WOULD YOU", 960, 500, { size: 96, weight: 800, fill: "#f6efe2", align: "center" }); text(x, "ACTUALLY DO?", 960, 620, { size: 96, weight: 800, fill: GOLD, align: "center" }); }), s: [["chime", 0.2, -20]] },

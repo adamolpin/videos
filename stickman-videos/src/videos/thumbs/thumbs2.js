@@ -530,13 +530,41 @@ const V21 = (x) => {
 };
 
 const V22 = (x) => {
-  // NOT [AFFECTION].. — close in at the kitchen counter: the owner from the waist down, a hand resting on the counter; the
-  // retriever standing, its whole weight leaned into the legs, cheek pressed in, eye soft and half-closed
+  // NOT [AFFECTION].. (redo, Pod seq 441-445) — big stacked headline on the left; a smaller, whole owner (the video
+  // template's blue-hoodie figure, with his face) at an engraved counter; the solid tan template dog leaning its weight
+  // into his legs, eyes soft; the red arrow on the spot where the dog's head meets the owner's leg
   darkGround(x, 22);
-  ownerLegsAtCounter(x, { cx: 900, fy: 1040 });
-  etchedLeanRetriever(x, { seed: 22 });
-  dtHeadline(x, [[["NOT"]], [["AFFECTION..", true]]], 60, 200, 132);
-  dtArrow(x, 400, 395, 935, 700, 0.3);
+  const K = 1.05, OX = 1500, FY = 1030;
+  const g = x.createRadialGradient(OX - 120, 640, 60, OX - 120, 640, 760);
+  g.addColorStop(0, "rgba(255,214,150,0.22)"); g.addColorStop(1, "rgba(255,214,150,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 1920, 1080);
+  x.save();
+  x.translate(OX, FY); x.scale(-K, K); // drawn in the video's kitchen coordinates (owner at 0, counter to his left), mirrored
+  // the counter, engraved: dark slab and cabinet with cream line work
+  x.fillStyle = "#101216"; x.fillRect(-900, -334, 850, 334);
+  x.save(); x.strokeStyle = "#efe4cc"; x.globalAlpha = 0.35; x.lineWidth = 1.2;
+  for (let px = -890; px < -60; px += 9) { x.beginPath(); x.moveTo(px, -296); x.lineTo(px, -6); x.stroke(); }
+  x.restore();
+  x.save(); x.strokeStyle = "#efe4cc"; x.lineWidth = 4; x.globalAlpha = 0.9;
+  x.strokeRect(-920, -334, 880, 34);
+  x.lineWidth = 3; x.globalAlpha = 0.55; x.strokeRect(-440, -280, 360, 260); x.strokeRect(-860, -280, 360, 260);
+  x.restore();
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 0, y: 0, s: 0.92, flip: true,
+    pose: { ...STAND, armR: [42, 48], armL: [30, 20] }, face: { eyes: "dot", mouth: "smile", look: 0.2 } });
+  x.save(); x.translate(310, 0); x.rotate(-5 * Math.PI / 180);
+  dog(x, { x: 0, y: 0, s: 1.15, flip: true, look: 0.15, head: -4, ear: 0.4, eyes: "closed", rim: WARM, tail: 40 });
+  x.restore();
+  x.restore();
+  // the headline: NOT over AFFECTION.., heavy, stacked, filling the upper left
+  const word = (w, X, Y, size, fill, sx) => {
+    x.save(); x.font = `800 ${size}px "Open Sans"`; x.textBaseline = "alphabetic"; x.translate(X, Y); x.scale(sx, 1);
+    x.lineJoin = "round"; x.shadowColor = "rgba(0,0,0,0.85)"; x.shadowBlur = 24;
+    x.strokeStyle = "#000"; x.lineWidth = size * 0.09; x.strokeText(w, 0, 0);
+    x.shadowBlur = 0; x.fillStyle = fill; x.fillText(w, 0, 0); x.restore();
+  };
+  word("NOT", 52, 300, 300, "#ffffff", 0.92);
+  word("AFFECTION..", 52, 520, 205, "#e3262f", 0.8);
+  dtArrow(x, 640, 690, 1468, 672, -0.13, 26);
 };
 
 const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22];
