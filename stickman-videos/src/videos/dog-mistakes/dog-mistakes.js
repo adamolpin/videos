@@ -667,6 +667,7 @@ const voidLean = (x, t, u, d, o = {}) => vd(x, t, u, d, (x) => { if (o.glow) glo
 
 // ── V23 helpers ───────────────────────────────────────────────────────────────────────────────────────────────────
 /** the countdown card: a big number in a gold ring and the habit's name under it */
+let IN_SHORT = false; // set by draw(): the Shorts engine draws with noPills
 const numCard = (x, t, u, d, n, title, o = {}) =>
   vd(x, t, u, d, (x) => {
     const k = ramp(u, 0.05, 0.45, E.out);
@@ -675,7 +676,14 @@ const numCard = (x, t, u, d, n, title, o = {}) =>
       x.save(); x.globalAlpha = k; x.strokeStyle = GOLD; x.lineWidth = 16; x.beginPath(); x.arc(0, 0, 175, 0, Math.PI * 2); x.stroke(); x.restore();
       alpha(x, k, () => text(x, `#${n}`, 0, 62, { size: 180, weight: 800, fill: "#f6efe2", align: "center" }));
     });
-    alpha(x, ramp(u, 0.4, 0.75), () => text(x, title, 960, 790, { size: 64, weight: 800, fill: GOLD, align: "center" }));
+    alpha(x, ramp(u, 0.4, 0.75), () => {
+      if (!IN_SHORT || title.length <= 20) return text(x, title, 960, 790, { size: 64, weight: 800, fill: GOLD, align: "center" });
+      // in a vertical Short the crop is narrow: wrap the title onto two lines
+      const ws = title.split(" "); let best = 1, bd = 1e9;
+      for (let k = 1; k < ws.length; k++) { const dd = Math.abs(ws.slice(0, k).join(" ").length - ws.slice(k).join(" ").length); if (dd < bd) { bd = dd; best = k; } }
+      text(x, ws.slice(0, best).join(" "), 960, 770, { size: 62, weight: 800, fill: GOLD, align: "center" });
+      text(x, ws.slice(best).join(" "), 960, 845, { size: 62, weight: 800, fill: GOLD, align: "center" });
+    });
     if (o.extra) o.extra(x);
   });
 /** the six countdown cards in a row; hi = the highlighted number (6..1), ks pops them in */
@@ -995,6 +1003,7 @@ const shotAt = (t) => {
   return lo;
 };
 export const draw = (x, t, frame, o = {}) => {
+  IN_SHORT = !!o.noPills;
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.fillStyle = "#000";
   x.fillRect(0, 0, W, H);
