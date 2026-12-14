@@ -624,14 +624,14 @@ const V25 = (x) => {
   darkGround(x, 25);
   warmPool(x, 1300, 840, 760);
   x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 905); x.lineTo(1920, 905); x.stroke(); x.restore();
-  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1690, y: 905, s: 0.78, flip: true,
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1770, y: 905, s: 0.78, flip: true,
     pose: { ...STAND, lean: 22, armR: [78, -22], armL: [64, -34] }, face: { eyes: "dot", mouth: "smile" } });
-  x.save(); x.translate(1180, 905); x.rotate(-7 * Math.PI / 180);
-  dog(x, { x: 0, y: 0, s: 1.7, sit: 1, flip: true, eyes: "whale", ear: 0.05, look: -0.45, head: -6, tail: -10, rim: WARM });
+  x.save(); x.translate(1270, 905); x.rotate(-7 * Math.PI / 180);
+  dog(x, { x: 0, y: 0, s: 1.5, sit: 1, flip: true, eyes: "whale", ear: 0.05, look: -0.45, head: -6, tail: -10, rim: WARM });
   x.restore();
   bigWord(x, "STOP DOING", 52, 290, 205, "#ffffff", 0.8);
   bigWord(x, "THIS..", 52, 540, 270, "#e3262f", 0.9);
-  dtArrow(x, 470, 640, 820, 560, -0.3, 26);
+  dtArrow(x, 430, 700, 860, 650, -0.3, 26);
 };
 
 const V26 = (x) => {
