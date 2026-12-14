@@ -1,0 +1,3 @@
+    0.00 s → 428.62 s  projects/dog-unhappy/audio/voiceover.mp3
+✓ /home/user/my-video/stickman-videos/public/videos/dog-unhappy/voice.wav  (428.59 s; last word ends ≈ 428.62 s)
+  next: node tools/transcribe.mjs public/videos/dog-unhappy/voice.wav <slug>
