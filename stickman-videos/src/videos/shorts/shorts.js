@@ -29,6 +29,7 @@ import * as V19 from "../dog-belly/dog-belly.js";
 import * as V20 from "../dog-yawn/dog-yawn.js";
 import * as V21 from "../dog-bathroom/dog-bathroom.js";
 import * as V22 from "../dog-lean/dog-lean.js";
+import * as V23 from "../dog-mistakes/dog-mistakes.js";
 import { T as T1 } from "../dog-leave-house/times.js";
 import { T as T2 } from "../dog-walks/times.js";
 import { T as T3 } from "../dog-talk/times.js";
@@ -57,6 +58,7 @@ import { WORDS as W19 } from "../dog-belly/words.js";
 import { WORDS as W20 } from "../dog-yawn/words.js";
 import { WORDS as W21 } from "../dog-bathroom/words.js";
 import { WORDS as W22 } from "../dog-lean/words.js";
+import { WORDS as W23 } from "../dog-mistakes/words.js";
 
 export const FPS = 24;
 export const WIDTH = 1080;
@@ -86,6 +88,7 @@ const SRC = {
   "dog-yawn": { mod: V20, T: V20.T, WORDS: W20, title: "Why Your Dog Yawns When You're Around" },
   "dog-bathroom": { mod: V21, T: V21.T, WORDS: W21, title: "Why Your Dog Follows You Into The Bathroom" },
   "dog-lean": { mod: V22, T: V22.T, WORDS: W22, title: "Why Your Dog Leans On You" },
+  "dog-mistakes": { mod: V23, T: V23.T, WORDS: W23, title: "6 Mistakes That Make Your Dog Think You Don't Love Them" },
 };
 
 // id · source · part number · voice window [s0, s1) in the source's seconds
@@ -157,6 +160,9 @@ export const SHORTS = [
   { id: "ShortLean1", slug: "dog-lean", n: 1, s0: 0.0, s1: 35.15, tight: true, wEnd: 34.65, hook: "NOT AFFECTION" },
   { id: "ShortLean2", slug: "dog-lean", n: 2, s0: 185.7, s1: 230.4, tight: true, wEnd: 229.9, hook: "PICK ONE" },
   { id: "ShortLean3", slug: "dog-lean", n: 3, s0: 266.2, s1: 300.1, tight: true, wEnd: 299.6, hook: "A TRUST SIGNAL" },
+  { id: "ShortMistakes1", slug: "dog-mistakes", n: 1, s0: 0.0, s1: 37.56, tight: true, wEnd: 37.06, hook: "NEVER DO THIS" },
+  { id: "ShortMistakes2", slug: "dog-mistakes", n: 2, s0: 171.85, s1: 221.0, tight: true, wEnd: 220.5, hook: "SAY HELLO FIRST" },
+  { id: "ShortMistakes3", slug: "dog-mistakes", n: 3, s0: 352.5, s1: 395.34, tight: true, wEnd: 394.84, hook: "THE MOST IMPORTANT" },
 ].map((s) => {
   const gap = s.cut ? s.cut[1] - s.cut[0] : 0;
   const voice = s.s1 - s.s0 - gap + (s.pad || 0);
