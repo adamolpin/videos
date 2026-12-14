@@ -33,6 +33,7 @@ import * as V_dog_yawn from "./videos/dog-yawn/DogYawn";
 import * as V_dog_bathroom from "./videos/dog-bathroom/DogBathroom";
 import * as V_dog_lean from "./videos/dog-lean/DogLean";
 import * as V_dog_mistakes from "./videos/dog-mistakes/DogMistakes";
+import * as V_dog_unhappy from "./videos/dog-unhappy/DogUnhappy";
 // @videos-imports
 
 export const RemotionRoot: React.FC = () => (
@@ -71,6 +72,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="DogBathroom" component={V_dog_bathroom.DogBathroom} durationInFrames={V_dog_bathroom.FRAMES} fps={V_dog_bathroom.FPS} width={V_dog_bathroom.WIDTH} height={V_dog_bathroom.HEIGHT} />
       <Composition id="DogLean" component={V_dog_lean.DogLean} durationInFrames={V_dog_lean.FRAMES} fps={V_dog_lean.FPS} width={V_dog_lean.WIDTH} height={V_dog_lean.HEIGHT} />
       <Composition id="DogMistakes" component={V_dog_mistakes.DogMistakes} durationInFrames={V_dog_mistakes.FRAMES} fps={V_dog_mistakes.FPS} width={V_dog_mistakes.WIDTH} height={V_dog_mistakes.HEIGHT} />
+      <Composition id="DogUnhappy" component={V_dog_unhappy.DogUnhappy} durationInFrames={V_dog_unhappy.FRAMES} fps={V_dog_unhappy.FPS} width={V_dog_unhappy.WIDTH} height={V_dog_unhappy.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>
     <Folder name="Shorts">
