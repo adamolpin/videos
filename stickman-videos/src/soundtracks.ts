@@ -78,6 +78,12 @@ export const ShortMistakes3 = SHORT_SOUNDS.ShortMistakes3;
 export const ShortUnhappy1 = SHORT_SOUNDS.ShortUnhappy1;
 export const ShortUnhappy2 = SHORT_SOUNDS.ShortUnhappy2;
 export const ShortUnhappy3 = SHORT_SOUNDS.ShortUnhappy3;
+export const ShortTrust1 = SHORT_SOUNDS.ShortTrust1;
+export const ShortTrust2 = SHORT_SOUNDS.ShortTrust2;
+export const ShortTrust3 = SHORT_SOUNDS.ShortTrust3;
+export const ShortSigns1 = SHORT_SOUNDS.ShortSigns1;
+export const ShortSigns2 = SHORT_SOUNDS.ShortSigns2;
+export const ShortSigns3 = SHORT_SOUNDS.ShortSigns3;
 export { SOUND as DogFavorite } from "./videos/dog-favorite/DogFavorite";
 export { SOUND as DogFollows } from "./videos/dog-follows/DogFollows";
 export { SOUND as DogLicks } from "./videos/dog-licks/DogLicks";
@@ -99,4 +105,5 @@ export { SOUND as DogLean } from "./videos/dog-lean/DogLean";
 export { SOUND as DogMistakes } from "./videos/dog-mistakes/DogMistakes";
 export { SOUND as DogUnhappy } from "./videos/dog-unhappy/DogUnhappy";
 export { SOUND as DogTrust } from "./videos/dog-trust/DogTrust";
+export { SOUND as DogSigns } from "./videos/dog-signs/DogSigns";
 // @videos-soundtracks

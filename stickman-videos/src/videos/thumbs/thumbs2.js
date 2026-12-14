@@ -7,7 +7,7 @@ import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
 import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, etchedLeanRetriever, ownerLegsAtCounter, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 24;
+export const FRAMES = 26;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -618,7 +618,38 @@ const V24 = (x) => {
   dtArrow(x, 1240, 470, 935, 725, 0.3, 26);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24];
+const V25 = (x) => {
+  // STOP DOING [THIS].. — the solid tan dog sitting, leaning away from a hug, ears back, a worried sideways look at the
+  // small owner leaning in from the right with both arms open; the red arrow from the text to the dog's worried face
+  darkGround(x, 25);
+  warmPool(x, 1300, 840, 760);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 905); x.lineTo(1920, 905); x.stroke(); x.restore();
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1690, y: 905, s: 0.78, flip: true,
+    pose: { ...STAND, lean: 22, armR: [78, -22], armL: [64, -34] }, face: { eyes: "dot", mouth: "smile" } });
+  x.save(); x.translate(1180, 905); x.rotate(-7 * Math.PI / 180);
+  dog(x, { x: 0, y: 0, s: 1.7, sit: 1, flip: true, eyes: "whale", ear: 0.05, look: -0.45, head: -6, tail: -10, rim: WARM });
+  x.restore();
+  bigWord(x, "STOP DOING", 52, 290, 205, "#ffffff", 0.8);
+  bigWord(x, "THIS..", 52, 540, 270, "#e3262f", 0.9);
+  dtArrow(x, 470, 640, 820, 560, -0.3, 26);
+};
+
+const V26 = (x) => {
+  // DON'T [MISS THIS].. — the solid tan dog frozen low, tail tucked, ears flat, looking up warily from the corner of its
+  // eye; the small owner seated at the far right with one hand held out; the red arrow from the text to the dog's eyes
+  darkGround(x, 26);
+  warmPool(x, 1200, 840, 760);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 905); x.lineTo(1920, 905); x.stroke(); x.restore();
+  x.fillStyle = "#5a4330"; x.fillRect(1690, 770, 150, 135);
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1740, y: 880, s: 0.62, flip: true,
+    pose: { ...STAND, bob: 105, legL: [82, 86], legR: [78, 82], armR: [86, 4], armL: [24, 46] }, face: { eyes: "dot", mouth: "smile" } });
+  dog(x, { x: 1150, y: 905, s: 1.75, bow: 0.75, flip: false, eyes: "whale", ear: 0, look: 0.35, head: -10, tail: -18, rim: WARM });
+  bigWord(x, "DON'T", 52, 290, 250, "#ffffff", 0.84);
+  bigWord(x, "MISS THIS..", 52, 540, 200, "#e3262f", 0.8);
+  dtArrow(x, 560, 640, 1020, 640, -0.3, 26);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
