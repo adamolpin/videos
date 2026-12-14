@@ -7,7 +7,7 @@ import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
 import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, etchedLeanRetriever, ownerLegsAtCounter, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 22;
+export const FRAMES = 24;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -567,7 +567,58 @@ const V22 = (x) => {
   dtArrow(x, 640, 690, 1468, 672, -0.13, 26);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22];
+
+/** the big stacked thumbnail word: heavy, black-stroked, a soft shadow (as V22) */
+const bigWord = (x, w, X, Y, size, fill, sx) => {
+  x.save(); x.font = `800 ${size}px "Open Sans"`; x.textBaseline = "alphabetic"; x.translate(X, Y); x.scale(sx, 1);
+  x.lineJoin = "round"; x.shadowColor = "rgba(0,0,0,0.85)"; x.shadowBlur = 24;
+  x.strokeStyle = "#000"; x.lineWidth = size * 0.09; x.strokeText(w, 0, 0);
+  x.shadowBlur = 0; x.fillStyle = fill; x.fillText(w, 0, 0); x.restore();
+};
+/** a faint floor line and a warm pool of light where the dog lies */
+const warmPool = (x, cx, cy, r) => {
+  const g = x.createRadialGradient(cx, cy, 40, cx, cy, r);
+  g.addColorStop(0, "rgba(255,214,150,0.20)"); g.addColorStop(1, "rgba(255,214,150,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 1920, 1080);
+};
+
+const V23 = (x) => {
+  // NEVER DO [THIS].. — the solid tan dog lying chin on paws, sad and worried with a small tear, on the right; the owner
+  // small behind, half turned away, looking at a phone; the red arrow from the text to the dog's sad face
+  darkGround(x, 23);
+  warmPool(x, 1180, 840, 760);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 905); x.lineTo(1920, 905); x.stroke(); x.restore();
+  // the owner, small, back right, turned away toward a glowing phone
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1660, y: 905, s: 0.72, flip: false,
+    pose: { ...STAND, armR: [70, 95], armL: [20, 10] }, face: { eyes: "dot", mouth: "smile", look: 0.3 } });
+  x.save(); x.shadowColor = "rgba(150,200,255,0.9)"; x.shadowBlur = 30; x.fillStyle = "#cfe6ff"; x.fillRect(1752, 478, 30, 52); x.restore();
+  dog(x, { x: 1130, y: 905, s: 1.75, lie: 1, chin: 1, flip: true, eyes: "sad", ear: 0.15, look: 0.2, tail: -6, rim: WARM });
+  bigWord(x, "NEVER DO", 52, 290, 250, "#ffffff", 0.84);
+  bigWord(x, "THIS..", 52, 540, 270, "#e3262f", 0.9);
+  dtArrow(x, 470, 620, 760, 730, -0.3, 26);
+};
+
+const V24 = (x) => {
+  // SECRETLY [UNHAPPY].. — the solid tan dog lying in its spot, head on its paws, eyes open and turned a little down and
+  // away, subdued; the owner small at lower left, looking at the dog, unsure; the red arrow to the dog's eyes
+  darkGround(x, 24);
+  warmPool(x, 1240, 820, 760);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(0, 905); x.lineTo(1920, 905); x.stroke(); x.restore();
+  // the dog bed
+  x.save(); x.translate(1280, 895); x.scale(1.6, 1.6);
+  x.fillStyle = "rgba(0,0,0,0.25)"; x.beginPath(); x.ellipse(0, 30, 230, 60, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#8a6440"; x.beginPath(); x.ellipse(0, 0, 230, 80, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#c9a77e"; x.beginPath(); x.ellipse(0, -6, 180, 52, 0, 0, Math.PI * 2); x.fill();
+  x.restore();
+  dog(x, { x: 1330, y: 878, s: 1.75, lie: 1, chin: 1, flip: true, eyes: "dot", ear: 0.15, look: -0.35, head: 6, tail: -4, rim: WARM });
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 330, y: 905, s: 0.55, flip: false,
+    pose: { ...STAND, armR: [20, 10], armL: [-10, 30] }, face: { eyes: "dot", mouth: "smile", look: 0.5 } });
+  bigWord(x, "SECRETLY", 52, 280, 235, "#ffffff", 0.8);
+  bigWord(x, "UNHAPPY..", 52, 500, 235, "#e3262f", 0.8);
+  dtArrow(x, 1240, 470, 935, 725, 0.3, 26);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
