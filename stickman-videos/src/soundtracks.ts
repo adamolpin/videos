@@ -98,4 +98,5 @@ export { SOUND as DogBathroom } from "./videos/dog-bathroom/DogBathroom";
 export { SOUND as DogLean } from "./videos/dog-lean/DogLean";
 export { SOUND as DogMistakes } from "./videos/dog-mistakes/DogMistakes";
 export { SOUND as DogUnhappy } from "./videos/dog-unhappy/DogUnhappy";
+export { SOUND as DogTrust } from "./videos/dog-trust/DogTrust";
 // @videos-soundtracks

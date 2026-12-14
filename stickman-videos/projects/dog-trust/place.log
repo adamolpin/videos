@@ -1,0 +1,3 @@
+    0.00 s → 448.91 s  projects/dog-trust/audio/voiceover.mp3
+✓ /home/user/my-video/stickman-videos/public/videos/dog-trust/voice.wav  (448.88 s; last word ends ≈ 448.91 s)
+  next: node tools/transcribe.mjs public/videos/dog-trust/voice.wav <slug>
