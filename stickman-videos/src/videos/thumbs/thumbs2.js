@@ -643,10 +643,10 @@ const V26 = (x) => {
   x.fillStyle = "#5a4330"; x.fillRect(1690, 770, 150, 135);
   figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1740, y: 880, s: 0.62, flip: true,
     pose: { ...STAND, bob: 105, legL: [82, 86], legR: [78, 82], armR: [86, 4], armL: [24, 46] }, face: { eyes: "dot", mouth: "smile" } });
-  dog(x, { x: 1150, y: 905, s: 1.75, bow: 0.75, flip: false, eyes: "whale", ear: 0, look: 0.35, head: -10, tail: -18, rim: WARM });
+  dog(x, { x: 1060, y: 905, s: 1.3, bow: 0.5, flip: false, eyes: "whale", ear: 0, look: 0.35, head: -10, tail: -18, rim: WARM });
   bigWord(x, "DON'T", 52, 290, 250, "#ffffff", 0.84);
   bigWord(x, "MISS THIS..", 52, 540, 200, "#e3262f", 0.8);
-  dtArrow(x, 560, 640, 1020, 640, -0.3, 26);
+  dtArrow(x, 960, 420, 1250, 545, -0.45, 26);
 };
 
 const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26];
