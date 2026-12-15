@@ -189,7 +189,7 @@ export const SHORTS = [
   { id: "ShortSigns2", slug: "dog-signs", n: 2, s0: 288.96, s1: 336.7, tight: true, wEnd: 336.2, hook: "CAN'T RELAX" },
   { id: "ShortSigns3", slug: "dog-signs", n: 3, s0: 336.69, s1: 384.72, tight: true, wEnd: 384.22, hook: "THE MOST IMPORTANT" },
   { id: "ShortSigns4", slug: "dog-signs", n: 4, s0: 251.1, s1: 289.18, tight: true, wEnd: 288.68, hook: "NEVER PUNISH A GROWL" },
-  { id: "ShortSpots1", slug: "dog-sleep-spots", n: 1, s0: 41.3, s1: 84.8, tight: true, wEnd: 84.3, hook: "NOT REJECTION" },
+  { id: "ShortSpots1", slug: "dog-sleep-spots", n: 1, s0: 41.3, s1: 84.8, tight: true, wEnd: 84.15, hook: "NOT REJECTION" },
   { id: "ShortSpots2", slug: "dog-sleep-spots", n: 2, s0: 123.3, s1: 165.95, tight: true, wEnd: 165.45, hook: "A QUIET COMPLIMENT" },
   { id: "ShortSpots3", slug: "dog-sleep-spots", n: 3, s0: 207.0, s1: 249.25, pad: 0.2, tight: true, wEnd: 248.9, hook: "YOUR SCENT" },
   { id: "ShortSpots4", slug: "dog-sleep-spots", n: 4, s0: 294.8, s1: 337.8, tight: true, wEnd: 337.3, hook: "THE MOST IMPORTANT" },
@@ -409,7 +409,8 @@ export const makeDraw = (sh) => (x, t, frame) => {
   }
   let st = toSrc(sh, t);
   // never show the next shot: hold the last spoken shot's final frame if the window runs past a shot cut
-  if (sh.tight) { const iL = shotAt(T, sh.wEnd); if (iL + 1 < T.length) st = Math.min(st, T[iL + 1] - 1 / FPS); }
+  // (the shot of the last word that starts before wEnd, so a next-section shot that leads its words can't flash in)
+  if (sh.tight) { let lw = sh.s0; for (const [, wt] of SRC[sh.slug].WORDS) if (wt >= sh.s0 && wt < sh.wEnd) lw = wt; const iL = shotAt(T, lw); if (iL + 1 < T.length) st = Math.min(st, T[iL + 1] - 1 / FPS); }
   const i = shotAt(T, st);
   const after = sh.cut && st >= sh.cut[1];
   const a = Math.max(T[i], after ? sh.cut[1] : sh.s0), b = Math.min(i + 1 < T.length ? T[i + 1] : 1e9, sh.cut && !after ? sh.cut[0] : sh.s1);
