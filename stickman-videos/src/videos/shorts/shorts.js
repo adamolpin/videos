@@ -178,7 +178,7 @@ export const SHORTS = [
   { id: "ShortUnhappy1", slug: "dog-unhappy", n: 1, s0: 0.0, s1: 42.3, tight: true, wEnd: 41.8, hook: "QUIET ISN'T HAPPY" },
   { id: "ShortUnhappy2", slug: "dog-unhappy", n: 2, s0: 227.77, s1: 266.6, tight: true, wEnd: 266.1, hook: "NOT INDEPENDENCE" },
   { id: "ShortUnhappy3", slug: "dog-unhappy", n: 3, s0: 323.32, s1: 363.56, tight: true, wEnd: 363.06, hook: "DON'T IGNORE THIS" },
-  { id: "ShortTrust1", slug: "dog-trust", n: 1, s0: 244.62, s1: 292.2, tight: true, wEnd: 291.7, hook: "THE GUILTY LOOK" },
+  { id: "ShortTrust1", slug: "dog-trust", n: 1, s0: 244.62, s1: 292.2, cut: [254.3, 255.45], tight: true, wEnd: 291.7, hook: "THE GUILTY LOOK" },
   { id: "ShortTrust2", slug: "dog-trust", n: 2, s0: 294.74, s1: 349.22, tight: true, wEnd: 348.72, hook: "STOP HUGGING HIM" },
   { id: "ShortTrust3", slug: "dog-trust", n: 3, s0: 351.8, s1: 397.4, tight: true, wEnd: 396.9, hook: "THE MOST IMPORTANT" },
   { id: "ShortTrust4", slug: "dog-trust", n: 4, s0: 51.3, s1: 98.58, tight: true, wEnd: 98.08, hook: "THE FAKE THROW" },
