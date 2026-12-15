@@ -2,12 +2,12 @@
 // filling ~40–60 % of the frame; a red arrow or circle on the key detail; 3–6 words with one keyword in a red box;
 // the bottom-right corner (YouTube's timestamp) kept clear. Human figures are faceless.
 // Frames: 0 = V1 leave · 1 = V2 walks · 2 = V3 talk · 3 = V4 bed · 4 = V5 favorite. Drawn at 1920×1080.
-import { C, STAND, circle, figure, glow, rect } from "../../stickman/kit.js";
-import { dog, WARM, OUTFIT } from "../dog-leave-house/dog.js";
+import { C, STAND, circle, figure, glow, rect, at, line, ellipse, alpha } from "../../stickman/kit.js";
+import { dog, WARM, OUTFIT, DOG, dogHead } from "../dog-leave-house/dog.js";
 import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, etchedLeanRetriever, ownerLegsAtCounter, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 26;
+export const FRAMES = 27;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -649,7 +649,43 @@ const V26 = (x) => {
   dtArrow(x, 960, 420, 1250, 545, -0.45, 26);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26];
+/** the curled-up ball (nose to tail, legs folded in, eyes closed); flip = head left */
+const ballBody27 = (x, m) => {
+  const col = (c) => m.mono ?? c, g = m.grow ?? 0;
+  const B = col(DOG.body), D = col(DOG.dark), L = col(DOG.light);
+  ellipse(x, -50, -64, 112 + g, 64 + g, B);
+  ellipse(x, 50, -52, 104 + g, 52 + g, B);
+  if (!m.mono) alpha(x, 0.85, () => ellipse(x, -40, -100, 80, 16, L));
+  line(x, 0, -12, 110, -10, 26 + g, D);
+  x.save(); x.strokeStyle = D; x.lineCap = "round"; x.lineWidth = 24 + g; x.beginPath(); x.moveTo(-150, -56); x.quadraticCurveTo(-176, -4, -80, -2); x.quadraticCurveTo(20, 2, 96, -16); x.stroke(); x.restore();
+  at(x, 118, -58, 52, 0.62, 0.62, () => dogHead(x, { ear: 0.1, eyes: "closed", mouth: "closed" }, m, B, D, L, g));
+};
+const ballDog27 = (x, cx, cy, s) => at(x, cx, cy, 0, -s, s, () => {
+  x.save(); x.translate(5, -5); ballBody27(x, { mono: WARM.color, grow: 5 }); x.restore();
+  ballBody27(x, {});
+});
+
+const V27 = (x) => {
+  // NOT [REJECTION].. — the solid tan dog asleep, curled in a cozy ball on a dark bed, eyes closed, "z z" above; the small
+  // owner standing at the left edge of the right half, hand on chin, looking at the dog; the red arrow from the text to the dog
+  darkGround(x, 27);
+  warmPool(x, 1430, 800, 700);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 880); x.lineTo(1920, 880); x.stroke(); x.restore();
+  x.save(); x.translate(1450, 860); x.scale(1.45, 1.45);
+  x.fillStyle = "rgba(0,0,0,0.3)"; x.beginPath(); x.ellipse(0, 26, 240, 56, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#3b2c22"; x.beginPath(); x.ellipse(0, 0, 230, 72, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#5a4330"; x.beginPath(); x.ellipse(0, -6, 182, 48, 0, 0, Math.PI * 2); x.fill();
+  x.restore();
+  ballDog27(x, 1470, 862, 1.75);
+  x.save(); x.font = '800 70px "Open Sans"'; x.fillStyle = "rgba(246,239,226,0.9)"; x.fillText("z", 1640, 520); x.font = '800 96px "Open Sans"'; x.fillText("z", 1700, 430); x.restore();
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1040, y: 880, s: 0.6, flip: false,
+    pose: { ...STAND, armR: [-92.6, 193.5], armL: [8, -6] }, face: { eyes: "dot", mouth: "smile", look: 0.5 } });
+  bigWord(x, "NOT", 52, 330, 300, "#ffffff", 0.9);
+  bigWord(x, "REJECTION..", 52, 560, 178, "#e3262f", 0.68);
+  dtArrow(x, 690, 250, 1270, 680, -0.35, 26);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
