@@ -1,6 +1,6 @@
 {
  "slug": "dog-trust",
- "source": "/home/user/my-video/stickman-videos/public/videos/dog-trust/voice.wav",
+ "source": "/home/user/my-video/stickman-videos/public/videos/dog-trust/voice.wav | 251.84-255.06 replaced by fix-line-guilty-1.25x.mp3 (Head..down.) at 251.03",
  "duration": 448.877,
  "words": [
   {
@@ -5185,38 +5185,43 @@
   },
   {
    "w": "Head",
-   "t": 251.95,
-   "end": 252.08,
-   "asr": 251.9,
-   "p": 0.99
+   "t": 252.15,
+   "end": 252.31,
+   "asr": 252.15,
+   "p": 1,
+   "fix": "v25-fix-line-guilty spliced"
   },
   {
    "w": "low,",
-   "t": 252.08,
-   "end": 252.36,
-   "asr": 252.08,
-   "p": 1
+   "t": 252.31,
+   "end": 252.51,
+   "asr": 252.31,
+   "p": 1,
+   "fix": "v25-fix-line-guilty spliced"
   },
   {
-   "w": "me",
-   "t": 252.79,
-   "end": 252.94,
-   "asr": 252.8,
-   "p": 0.48
+   "w": "ears",
+   "t": 252.69,
+   "end": 253.19,
+   "asr": 252.69,
+   "p": 1,
+   "fix": "v25-fix-line-guilty spliced"
   },
   {
-   "w": "is",
-   "t": 252.94,
-   "end": 254.36,
-   "asr": 252.94,
-   "p": 0.32
+   "w": "eyes",
+   "t": 253.39,
+   "end": 253.61,
+   "asr": 253.39,
+   "p": 1,
+   "fix": "v25-fix-line-guilty spliced"
   },
   {
    "w": "down.",
-   "t": 254.36,
-   "end": 254.74,
-   "asr": 254.36,
-   "p": 0.88
+   "t": 253.61,
+   "end": 253.89,
+   "asr": 253.61,
+   "p": 1,
+   "fix": "v25-fix-line-guilty spliced"
   },
   {
    "w": "But",
