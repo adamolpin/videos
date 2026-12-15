@@ -7,7 +7,7 @@ import { dog, WARM, OUTFIT, DOG, dogHead } from "../dog-leave-house/dog.js";
 import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, etchedLeanRetriever, ownerLegsAtCounter, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 27;
+export const FRAMES = 28;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -685,7 +685,21 @@ const V27 = (x) => {
   dtArrow(x, 690, 250, 1270, 680, -0.35, 26);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27];
+const V28 = (x) => {
+  // THEY CHOSE [YOU].. — the solid tan dog sitting, looking up at the small owner with soft happy eyes and an open-mouth
+  // smile; the owner standing at the right, looking down at the dog with a small wave; the red arrow from the text to the dog's eyes
+  darkGround(x, 28);
+  warmPool(x, 1400, 820, 720);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 905); x.lineTo(1920, 905); x.stroke(); x.restore();
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1650, y: 905, s: 0.86, flip: true,
+    pose: { ...STAND, lean: 6, armR: [38, 24], armL: [10, 8] }, face: { eyes: "dot", mouth: "smile", look: 0.6 } });
+  dog(x, { x: 1160, y: 905, s: 1.25, sit: 1, flip: false, eyes: "happy", mouth: "pant", ear: 0.35, look: -0.8, head: -20, tail: 40, rim: WARM });
+  bigWord(x, "THEY CHOSE", 52, 300, 215, "#ffffff", 0.8);
+  bigWord(x, "YOU..", 52, 560, 300, "#e3262f", 0.95);
+  dtArrow(x, 760, 470, 1150, 540, -0.35, 26);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
