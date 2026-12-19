@@ -7,7 +7,7 @@ import { dog, WARM, OUTFIT, DOG, dogHead } from "../dog-leave-house/dog.js";
 import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, etchedLeanRetriever, ownerLegsAtCounter, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 28;
+export const FRAMES = 29;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -699,7 +699,22 @@ const V28 = (x) => {
   dtArrow(x, 760, 470, 1150, 540, -0.35, 26);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28];
+const V29 = (x) => {
+  // JEALOUS / [OF THEM].. — the small owner kneeling, reaching to pet a plain grey rival dog; the solid tan dog has pushed its
+  // head in between them, looking up at the owner with a side-eye (whites showing), ears up; no teeth; the red arrow to the tan dog's face
+  darkGround(x, 29);
+  warmPool(x, 1380, 820, 720);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 880); x.lineTo(1920, 880); x.stroke(); x.restore();
+  dog(x, { x: 1700, y: 880, s: 0.95, flip: true, eyes: "dot", ear: 0.6, look: 0.1, tail: 30, color: "#9aa0a8", dark: "#6b7078", light: "#d3d7dc" });
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1150, y: 880, s: 0.86, flip: false,
+    pose: { ...STAND, bob: 140, lean: 10, legL: [85, -90], legR: [5, -85], armR: [70, -6], armL: [52, 6] }, face: { eyes: "dot", mouth: "smile", look: 0.3 } });
+  dog(x, { x: 1450, y: 880, s: 1.05, flip: true, eyes: "whale", ear: 0.9, look: 0.55, head: 6, tail: 10, rim: WARM });
+  bigWord(x, "JEALOUS", 52, 330, 290, "#ffffff", 0.84);
+  bigWord(x, "OF THEM..", 52, 580, 250, "#e3262f", 0.84);
+  dtArrow(x, 760, 690, 1250, 650, 0.3, 26);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
