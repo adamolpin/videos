@@ -94,6 +94,10 @@ export const ShortPerson1 = SHORT_SOUNDS.ShortPerson1;
 export const ShortPerson2 = SHORT_SOUNDS.ShortPerson2;
 export const ShortPerson3 = SHORT_SOUNDS.ShortPerson3;
 export const ShortPerson4 = SHORT_SOUNDS.ShortPerson4;
+export const ShortJealous1 = SHORT_SOUNDS.ShortJealous1;
+export const ShortJealous2 = SHORT_SOUNDS.ShortJealous2;
+export const ShortJealous3 = SHORT_SOUNDS.ShortJealous3;
+export const ShortJealous4 = SHORT_SOUNDS.ShortJealous4;
 export { SOUND as DogFavorite } from "./videos/dog-favorite/DogFavorite";
 export { SOUND as DogFollows } from "./videos/dog-follows/DogFollows";
 export { SOUND as DogLicks } from "./videos/dog-licks/DogLicks";
@@ -118,4 +122,5 @@ export { SOUND as DogTrust } from "./videos/dog-trust/DogTrust";
 export { SOUND as DogSigns } from "./videos/dog-signs/DogSigns";
 export { SOUND as DogSleepSpots } from "./videos/dog-sleep-spots/DogSleepSpots";
 export { SOUND as DogYourPerson } from "./videos/dog-your-person/DogYourPerson";
+export { SOUND as DogJealous } from "./videos/dog-jealous/DogJealous";
 // @videos-soundtracks
