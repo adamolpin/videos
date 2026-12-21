@@ -417,7 +417,7 @@ export const makeDraw = (sh) => (x, t, frame) => {
   let st = toSrc(sh, t);
   // never show the next shot: hold the last spoken shot's final frame if the window runs past a shot cut
   // (the shot of the last word that starts before wEnd, so a next-section shot that leads its words can't flash in)
-  if (sh.tight) { let lw = sh.s0; for (const [, wt] of SRC[sh.slug].WORDS) if (wt >= sh.s0 && wt < sh.wEnd) lw = wt; const iL = shotAt(T, lw); if (iL + 1 < T.length) st = Math.min(st, T[iL + 1] - 1 / FPS); }
+  if (sh.tight) { let lw = sh.s0; SRC[sh.slug].WORDS.forEach(([, wt], j) => { if (wt >= sh.s0 && wt < sh.wEnd && FIX[`${sh.slug}:${j}`] !== "") lw = wt; }); const iL = shotAt(T, lw); if (iL + 1 < T.length) st = Math.min(st, T[iL + 1] - 1 / FPS); }
   const i = shotAt(T, st);
   const after = sh.cut && st >= sh.cut[1];
   const a = Math.max(T[i], after ? sh.cut[1] : sh.s0), b = Math.min(i + 1 < T.length ? T[i + 1] : 1e9, sh.cut && !after ? sh.cut[0] : sh.s1);
