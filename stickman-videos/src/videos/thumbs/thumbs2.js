@@ -705,13 +705,13 @@ const V29 = (x) => {
   darkGround(x, 29);
   warmPool(x, 1380, 820, 720);
   x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 880); x.lineTo(1920, 880); x.stroke(); x.restore();
-  dog(x, { x: 1700, y: 880, s: 0.95, flip: true, eyes: "dot", ear: 0.6, look: 0.1, tail: 30, color: "#9aa0a8", dark: "#6b7078", light: "#d3d7dc" });
-  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1150, y: 880, s: 0.86, flip: false,
-    pose: { ...STAND, bob: 140, lean: 10, legL: [85, -90], legR: [5, -85], armR: [70, -6], armL: [52, 6] }, face: { eyes: "dot", mouth: "smile", look: 0.3 } });
-  dog(x, { x: 1450, y: 880, s: 1.05, flip: true, eyes: "whale", ear: 0.9, look: 0.55, head: 6, tail: 10, rim: WARM });
+  dog(x, { x: 1800, y: 880, s: 0.8, flip: true, eyes: "dot", ear: 0.6, look: 0.1, tail: 30, color: "#9aa0a8", dark: "#6b7078", light: "#d3d7dc" });
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1190, y: 880, s: 0.86, flip: false,
+    pose: { ...STAND, bob: 140, lean: 10, legL: [85, -90], legR: [5, -85], armR: [62, -14], armL: [52, 6] }, face: { eyes: "dot", mouth: "smile", look: 0.3 } });
+  dog(x, { x: 1560, y: 880, s: 0.78, flip: true, eyes: "whale", ear: 0.9, look: 0.65, head: 6, tail: 10, rim: WARM });
   bigWord(x, "JEALOUS", 52, 330, 290, "#ffffff", 0.84);
   bigWord(x, "OF THEM..", 52, 580, 250, "#e3262f", 0.84);
-  dtArrow(x, 760, 690, 1250, 650, 0.3, 26);
+  dtArrow(x, 1190, 250, 1410, 580, -0.35, 26);
 };
 
 const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29];
