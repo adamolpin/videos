@@ -1,8 +1,8 @@
-# Video 30 sources: "7 Things Your Dog's Tail Is Telling You (Don't Ignore #1)"
+# Video 30 sources: "Why a Wagging Tail Doesn't Mean Your Dog Is Happy" (working title)
 
-POD-16 idea #8. Format: V25–V29 countdown. Models in the topic scan: Jaw-Dropping Facts, "Dogs' Body Language Explained" (https://www.youtube.com/watch?v=vqP453qscMg), and Tom Davis (https://www.youtube.com/watch?v=jnOlnhBawOU). Only the topic was taken from them. The script is written from scratch.
+POD-16 idea #8. Format: revised Dec 22 per Adam's audit. No countdown: a cold-open loop (the side switch), then sections each opening on a standalone hook, a mid-video quiz, and a twist line before the dog-to-dog study. Models in the topic scan: Jaw-Dropping Facts, "Dogs' Body Language Explained" (https://www.youtube.com/watch?v=vqP453qscMg), and Tom Davis (https://www.youtube.com/watch?v=jnOlnhBawOU). Only the topic was taken from them. The script is written from scratch.
 
-Script: vo-text.txt, 1,197 words. At V29's measured 1.25× pace (1,216 words in 387 s) that's about 6:20.
+Script: vo-text.txt, 990 words (cut from 1,197: the countdown intro, the recap, and the repeated "learn your normal"/"happy wag" lines). At V29's measured pace (1,216 words in 387 s) that's about 5:15. The facts, the studies and their wording are unchanged. Row numbers below refer to the old countdown items.
 
 ## Verification standard
 Every study and number was checked against the original paper on Europe PMC (www.ebi.ac.uk), the same way as projects/research/POD-16-study-checks.md.

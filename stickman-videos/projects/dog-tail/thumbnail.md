@@ -1,23 +1,26 @@
-# Video 30 thumbnail: 7 Things Your Dog's Tail Is Telling You (Don't Ignore #1)
+# Video 30 thumbnail (revised Dec 22 for Adam's audit rules)
 
-## Working title options (Pod to pick)
-1. **7 Things Your Dog's Tail Is Telling You (Don't Ignore #1)** (recommended: countdown + end-retention tease)
-2. Your Dog's Wag Doesn't Mean What You Think
-3. 7 Tail Signals Most Dog Owners Misread
+The rut is gone: no "7 … (Don't Ignore #1)" title, and no copy of the V25–V29 layout (dog on the right, stacked text on the left). The thumbnail has to read at Suggested-feed size (about 168×94 px), so it gets one clear visual idea and at most 3 words.
 
-## Thumbnail text options (white line / red line, ending in "..")
-1. **Pick:** NOT ALWAYS / **HAPPY**..
-2. READ THE / **TAIL**..
-3. YOU'RE / **MISREADING IT**..
+## Title options (Pod to pick)
+1. **Why a Wagging Tail Doesn't Mean Your Dog Is Happy** (recommended: names the myth, curiosity without a countdown)
+2. What Your Dog's Tail Is Really Saying
+3. Never Ignore This Kind of Tail Wag
 
-(Red is bolded here. Each is 2–3 words, stacked and huge, and ends in "..". Each is different from V25 "STOP DOING THIS..", V26 "DON'T MISS THIS..", V28 "THEY CHOSE YOU.." and V29 "JEALOUS OF THEM..".)
+## Concept A (recommended): "Same wag, two dogs"
+- **Background:** solid black, split down the middle by a thin grey line.
+- **Left:** the friendly flat tan dog with a loose, low, wide wag shown by soft motion arcs. Soft eyes, wiggly curve to the body. A small green check above it.
+- **Right:** the same tan dog standing tall and stiff, with its tail high and short, tight motion ticks. Eyes looking straight ahead, mouth closed, no teeth, not scary. A small red X above it.
+- **Owner:** small, in the middle, with the blue hoodie, white eyes and smile, reaching a hand toward the right dog. A bold red curved arrow points at that hand.
+- **Text, top, across both halves:** "SAME WAG?" in white, with "NOT HAPPY.." in red underneath on the right half only. Huge and heavy.
+- **Why it works small:** two silhouettes that look alike but read differently are a spot-the-difference puzzle, and the reaching hand gives the tension.
+- Bottom-right corner kept clear.
 
-Standing style rules (Adam, Dec 10, 2026): the friendly solid flat-color tan dog, never scary; one owner only, with a black head, white eyes, a white smile and a blue hoodie, in a natural pose; a black background; huge heavy stacked all-caps text in white with one red line, ending in ".."; a bold red curved arrow; the bottom-right corner clear.
+## Concept B: "The tail close-up"
+- Black background. One huge tan dog tail fills the left two-thirds, curving up from the bottom edge, mid-swing with bold motion arcs.
+- A red double-headed curved arrow under it, with "L" and "R" ends.
+- The dog's head peeks in at the right edge, glancing back at its own tail. The owner is small beside it.
+- **Text:** "WHICH SIDE?.." white over red.
+- Teases the direction study. It's more curious, but less readable at small size than A.
 
-## Art
-- **Background:** solid black.
-- **Left half:** "NOT ALWAYS" in white over "HAPPY.." in red. Heavy sans-serif, filling most of the left half.
-- **Right half:** the tan dog standing side-on with its tail up mid-wag, shown with motion lines. Its face is unsure rather than happy: ears slightly back, eyes looking sideways, mouth closed. No teeth, not scary.
-- **Owner:** small, standing beside the dog, reaching a hand out, with a slightly puzzled pose.
-- **Arrow:** a bold red curved arrow from the text to the wagging tail.
-- Keep the bottom-right corner clear.
+Standing style rules kept (Adam, Dec 10, 2026): the friendly solid flat-color tan dog, never scary; one owner only, with a black head, white eyes, a white smile and a blue hoodie, in a natural pose; a black background; huge heavy all-caps text in white with red, ending in ".."; a bold red curved arrow; the bottom-right corner clear.
