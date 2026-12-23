@@ -123,4 +123,5 @@ export { SOUND as DogSigns } from "./videos/dog-signs/DogSigns";
 export { SOUND as DogSleepSpots } from "./videos/dog-sleep-spots/DogSleepSpots";
 export { SOUND as DogYourPerson } from "./videos/dog-your-person/DogYourPerson";
 export { SOUND as DogJealous } from "./videos/dog-jealous/DogJealous";
+export { SOUND as DogTail } from "./videos/dog-tail/DogTail";
 // @videos-soundtracks
