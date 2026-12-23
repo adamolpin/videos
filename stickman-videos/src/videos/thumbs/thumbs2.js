@@ -7,7 +7,7 @@ import { dog, WARM, OUTFIT, DOG, dogHead } from "../dog-leave-house/dog.js";
 import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, etchedLeanRetriever, ownerLegsAtCounter, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 29;
+export const FRAMES = 30;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -714,7 +714,34 @@ const V29 = (x) => {
   dtArrow(x, 1190, 250, 1410, 580, -0.35, 26);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29];
+const V30 = (x) => {
+  // SAME WAG? / NOT HAPPY.. — split screen on black: left, the loose happy tan dog with a wide low wag and a green tick;
+  // right, the same tan dog standing stiff, tail high, eyes wide, mouth shut, with a red cross; the small owner in the
+  // middle reaching toward the stiff dog; the red curved arrow at the hand. Bottom-right corner left clear.
+  darkGround(x, 30);
+  warmPool(x, 470, 840, 560);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.25)"; x.lineWidth = 4; x.setLineDash([18, 16]); x.beginPath(); x.moveTo(960, 560); x.lineTo(960, 920); x.stroke(); x.restore();
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(60, 900); x.lineTo(1700, 900); x.stroke(); x.restore();
+  // wag marks: wide, soft arcs on the left; short tight ticks on the right
+  const marks = (cx, cy, r, a0, a1, col, n, lw) => { x.save(); x.strokeStyle = col; x.lineWidth = lw; x.lineCap = "round";
+    for (let k = 0; k < n; k++) { x.beginPath(); x.arc(cx, cy, r + k * 26, a0, a1); x.stroke(); } x.restore(); };
+  dog(x, { x: 470, y: 900, s: 0.82, flip: false, eyes: "happy", mouth: "pant", ear: 0.3, look: 0, tail: 18, rim: WARM });
+  marks(300, 770, 50, Math.PI * 0.95, Math.PI * 1.35, "rgba(255,255,255,0.8)", 3, 9);
+  dog(x, { x: 1500, y: 900, s: 0.82, flip: true, eyes: "wide", mouth: "closed", ear: 1, head: -4, look: 0, tail: 78, rim: WARM });
+  marks(1660, 700, 30, -Math.PI * 0.42, -Math.PI * 0.08, "#e3262f", 3, 9);
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1080, y: 900, s: 0.55, flip: false,
+    pose: { ...STAND, lean: 8, armR: [70, 2], armL: [40, 20] }, face: { eyes: "dot", mouth: "smile", look: 0.5 } });
+  // tick and cross
+  const tick = (cx, cy) => { const go = (c, w) => { x.save(); x.strokeStyle = c; x.lineWidth = w; x.lineCap = "round"; x.lineJoin = "round"; x.beginPath(); x.moveTo(cx - 60, cy); x.lineTo(cx - 15, cy + 48); x.lineTo(cx + 70, cy - 58); x.stroke(); x.restore(); }; go("#000", 44); go("#2fc46b", 26); };
+  const cross = (cx, cy) => { const go = (c, w) => { x.save(); x.strokeStyle = c; x.lineWidth = w; x.lineCap = "round"; x.beginPath(); x.moveTo(cx - 55, cy - 55); x.lineTo(cx + 55, cy + 55); x.moveTo(cx + 55, cy - 55); x.lineTo(cx - 55, cy + 55); x.stroke(); x.restore(); }; go("#000", 44); go("#e3262f", 26); };
+  tick(560, 560); cross(1560, 560);
+  bigWord(x, "SAME WAG?", 70, 230, 210, "#ffffff", 0.86);
+  x.save(); x.font = `800 200px "Open Sans"`; const nw = x.measureText("NOT HAPPY..").width * 0.84; x.restore();
+  bigWord(x, "NOT HAPPY..", 1860 - nw, 440, 200, "#e3262f", 0.84);
+  dtArrow(x, 1330, 1000, 1245, 735, 0.3, 24);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, V30];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
