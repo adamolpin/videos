@@ -1,0 +1,231 @@
+# VO line | image prompt | sticker   (locations: HALL, STREET, LIVING, KITCHEN, BEDROOM, LAB, SCANNER, PORCH, PARK)
+## HOOK (animated opening, shots 1-5, ~14 s)
+It's 6:40 on a dark, rainy Thursday evening. | STREET: wide establishing shot of a suburban street at blue-hour dusk, steady rain, wet asphalt reflecting warm porch lights, quiet and cinematic | 6:40
+Up and down the street, the houses are quiet. | STREET: slow pan along a row of houses with warm-lit windows, rain streaks in streetlamp glow, calm hush | 
+Every pet on the block has settled in for the night. | Three lit windows in a row, each showing a pet curled asleep on a sofa or radiator, cozy amber interior light, sleepy mood | 
+Except one dog. | HALL: dim hallway, the tan dog sitting upright facing the front door, cool rain-light through frosted glass, a single warm lamp behind, quiet anticipation | EXCEPT ONE
+She's sitting in the hallway, nose to the gap under the front door. | HALL: low close-up of the tan dog's nose at the thin gap under the door, a sliver of cold blue light, intimate and still | 
+She's been there for twenty minutes. | HALL: same dog from behind, wall clock softly visible, lamp light pooling on wood floor, patient stillness | 
+## (hook continues)
+Nobody taught her to do this. Nobody asked her to. | HALL: medium shot, dog's ears lifted toward the door, empty coat hooks above, soft lamp glow, gentle loneliness | 
+And when a car finally turns into the driveway, her whole body changes. | HALL: headlight beams sweep across the frosted glass, the dog springs to standing, tail up, light flaring warm-white, sudden energy | 
+Most people see this and think, that's sweet. | LIVING: the blue-hoodie owner smiling at a phone video of a dog at a door, warm evening lamp, light amusement | THAT'S SWEET
+Or, that's a little needy. | LIVING: owner tilting head with a small doubtful smile, same warm lamp, playful skepticism | NEEDY?
+But what's actually happening inside that dog's head | HALL: painted cutaway of the dog's head glowing softly with warm golden light, hallway behind, curious wonder | 
+is one of the most studied relationships in animal science. | LAB: bright clean research room, grey faceless researchers with clipboards watching a tan dog, soft daylight, calm curiosity | 
+And once you understand it, you'll never look at your hallway the same way again. | HALL: slow push toward the empty hallway and front door at night, warm lamp, a feeling of revelation | 
+Here are 5 truths about dogs who always wait by the door. | HALL: title composition, dog silhouetted against the glowing frosted door, big empty space for title text, dramatic warm-cool contrast | 5 TRUTHS
+## SETUP
+Think about your own dog for a second. | LIVING: owner on the sofa looking down fondly at the tan dog on the rug, soft afternoon light, reflective mood | 
+Maybe yours doesn't wait at the door. | HALL: empty hallway in daylight, door closed, no dog, bright neutral light, gentle question | 
+Maybe yours follows you into the bathroom instead. | Bathroom doorway: owner glancing back, the tan dog padding right behind, bright morning light, comic warmth | 
+You stand up from the couch, and four paws hit the floor right behind you. | LIVING: owner rising from the sofa, dog hopping off instantly, motion lines in paint strokes, playful | 
+You walk to the kitchen. The dog walks to the kitchen. | KITCHEN: owner entering, dog trotting at heel, sunny midday light, light humor | 
+Or maybe it's the shoes. | HALL: owner's sneakers by the door, dog's head entering frame, late-morning light, anticipation | 
+The second you pick up your keys, your dog is suddenly at your feet, | HALL: close-up of keys lifting off a hook, dog's alert face below, crisp light, tension | KEYS
+watching every move like you're about to vanish forever. | HALL: low angle from behind the dog, looking up at the owner putting on a jacket, slightly dramatic light | 
+Or the laundry. | BEDROOM: unmade bed with a blue sweatshirt on it, soft window light, quiet | 
+You come home and find your dog asleep on the sweatshirt you left on the bed. | BEDROOM: tan dog curled asleep on the blue sweatshirt, owner in doorway with keys, warm evening light, tender | 
+Not their bed. Not their blanket. Your sweatshirt. | BEDROOM: close-up of dog's face nestled in the blue fabric, golden light, tenderness | YOUR SWEATSHIRT
+These look like three different habits. | Triptych painting: dog following, dog watching keys, dog on sweatshirt, consistent warm palette, thoughtful | 
+But researchers who study dogs would tell you they're really one thing, | LAB: grey faceless researcher pinning three photos onto a board and drawing one circle around them, bright room | ONE THING
+showing up in three different places. | Painted map of a house floor plan with three glowing paw-print spots, warm night palette | 
+And it isn't boredom. It isn't a lack of training. | LIVING: dog lying on the rug, crossed-out thought bubbles with a yawn and a training clicker, neutral light | NOT BOREDOM
+And it's not your dog trying to be the boss. | LIVING: dog wearing a tiny paper crown that's crossed out, owner laughing, warm light, humor | NOT THE BOSS
+It's something scientists have been measuring in labs for almost 30 years. | LAB: montage-like wall of research notebooks and dog photos, bright clean light, sense of history | 30 YEARS
+With cameras, with heart-rate monitors, with brain scanners, | LAB: tripod camera, a simple heart-rate strap on a dog's chest, a scanner in the background, friendly calm colors | 
+and in one case, with a tiny strip of paper held next to a dog's eye. | LAB: extreme close-up of a thin paper strip near a calm dog's eye, gentle grey faceless hand, soft light, intrigue | 
+We'll get to that strip of paper in truth number 3. | Comic open-loop card: the paper strip with a big "3" sticker, warm dark background, mystery | TRUTH 3
+Because what it measured surprised even the scientists who ran the test. | LAB: grey faceless researchers leaning toward a result, raised eyebrows implied by posture, bright light, surprise | 
+And in truth number 4, we'll look at a famous dog | PORCH: small scruffy generic terrier (not any real dog's likeness) silhouetted in a porch window at dusk, cinematic | TRUTH 4
+who seemed to know exactly when his owner was heading home. | PORCH: terrier turning toward the window as a distant road glows, twilight blue, mystery | 
+Even when she was miles away. | Painted aerial view of winding countryside roads at dusk, a tiny car far from a tiny house, epic scale | MILES AWAY
+Scientists tested him on camera. And the result might change what you think your dog is doing at that door. | PORCH: a tripod camera aimed at the terrier in the window, red record light, dusk, suspense | 
+But first, there's something important to get out of the way. | HALL: owner crouching to eye level with the dog by the door, warm lamp, sincere | 
+A dog waiting by the door is not automatically a sad dog. | HALL: the dog lying relaxed by the door, chin on paws, soft warm light, peaceful | NOT SAD
+And a dog who never waits isn't a dog who doesn't care. | LIVING: a dog fast asleep on the sofa while owner walks in, both content, late light | 
+Let's start with the one that explains all the others. | HALL: slow push into the front door's glowing glass, warm-cool contrast, building curiosity | 
+## TRUTH 1: ATTACHMENT
+Truth number 1. Your dog is attached to you, in a very specific way. | Title card painting: owner and dog sitting side by side on the front step at sunset, big "1", golden light | TRUTH 1
+Back in 1969, a psychologist named Mary Ainsworth described a test for human babies. | Vintage-toned painted room with a toddler's toy blocks and an empty chair, sepia warmth, no real faces | 1969
+It's called the Strange Situation. | Painted unfamiliar room with two chairs and scattered toys, slightly cool light, uncertainty | STRANGE SITUATION
+A baby and a parent go into an unfamiliar room. | Grey faceless parent figure carrying a faceless toddler into the toy room, soft light | 
+A stranger comes in. The parent leaves for a short time. Then the parent comes back. | Three-beat painted sequence: grey stranger enters, parent exits door, parent returns, clean soft light | 
+Does the baby protest when the parent leaves? | Faceless toddler reaching toward a closing door, soft light, gentle tension | 
+And when the parent comes back, does it run to them? | Faceless toddler running to a returning grey parent at the door, warm light, relief | 
+In 1998, a team of researchers in Hungary did something nobody had really tried before. | LAB: painted European research building at morning, autumn trees, crisp light | 1998
+They ran the same test on dogs. | LAB: the same toy room, now with a tan dog on the rug and two chairs, bright light | SAME TEST
+51 dogs and their owners took part. | LAB: painted grid of many dogs with grey faceless owners in a row of rooms, bright, orderly | 51 DOGS
+And the dogs behaved a lot like the babies. | Split painting: faceless toddler and tan dog in matching poses by a door, warm light | 
+They stayed close to their owners. | LAB: tan dog leaning against the owner's legs in the test room, soft light, closeness | 
+They showed distress and protest when their owner walked out. | LAB: dog standing at the closed door, ears back, scratching lightly, cooler light, worry | PROTEST
+And when the owner came back, they went to them. | LAB: door opening, dog rushing to the blue-hoodie owner, warm burst of light, relief | 
+Not to the stranger. To their person. | LAB: grey stranger ignored in the background while the dog presses into the owner, warm focus | THEIR PERSON
+The researchers concluded that adult dogs show attachment behavior toward their owners. | LAB: painted research notebook with a dog-and-owner sketch, warm desk lamp, conclusion | ATTACHMENT
+Later researchers have compared it to the bond between a young child and a parent. | Side-by-side: faceless child holding a parent's hand, dog walking at the owner's side, sunset park | 
+That's the important word here. Attachment. | HALL: dog by the door, the word space above it, warm lamp, emphasis | ATTACHMENT
+It's not just that your dog likes you. | LIVING: owner tossing a ball, dog happily playing, bright daylight | 
+It's that you are the one person your dog's world is built around. | Painted dream-like composition: the owner at the center, the dog's toys, bed and bowl orbiting softly | 
+Psychologists have a term for this. A secure base. | PARK: owner sitting on a blanket, dog exploring a few steps away, warm afternoon light | SECURE BASE
+It means the person you return to, so you feel brave enough to explore. | PARK: dog sniffing at the edge of the meadow, glancing back at the owner, golden light | 
+And in 2013, researchers in Vienna showed that dogs have one too. | Painted Vienna-style rooftops at morning, soft pastel sky | 2013
+They gave dogs a puzzle with food inside. | LAB: tan dog nosing a wooden puzzle box with a treat inside, bright light, focus | PUZZLE
+Sometimes the owner was in the room. Sometimes the owner was gone. | LAB: two-panel painting, owner in chair vs empty chair, dog at puzzle in both, bright light | 
+When the owner was there, the dogs worked on the puzzle longer. | LAB: dog pawing the puzzle with determination, owner seated behind, warm light | LONGER
+It didn't even matter if the owner encouraged them or just sat silently. | LAB: owner sitting quietly with hands in lap, dog working, calm light | 
+Being there was enough. | LAB: close-up of the owner's sneakers beside the dog's paws, soft warm light, tenderness | 
+When a stranger sat in the owner's chair instead, it didn't have the same effect. | LAB: grey faceless stranger in the chair, dog half-hearted at the puzzle, cooler light | 
+A person in the room wasn't the point. You were. | LAB: owner returning to the chair, dog's ears lifting, warm light returns | YOU WERE
+So when your dog waits by the door, think about it this way. | HALL: dog at the door, dusk light through the glass, reflective | 
+Your dog isn't waiting for just anyone to come home. | HALL: silhouettes of grey faceless passersby beyond the frosted glass, dog unmoved, cool light | 
+Your dog is waiting for their secure base. | HALL: the blue-hoodie owner's silhouette glowing beyond the glass, dog alert, warm-cool contrast | SECURE BASE
+The thing that makes the world feel safe again. | HALL: door open, owner kneeling, dog leaning in, warm golden flood of light | 
+But attachment is only half of it. | HALL: wide shot, the hallway dimming, a half-filled glowing circle sticker | 
+Because your dog doesn't just know you. Your dog's brain reacts to you. | Painted cutaway of the dog's head with a softly glowing center, cool-warm palette | 
+Even when you're not there. | BEDROOM: empty bedroom, owner's sweatshirt on the bed, dog sniffing it, afternoon light | 
+## TRUTH 2: SCENT
+Truth number 2. Your scent is a reward signal in your dog's brain. | Title card: dog's nose close to a glowing trail of soft golden scent wisps, big "2" | TRUTH 2
+Dogs live in a world of smell. | PARK: dog nose-down in grass, visible pastel scent ribbons rising, bright morning | 
+When you walk out the door, you don't completely leave. | HALL: door closing, owner gone, faint golden scent wisps lingering in the hallway, quiet | 
+You leave traces of yourself everywhere. | LIVING: soft golden glow on the sofa cushion, a mug, a jacket, gentle afternoon | 
+On the couch. On your shoes. On that sweatshirt your dog keeps sleeping on. | Three quick painted close-ups: sofa cushion, sneakers, blue sweatshirt, each with a golden glow | 
+In 2015, a team at Emory University wanted to know what a dog's brain does with those smells. | Painted university campus at golden hour, red-brick and white stone, no logos | 2015
+So they did something remarkable. | SCANNER: friendly bright scanner room with soft blue walls, calm, no medical scariness | 
+They trained 12 dogs to lie completely still inside an MRI scanner. | SCANNER: tan dog lying calmly with chin on a padded rest at the scanner opening, soft light | 12 DOGS
+Awake. No sedation. No restraints. | SCANNER: close-up of the dog's relaxed open eyes, grey faceless trainer offering a treat, warm calm | AWAKE
+Then they let the dogs sniff five different scents. | SCANNER: five small glass jars on a tray with colored lids, clean light | 5 SCENTS
+The dog's own scent. | Jar 1 glowing tan, dog's silhouette inside the glow, simple | 
+A strange dog. A familiar dog. | Jars 2 and 3 glowing with dog silhouettes, one dim and one bright | 
+A strange human. And a familiar human from the dog's own household. | Jars 4 and 5, the last glowing with a warm blue-hoodie silhouette, emphasis | 
+The smell part of the brain responded to all of them about the same. | Painted dog-brain diagram with the front smell area glowing evenly, cool palette | 
+But another area, called the caudate, told a different story. | Dog-brain diagram with a deep central spot starting to glow gold, dramatic light | CAUDATE
+The caudate is linked to reward and positive expectation. | Dog-brain diagram with the gold spot and a floating treat icon, warm palette | REWARD
+And it responded most strongly to the familiar human. | Dog-brain diagram with the gold spot blazing, jar 5 glowing beside it, triumphant warmth | FAMILIAR HUMAN
+Not the familiar dog. Not the dog's own scent. Their person. | Jars 1-4 dimming while jar 5 glows, clean composition | 
+That person wasn't even in the room. | SCANNER: empty doorway of the scanner room, cool light, absence | NOT IN THE ROOM
+It was just their smell. | Close-up of a cotton pad held near the dog's nose by a grey faceless hand, golden wisps | JUST A SMELL
+The scientists were careful here. | LAB: grey faceless researcher writing cautious notes, desk lamp, measured mood | 
+A brain area lighting up doesn't prove exactly what a dog is feeling. | Dog-brain diagram with a small question mark beside the glow, neutral light | 
+But it does tell us your scent isn't just information to your dog. | BEDROOM: dog's nose deep in the blue sweatshirt, warm late light | 
+It's linked to something good. | BEDROOM: dog's eyes half-closed in contentment on the sweatshirt, golden glow | SOMETHING GOOD
+No study has tested the front door itself. | HALL: front door in daytime, neutral light, honest framing | 
+But think about what that spot is. | HALL: low angle of the doormat and the gap under the door, warm light | 
+It's where your scent leaves every morning. | HALL: morning, owner stepping out, golden wisps trailing out the door, cool dawn light | 
+And it's where it comes back every evening. | HALL: evening, golden wisps flowing back in under the door, dog lifting its head, warm-cool | 
+And then there's the moment you actually walk through that door. | HALL: key in the lock from inside view, dog's ears up, light flaring | 
+Because that moment does something you can measure. | HALL: freeze-frame of the dog mid-leap toward the opening door, golden light | 
+## TRUTH 3: TEARS
+Truth number 3. Your dog's eyes change when you come home. | Title card: close-up of the tan dog's glistening eyes looking up, warm hallway light, big "3" | TRUTH 3
+Remember that strip of paper? | LAB: the thin paper strip on a tray, soft light, callback | 
+In 2022, a team of scientists in Japan published a study in the journal Current Biology. | Painted Japanese university courtyard in early autumn, gentle light, no logos | 2022
+One of the researchers had noticed something about his own dog. | LIVING: grey faceless man watching a poodle-type dog in a basket with puppies, lamp light | 
+While she was nursing her puppies, her eyes seemed to fill with tears. | Close-up of the mother dog's soft, wet-looking eyes over sleeping puppies, warm tender light | 
+Do dogs produce tears in emotional moments? | Painted single glistening drop at the corner of a tan dog's eye, soft focus | TEARS?
+So the team used a standard test that vets use to measure tears. | LAB: neat tray with paper strips and a small timer, bright friendly light | 
+A small strip of paper placed gently at the edge of the eye. | LAB: grey faceless hand holding a strip at the lower eyelid of a calm dog, soft light | 
+The wetter the strip, the more tears. | Two paper strips side by side, one with a longer wet line, clean light | 
+They measured dogs' tears before and after a reunion. | LAB: dog waiting by a door in the test room, strip tray nearby, soft light | 
+First with their owner. | LAB: blue-hoodie owner stepping through the door, dog rushing in, warm light | OWNER
+Then with a familiar person who wasn't their owner. | LAB: grey faceless familiar person entering, dog greeting politely, neutral light | 
+When the owner came back, the dogs' tear volume went up. | Wet strip with a long line next to the owner silhouette, warm glow | TEARS UP
+When the familiar non-owner came back, it didn't. | Strip with a short line next to the grey silhouette, cooler light | 
+Then the researchers tested a hormone called oxytocin. | Painted small dropper bottle labeled only "OXYTOCIN", clean light | OXYTOCIN
+It's often linked to bonding. | Owner and dog nose to nose, soft golden light, warmth | BONDING
+When they put an oxytocin solution in dogs' eyes, tear volume went up too. | LAB: gentle eye drop above a calm dog's eye, grey faceless hand, soft light | 
+So the scientists' idea is that the reunion with you | HALL: door opening, owner and dog meeting, warm flood of light | 
+may trigger oxytocin, and that may be what fills the eyes. | Close-up of the dog's eyes catching the light, softly glistening, warm | 
+To be clear, this isn't crying the way people cry. | Dog's face calm and happy, no tears running, neutral warm light | NOT CRYING
+Their eyes just get a little wetter. | Extreme close-up of a shining dog eye reflecting the owner's silhouette, warm | 
+But it was the first time this had been shown in dogs. | LAB: grey faceless researchers looking at a strip with interest, bright light | FIRST TIME
+And it fits with another study from 2015. | LAB: second notebook opening on the desk, morning light | 2015
+Researchers in Japan found that when dogs and owners gazed at each other, | LIVING: owner and dog locking eyes on the sofa, golden late light, intimate | GAZE
+oxytocin went up in the owners. | LIVING: soft warm glow around the owner, same scene | 
+And it went up in the dogs too. | LIVING: soft warm glow around the dog, same scene | 
+A loop. You look at your dog, your dog looks at you, and both of you respond. | LIVING: a soft golden circular light loop connecting owner's and dog's eyes, warm | LOOP
+The researchers also tested wolves raised by people. | Painted forest enclosure at dusk, a wolf sitting near a grey faceless handler, cool palette | WOLVES
+Those wolves didn't hold that same mutual gaze with their handlers, | Wolf looking away from the grey handler, cool blue light, distance | 
+and they didn't show the same rise in oxytocin. | Wolf and handler with no glow between them, cool muted palette | 
+So the next time you walk in and your dog stares up at you, | HALL: owner entering, dog looking up adoringly, warm light | 
+don't rush past it. | HALL: owner pausing mid-step, bag still on shoulder, warm light | DON'T RUSH
+That look may be one of the most important parts of the reunion. | HALL: owner kneeling, the two locked in a gaze, golden light | 
+For both of you. | HALL: wide shot, the two together in the warm doorway, rain outside | 
+But all of this raises a question. | HALL: dog alone again by the door at dusk, thoughtful mood | 
+If your dog reacts so strongly when you arrive, | HALL: dog leaping at the opening door, warm light | 
+does your dog know you're coming? | HALL: dog's head tilted toward the door, question-mark sticker, cool light | KNOW?
+## TRUTH 4: TIME, NOT ESP
+Truth number 4. Your dog isn't psychic. But your dog notices how long you've been gone. | Title card: dog at a window beside a wall clock, big "4", twilight palette | TRUTH 4
+In the 1990s, a small terrier in the north of England became briefly famous. | PORCH: rainy English terraced street at dusk, a generic scruffy terrier at a porch window | 1990s
+His name was Jaytee. | PORCH: generic terrier close-up in the window, warm lamp behind, name space above | JAYTEE
+His owner said he seemed to know when she was coming home. | PORCH: grey faceless woman's silhouette walking away down a road, cool dusk | 
+He'd go to the window around the time she set off. | PORCH: terrier hopping onto a window seat, gazing out, twilight | 
+Even when she was miles away, and nobody at home knew when she'd leave. | Painted aerial countryside at dusk, tiny figure far from tiny house, epic | 
+An Austrian TV crew filmed it, and the test seemed to work. | PORCH: tripod TV camera with a grey faceless operator outside the window, evening | 
+People started to wonder if dogs could sense their owners from a distance. | Painted dreamy image of a faint glowing thread across the countryside to a window, mystical | SIXTH SENSE?
+So in 1998, a team of psychologists decided to test it properly. | LAB: grey faceless researchers planning around a table, bright light | 1998
+They filmed Jaytee at home the whole time his owner was out. | PORCH: camera on a tripod aimed at the window, red record light, dusk | 
+And they made her return time random. | Painted dice and question marks over a clock face, playful | RANDOM
+Nobody at home knew when she'd be back. | PORCH: empty living room behind the terrier, quiet, no clues | 
+That way, there were no clues. No routine. No sounds of preparation. | Three crossed-out icons: a clock, a car key, a phone, clean | NO CLUES
+And under those conditions, the results didn't support the idea | LAB: grey faceless researcher shaking head over a chart-free notebook, neutral light | 
+that Jaytee could sense when his owner was heading home. | PORCH: terrier at the window at a random moment, nobody coming, cool light | NOT SUPPORTED
+Not everyone agreed, and the debate went back and forth in the journal. | Two painted journals facing each other on a desk, warm lamp | 
+Dogs probably don't need a sixth sense to be good at waiting. | HALL: dog's ears turning toward the door, cool light | 
+Because they pick up on routine. | KITCHEN: wall calendar and clock, dog watching the clock, afternoon light | ROUTINE
+The time of day. The light changing outside. The sound of a familiar car. | Three-panel painting: clock, window light turning orange, a car in a driveway, warm palette | 
+And they do seem to notice how long you've been gone. | HALL: dog by the door with a soft clock overlay fading, dusk | 
+In 2011, two researchers in Sweden filmed dogs left alone at home. | Painted Swedish house in winter dusk, snow, warm windows | 2011
+Each dog was left alone for 30 minutes, 2 hours, or 4 hours, on different days. | LIVING: a dog on the rug with three painted clock stickers, daylight | 30 MIN · 2 H · 4 H
+These were dogs with no known separation problems. | LIVING: dog dozing calmly, soft daylight | 
+While alone, most of the dogs spent the time resting. | LIVING: dog asleep on the sofa, quiet afternoon light | RESTING
+But when the owner came home, things were different. | HALL: door opening, owner entering, dog waking | 
+After 2 or 4 hours away, the dogs greeted their owners more intensely | HALL: dog bounding up, tail blur, owner laughing, warm light | MORE INTENSE
+than after just 30 minutes. | HALL: smaller version of the greeting, calmer dog, neutral light | 
+More tail wagging. More physical activity. More attention on the owner. | HALL: three quick painted beats: wagging tail, dog spinning, dog gazing up | 
+So your dog may not know when you'll be back, | HALL: dog by the door, clock on the wall, dusk | 
+but your dog does seem to notice you've been gone a while. | HALL: dog's head lifting as the light fades, warm-cool | 
+So a dog at the door isn't always a dog in distress. | HALL: dog lying relaxed on the doormat, chin on paws, warm lamp | 
+Sometimes it's just the comfiest spot to wait for the best part of the day. | HALL: dog snoozing by the door, a faint glow of sunset through the glass, cozy | BEST PART
+But not always. | HALL: the same hallway, light turning cooler, tension | 
+And that's where the last truth matters most. | HALL: slow push to the door as it darkens | 
+## TRUTH 5: WHEN WAITING TURNS TO PANIC
+Truth number 5. For some dogs, waiting turns into panic, and it's easy to miss. | Title card: dog standing tense at the closed door, cool blue light, big "5" | TRUTH 5
+In 2020, researchers in Finland looked at anxiety in more than 13,000 pet dogs. | Painted Finnish lakeside town at dusk, pine trees, calm | 13,000 DOGS
+Their owners filled in a detailed behavior survey. | KITCHEN: owner filling in a form on a laptop, dog under the table, lamp light | 
+About 5% of the dogs showed separation-related behavior. | Painted crowd of dogs with a small cluster softly highlighted, clean | 5%
+But it was based on what owners noticed. | HALL: owner coming home to a calm-looking dog, unaware, warm light | 
+And separation problems often happen when nobody's watching. | HALL: empty hallway with the dog pacing, cool light, unease | NOBODY WATCHING
+Owners often only find out from a neighbor, a scratched door, or a puddle. | Three painted vignettes: grey faceless neighbor at a fence, scratched door edge, small puddle | 
+In a 2010 study of 23 dogs with separation problems, researchers filmed them after their owners left. | LIVING: small camera on a shelf facing the room, cool daylight | 2010 · 23 DOGS
+Most of the dogs showed signs of distress within 10 minutes. | HALL: dog standing at the door with a soft clock sticker, cool light, worry | 10 MINUTES
+And the most common thing they did was vocalize. | HALL: dog with head raised, soft sound-wave strokes, cool light | 
+Barking. Whining. Howling. While their owners had no idea. | HALL: dog howling at the door, owner far away at a desk in an inset, cool vs warm | 
+So here's the difference to watch for. | HALL: split frame, left warm calm, right cool tense | WATCH FOR
+A calm dog by the door is usually lying down. Relaxed. Maybe asleep. | HALL: left panel: dog asleep on the doormat, warm lamp | CALM
+A dog in distress might be pacing, panting, scratching at the door, | HALL: right panel: dog pacing, panting, paw on the door, cool light | DISTRESS
+or barking and howling soon after you leave. | HALL: right panel: dog barking at the door, cool light | 
+The simplest way to know which one you have? | LIVING: owner holding up a phone, curious expression, daylight | 
+Set up a phone or camera, and record your dog the next time you leave. | LIVING: owner propping a phone on the bookshelf facing the hall, daylight | RECORD IT
+Just watch the first part of the recording. | LIVING: owner on the sofa later watching the phone, dog beside them, evening lamp | 
+If your dog settles down, that's a good sign. | Phone screen painting showing the dog lying down calmly, warm glow | GOOD SIGN
+If your dog doesn't, it's worth talking to your vet or a qualified behavior professional. | LIVING: owner on a phone call with a notebook, dog at their feet, warm lamp, reassuring | ASK FOR HELP
+Separation problems can be helped. | PARK: dog trotting happily beside the owner, bright morning, hopeful | 
+And remember the secure base. | HALL: owner and dog sitting on the floor by the door together, warm light | 
+In a 2013 study, researchers had a stranger approach dogs in a threatening way. | LAB: grey faceless stranger leaning forward slowly, dog alert, cool light | 2013
+When the owner was there, the dogs' heart rate rose less. | LAB: owner beside the dog, a soft calm heartbeat line glowing, warm light | CALMER
+Your presence actually calms your dog's body. | LIVING: dog relaxed against the owner's leg, slow golden light | 
+That's why it's so hard for some dogs when you leave. | HALL: owner closing the door, dog watching, cool light | 
+And it's why the moment you come back matters so much. | HALL: owner opening the door, dog's tail lifting, warm burst | 
+## ENDING
+So let's go back to that rainy Thursday evening. | STREET: the opening street again, blue-hour rain, warm windows | 
+The street is quiet. Every pet is asleep. | Three lit windows with sleeping pets, cozy amber | 
+Except one dog, sitting by the front door. | HALL: the tan dog by the frosted door, rain-light, lamp glow | EXCEPT ONE
+Now you know what's really going on. | HALL: slow push toward the dog, warm-cool contrast | 
+She's waiting for her secure base. | HALL: owner's silhouette approaching beyond the glass, dog alert | SECURE BASE
+Her brain is tuned to your scent. | HALL: golden scent wisps under the door, dog's nose lifting | 
+She's noticed you've been gone a while. | HALL: wall clock, the dog's patient silhouette | 
+And when your key turns in the lock, her eyes may actually fill up a little. | HALL: key turning, door swinging open, dog's glistening eyes catching the warm light | 
+It's not neediness. It's not a trick. It's attachment. | HALL: owner kneeling, dog pressed into the blue hoodie, golden light | ATTACHMENT
+And you're the one she chose to wait for. | HALL: wide shot, owner and dog together in the open doorway, rain behind, warm glow | 
+So tell me in the comments. Where does your dog wait for you? | LIVING: owner and dog on the sofa looking toward camera space, warm lamp | COMMENT
+By the door, at the window, or on your bed? | Three-panel painting: dog at door, dog at window, dog on bed, warm palette | 
+And if you want another one like this, it's right here. | HALL: owner and dog walking down the lit hallway, right third clear for end screen, warm | WATCH NEXT
