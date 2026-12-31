@@ -10,4 +10,4 @@ ffmpeg -v error -y -sseof -0.9 -i $M -vf fps=24,scale=80:-1,tile=22x1 -frames:v 
 ffmpeg -v error -y -i $M -vf "select='lt(n\,6)',scale=120:-1,tile=6x1" -frames:v 1 $Q/head.jpg
 ffmpeg -v error -y -i $M -vn -ac 1 -ar 16000 $Q/a.wav
 uv run -q --with faster-whisper python tools/fw_transcribe.py $Q/a.wav $Q/w.json --language en >/dev/null 2>&1
-python3 -c "import json;d=json.load(open('$Q/w.json'));w=d['words'] if isinstance(d,dict) else d;print('first:',' '.join(x['w'] for x in w[:6]),'| last:',' '.join(x['w'] for x in w[-6:]),'| last end',w[-1].get('end'))"
+python3 -c "import json;d=json.load(open('$Q/w.json'));w=[x for s in d['segments'] for x in s['words']];print('first:',''.join(x['word'] for x in w[:7]),'| last:',''.join(x['word'] for x in w[-7:]),'| last end',w[-1]['end'])"
