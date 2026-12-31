@@ -7,8 +7,7 @@
 4. Why Your Dog Comes to You When You Cry
 
 ## Concept A: "The chin on the knee" (recommended)
-Black background, one warm lamp pool. The blue-hoodie owner sits hunched on a step, one hand over the eyes (white dot eye visible
-under the hand, the smile replaced by a small flat line is NOT allowed: keep the white smile small and soft), a single light-blue tear.
+Black background, one warm lamp pool. The blue-hoodie owner (white dot eyes, small soft white smile, per the brand) sits hunched on a step, head tilted down, one light-blue tear on the cheek.
 The tan dog rests its chin on the owner's knee, looking up. White "THEY KNOW." top-left; small red "HOW?" under it.
 Bottom-right clear. Reads at 320×180 as two shapes touching (owner + dog) and the word block.
 
