@@ -1,0 +1,5 @@
+// dog-resemble.js — Video 31, "Why Dogs Really Look Like Their Owners" — on Adam's audit rules (Dec 21): no countdown; a cold
+// open that promises a payoff (copying something you can't see in a mirror); four sections that each open on a standalone hook
+// (the four Shorts): Psychological Science 2004 (Roy & Christenfeld), Scientific Reports 2017 + Animal Cognition 2018 (Duranton
+// et al.), PLOS ONE 2024 (Heurlin et al.), Scientific Reports 2019 (Sundman et al.). Built by projects/dog-resemble/build.sh.
+// One owner only ("you", blue, with his face: white eyes + smile); others grey. On-screen numbers only as spoken.
