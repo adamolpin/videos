@@ -1,0 +1,5 @@
+// dog-stop.js — Video 32, "Stop Doing This to Your Dog (Most Owners Don't Know)": six habits to stop, each with what to do
+// instead; the last one (separation stress) teased from the cold open. Studies: Berl Münch Tierärztl Wochenschr 2012 (Kuhne
+// et al.), Hormones and Behavior 2008 (Horváth et al.), Veterinary Medicine and Science 2025, J Vet Intern Med 2019 (Salt et
+// al.), Animals 2022 (Harvey et al.), Current Biology 2010 (Mendl et al.). Built by projects/dog-stop/build.sh.
+// One owner only ("you", blue, with a face: white eyes + smile); others grey. On-screen numbers only as spoken.

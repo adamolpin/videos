@@ -1,0 +1,5 @@
+// dog-sad.js — Video 33, "Your Dog Knows When You're Sad. Here's How.": a hard day, a chin on the knee, and how the dog knew —
+// tears, a door, and the smell of stress; the last study (a stranger's stress tilting dogs toward the worst) teased from the
+// open. Studies: Animal Cognition 2012 (Custance & Mayer), Learning & Behavior 2018 (Sanford et al.), PLOS ONE 2022 (Wilson et
+// al.), Animal Cognition 2018 (D'Aniello et al.), Scientific Reports 2024 (Parr-Cortes et al.). Built by projects/dog-sad/build.sh.
+// One owner only ("you", blue, with a face: white eyes + smile); others grey. On-screen numbers only as spoken.

@@ -7,7 +7,7 @@ import { dog, WARM, OUTFIT, DOG, dogHead } from "../dog-leave-house/dog.js";
 import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, etchedLeanRetriever, ownerLegsAtCounter, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 31;
+export const FRAMES = 33;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -762,7 +762,41 @@ const V31 = (x) => {
   dtArrow(x, 590, 470, 1235, 520, -0.26, 26);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, V30, V31];
+const V32 = (x) => {
+  // NOT THE / HEAD. — "The head pat": the owner (right, facing left) reaches a flat hand down toward the tan dog's head; the
+  // dog leans away, ears back, eyes shut, head turned down. A red STOP pill between the hand and the head.
+  darkGround(x, 32);
+  warmPool(x, 1150, 760, 720);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 905); x.lineTo(1800, 905); x.stroke(); x.restore();
+  dog(x, { x: 960, y: 905, s: 1.3, flip: false, eyes: "closed", ear: 0.0, head: 34, look: 0.8, tail: -14, rim: WARM, spin: -5 });
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1460, y: 905, s: 0.95, flip: true,
+    pose: { ...STAND, armR: [78, 52], armL: [-10, -6], lean: 10 }, face: { eyes: "dot", mouth: "smile", look: 0.4 } });
+  x.save(); x.translate(1290, 200); x.rotate(-0.06);
+  x.fillStyle = "#e3262f"; x.beginPath(); x.roundRect(-150, -62, 300, 124, 40); x.fill();
+  x.font = '800 96px "Open Sans"'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff"; x.fillText("STOP", 0, 6); x.restore();
+  bigWord(x, "NOT THE", 52, 290, 250, "#ffffff", 0.84);
+  bigWord(x, "HEAD.", 52, 560, 290, "#e3262f", 0.9);
+  dtArrow(x, 880, 560, 1030, 470, -0.35, 26);
+};
+
+const V33 = (x) => {
+  // THEY KNOW. / HOW? — "The chin on the knee": the owner sits hunched on a low step in a warm lamp pool, one light-blue tear;
+  // the tan dog sits close, chin resting on the owner's knee, looking up. The red arrow from HOW? to the dog's face.
+  darkGround(x, 33);
+  warmPool(x, 1300, 700, 680);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 905); x.lineTo(1800, 905); x.stroke(); x.restore();
+  x.fillStyle = "#5a4330"; x.fillRect(1380, 735, 260, 170);
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 1480, y: 900, s: 0.9, flip: true,
+    pose: { ...STAND, bob: 105, lean: 14, tilt: 10, legL: [82, 86], legR: [78, 82], armR: [40, 60], armL: [30, 70] }, face: { eyes: "dot", mouth: "smile", look: 0.6 } });
+  dog(x, { x: 990, y: 905, s: 1.25, sit: 1, flip: false, eyes: "wide", ear: 0.3, look: -0.6, head: -16, tail: 20, rim: WARM });
+  bigWord(x, "THEY", 52, 290, 250, "#ffffff", 0.84);
+  bigWord(x, "KNOW.", 52, 540, 250, "#ffffff", 0.84);
+  bigWord(x, "HOW?", 60, 760, 190, "#e3262f", 0.9);
+  x.save(); x.fillStyle = "#8fd0ff"; x.shadowColor = "rgba(143,208,255,0.8)"; x.shadowBlur = 14; x.beginPath(); x.moveTo(1392, 510); x.quadraticCurveTo(1378, 536, 1384, 548); x.arc(1392, 544, 9, Math.PI, 0, true); x.quadraticCurveTo(1406, 536, 1392, 510); x.fill(); x.restore();
+  dtArrow(x, 560, 700, 980, 640, -0.25, 24);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, V30, V31, V32, V33];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);

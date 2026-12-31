@@ -106,6 +106,10 @@ export const ShortResemble1 = SHORT_SOUNDS.ShortResemble1;
 export const ShortResemble2 = SHORT_SOUNDS.ShortResemble2;
 export const ShortResemble3 = SHORT_SOUNDS.ShortResemble3;
 export const ShortResemble4 = SHORT_SOUNDS.ShortResemble4;
+export const ShortStop1 = SHORT_SOUNDS.ShortStop1;
+export const ShortStop2 = SHORT_SOUNDS.ShortStop2;
+export const ShortStop3 = SHORT_SOUNDS.ShortStop3;
+export const ShortStop4 = SHORT_SOUNDS.ShortStop4;
 export { SOUND as DogFavorite } from "./videos/dog-favorite/DogFavorite";
 export { SOUND as DogFollows } from "./videos/dog-follows/DogFollows";
 export { SOUND as DogLicks } from "./videos/dog-licks/DogLicks";
@@ -133,4 +137,6 @@ export { SOUND as DogYourPerson } from "./videos/dog-your-person/DogYourPerson";
 export { SOUND as DogJealous } from "./videos/dog-jealous/DogJealous";
 export { SOUND as DogTail } from "./videos/dog-tail/DogTail";
 export { SOUND as DogResemble } from "./videos/dog-resemble/DogResemble";
+export { SOUND as DogSad } from "./videos/dog-sad/DogSad";
+export { SOUND as DogStop } from "./videos/dog-stop/DogStop";
 // @videos-soundtracks
