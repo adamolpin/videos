@@ -9,7 +9,7 @@ const sitOwner = (x, cx, o = {}) => {
   const f = o.flip ?? true;
   rect(x, cx + (f ? -100 : -160), 735, 260, 165, "#5a4330", 10);
   owner(x, { x: cx, y: 900, s: 0.9, flip: f, pose: pose({ bob: 105, lean: o.lean ?? 14, tilt: o.tilt ?? 10, legL: [82, 86], legR: [78, 82], armR: o.armR ?? [40, 60], armL: [30, 70] }) });
-  if (o.tear) tearDrop(x, cx + (f ? -88 : 88), 530, o.tear);
+  if (o.tear) tearDrop(x, cx + (f ? -70 : 70), 528, o.tear);
 };
 /** the dog sitting at the owner's knee, chin up, eyes on the face (cx = owner x; flip as sitOwner) */
 const kneeDog = (x, t, cx, o = {}) => { const f = o.flip ?? true; dog(x, { x: cx + (f ? -490 : 490), y: 900, s: 1.25, sit: 1, flip: !f, eyes: o.eyes ?? "wide", ear: 0.3, look: -0.6, head: -16, tail: wag(t, 0.3), rim: WARM, ...(o.dog || {}) }); };
@@ -32,7 +32,7 @@ const doorTest = (x, t, u, o = {}) => {
   at(x, 1370, 360, 0, 1 - 0.85 * op, 1, () => { rect(x, 0, 0, 260, 540, "#8a5a36", 8); circle(x, 230, 280, 14, "#e9c27a"); });
   grey(x, { x: 1680, y: 900, s: 0.85, pose: pose({ armR: [30, 120], armL: [30, 120], tilt: 6 }) });
   if (o.cry) tearDrop(x, 1680 + 26, 900 - 480, o.cry);
-  if (o.hum) thought(x, 1680, 260, "HMM-HMM", o.hum);
+  if (o.hum) thought(x, 1580, 230, "HMM-HMM", o.hum);
   const w = o.walk ?? 0;
   dog(x, { x: lerp(560, 1220, w), y: 900, s: 0.85, rim: WARM, eyes: "dot", ear: 0.6, look: 0.2, tail: wag(t, 0.6), walk: w > 0 && w < 1 ? t * 24 : undefined, ...(o.dog || {}) });
 };
@@ -49,3 +49,5 @@ const pulse = (x, cx, cy, w, t, rate, col = RED) => {
 };
 /** the hard-day scene for the last 20 s: owner seated at the left facing right, dog close at his knee (right third clear) */
 const endSit = (x, t, u, o = {}) => endStage(x, (x) => { sitOwner(x, 360, { flip: false, tear: o.tear ?? 0 }); if (o.dog !== false) dog(x, { x: o.dx ?? 820, y: FLOOR + 30, s: 1.1, sit: 1, flip: true, eyes: o.eyes ?? "happy", ear: 0.4, look: -0.5, head: -14, tail: wag(t, 0.6), rim: WARM }); if (o.extra) o.extra(x); });
+/** a sound wave at a readable size */
+const wave = (x, cx, cy, u, col = GOLD, k = 1, s = 2.6) => at(x, cx, cy, 0, s, s, () => soundWave(x, 0, 0, u, col, k));
