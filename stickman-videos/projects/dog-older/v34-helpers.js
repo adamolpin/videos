@@ -72,3 +72,4 @@ const cups = (x, t, u, o = {}) => { [700, 1000, 1300].forEach((cx, j) => { if (j
 const ownerNotes = (x, o = {}) => { owner(x, { x: o.x ?? 760, y: o.y ?? FLOOR, flip: o.flip ?? false, pose: pose({ armR: [40, 70], armL: [30, 80] }) }); notebook(x, (o.x ?? 760) + (o.flip ? -70 : 70), (o.y ?? FLOOR) - 330, o.n ?? 3, 0.28); };
 /** the older dog lying on its bed, sleeping */
 const sleepyDog = (x, t, cx, k = 1, o = {}) => { dogBed(x, cx, FLOOR - 20, 1.2); dog(x, { x: cx - 120, y: FLOOR - 30, s: 0.75, lie: 1, eyes: "closed", ear: 0.2, tail: -6, rim: WARM, ...OLD, ...o }); zzz(x, t, cx + 40, FLOOR - 230, k); };
+const CUE = pose({ armR: [112, 36] });

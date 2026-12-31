@@ -9,7 +9,7 @@ import { dog, hallway, livingRoom, brainHead, scent, crossOut, heart, testRoom, 
 import { WORDS } from "./words.js";
 
 export const FPS = 24;
-export const SECONDS = 314.6;
+export const SECONDS = 313.5;
 export const PHOTOS = {};
 export const IMG = {};
 
@@ -1369,7 +1369,7 @@ const SH = [
   /* 76 */ { k: "and count treats as", f: (x, t, u, d, i) => vd(x, t, u, d, (x) => { at(x, 960, 800, 0, 2.6, 2.6, () => bowl(x, 0, 0, 1)); for (let j = 0; j < 4; j++) alpha(x, ramp(u, 0.4 + 0.2 * j, 0.6 + 0.2 * j), () => at(x, 660 + j * 200, 470, 0, 2, 2, () => treat(x, 0, 0))); arrowTo(x, 960, 560, 960, 680, wk(u, i, "daily"), GOLD); }), kt: [["COUNT TREATS AS DAILY FOOD", 960, 170, "count", { col: GOLD, size: 76 }]] },
   /* 77 */ { k: "if this is changing", f: (x, t, u, d) => SUBS(x, t, u, d), p: [["SUBSCRIBE", 1320, 300, "changing", RED]] },
   /* 78 */ { k: "there's a lot more", f: (x, t, u, d, i) => SUBS(x, t, u, d), p: [["WHAT YOUR DOG IS REALLY FEELING", 960, 170, "feeling", GOLD]] },
-  // 6 · MISTAKE FIVE: ROUTINE CHANGE — Animals 2022 (Harvey et al.); the 807 line is shown without a count (VO glitch, flagged)
+  // 6 · MISTAKE FIVE: ROUTINE CHANGE — Animals 2022 (Harvey et al.); "807" cut from the VO by Pod (fixed VO, 313.47 s); no count on screen
   /* 79 */ { k: "mistake 5 changing", f: (x, t, u, d) => numCard(x, t, u, d, 5, "ROUTINE CHANGES"), s: [["chime", 0.1, -20]] },
   /* 80 */ { k: "being home a lot", f: (x, t, u, d) => couchPet(x, t, u, d, { pet: true }), p: [["HOME A LOT", 960, 170, "home", GOLD]] },
   /* 81 */ { k: "and then suddenly not", f: (x, t, u, d) => doorway(x, t, u, d, { dog: { plush: false, hold: undefined, eyes: "wide" } }), kt: [["THEN SUDDENLY NOT", 760, 170, "suddenly", { col: RED, size: 80 }]] },
