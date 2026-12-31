@@ -142,5 +142,6 @@ export { SOUND as DogJealous } from "./videos/dog-jealous/DogJealous";
 export { SOUND as DogTail } from "./videos/dog-tail/DogTail";
 export { SOUND as DogResemble } from "./videos/dog-resemble/DogResemble";
 export { SOUND as DogSad } from "./videos/dog-sad/DogSad";
+export { SOUND as DogOlder } from "./videos/dog-older/DogOlder";
 export { SOUND as DogStop } from "./videos/dog-stop/DogStop";
 // @videos-soundtracks

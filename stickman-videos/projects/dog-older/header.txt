@@ -1,0 +1,5 @@
+// dog-older.js — Video 34, "Never Ignore This Change in Your Older Dog": an older dog facing the wall at night; canine
+// cognitive dysfunction, why it's so often missed, the seven areas of change, who is most at risk, and what you can start
+// today. Studies: Veterinary Journal 2010 (Salvin et al.), JAVMA 2026 (Olby et al.), Scientific Reports 2022 (Yarborough
+// et al.), PLOS ONE 2018 (Packer et al.), Vet Clin N Am 2012 (Landsberg et al.). Built by projects/dog-older/build.sh.
+// One owner only ("you", blue, with a face: white eyes + smile); others grey. On-screen numbers only as spoken. No vet scenes.

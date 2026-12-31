@@ -42,6 +42,7 @@ import * as V_dog_jealous from "./videos/dog-jealous/DogJealous";
 import * as V_dog_tail from "./videos/dog-tail/DogTail";
 import * as V_dog_resemble from "./videos/dog-resemble/DogResemble";
 import * as V_dog_sad from "./videos/dog-sad/DogSad";
+import * as V_dog_older from "./videos/dog-older/DogOlder";
 import * as V_dog_stop from "./videos/dog-stop/DogStop";
 // @videos-imports
 
@@ -90,6 +91,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="DogTail" component={V_dog_tail.DogTail} durationInFrames={V_dog_tail.FRAMES} fps={V_dog_tail.FPS} width={V_dog_tail.WIDTH} height={V_dog_tail.HEIGHT} />
       <Composition id="DogResemble" component={V_dog_resemble.DogResemble} durationInFrames={V_dog_resemble.FRAMES} fps={V_dog_resemble.FPS} width={V_dog_resemble.WIDTH} height={V_dog_resemble.HEIGHT} />
       <Composition id="DogSad" component={V_dog_sad.DogSad} durationInFrames={V_dog_sad.FRAMES} fps={V_dog_sad.FPS} width={V_dog_sad.WIDTH} height={V_dog_sad.HEIGHT} />
+      <Composition id="DogOlder" component={V_dog_older.DogOlder} durationInFrames={V_dog_older.FRAMES} fps={V_dog_older.FPS} width={V_dog_older.WIDTH} height={V_dog_older.HEIGHT} />
       <Composition id="DogStop" component={V_dog_stop.DogStop} durationInFrames={V_dog_stop.FRAMES} fps={V_dog_stop.FPS} width={V_dog_stop.WIDTH} height={V_dog_stop.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>

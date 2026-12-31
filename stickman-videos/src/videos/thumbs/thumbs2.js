@@ -7,7 +7,7 @@ import { dog, WARM, OUTFIT, DOG, dogHead } from "../dog-leave-house/dog.js";
 import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, etchedLeanRetriever, ownerLegsAtCounter, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 33;
+export const FRAMES = 34;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -796,7 +796,32 @@ const V33 = (x) => {
   dtArrow(x, 560, 700, 980, 640, -0.25, 24);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, V30, V31, V32, V33];
+const V34 = (x) => {
+  // NOT JUST / OLD. + DON'T IGNORE pill — "Facing the wall": a dark night room; a cold-blue moonlight pool on a corner where the
+  // tan dog stands nose to the wall, head low, tail down. The owner in a warm lit doorway on the left, hand on the frame,
+  // looking at the dog. The red dashed arrow from the words to the dog. Bottom-right corner left clear.
+  darkGround(x, 34);
+  // the corner: two walls meeting at x 1560
+  x.save(); x.fillStyle = "rgba(70,92,140,0.18)"; x.beginPath(); x.moveTo(1000, 905); x.lineTo(1560, 860); x.lineTo(1560, 120); x.lineTo(1000, 60); x.closePath(); x.fill();
+  x.fillStyle = "rgba(40,55,90,0.22)"; x.beginPath(); x.moveTo(1560, 860); x.lineTo(1920, 905); x.lineTo(1920, 60); x.lineTo(1560, 120); x.closePath(); x.fill();
+  x.strokeStyle = "rgba(170,200,255,0.35)"; x.lineWidth = 4; x.beginPath(); x.moveTo(1560, 120); x.lineTo(1560, 860); x.stroke(); x.restore();
+  // moonlight pool
+  x.save(); const g = x.createRadialGradient(1480, 760, 20, 1480, 760, 520); g.addColorStop(0, "rgba(140,185,255,0.42)"); g.addColorStop(1, "rgba(140,185,255,0)"); x.fillStyle = g; x.fillRect(900, 200, 1020, 880); x.restore();
+  x.save(); x.strokeStyle = "rgba(200,220,255,0.25)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 905); x.lineTo(1560, 860); x.lineTo(1920, 905); x.stroke(); x.restore();
+  // lit doorway on the left
+  x.save(); x.shadowColor = "rgba(255,190,110,0.7)"; x.shadowBlur = 60; x.fillStyle = "#e9b26a"; x.fillRect(640, 430, 250, 475); x.restore();
+  x.fillStyle = "#3a2a1c"; x.fillRect(624, 414, 16, 491); x.fillRect(890, 414, 16, 491); x.fillRect(624, 414, 282, 16);
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 790, y: 905, s: 0.62, flip: false,
+    pose: { ...STAND, lean: 4 }, face: { eyes: "dot", mouth: "smile", look: 0.6 } });
+  dog(x, { x: 1270, y: 880, s: 1.05, flip: false, eyes: "dot", ear: 0.0, head: 34, look: 0.9, tail: -34, rim: "#8fb8ff" });
+  bigWord(x, "NOT JUST", 52, 250, 210, "#ffffff", 0.84);
+  bigWord(x, "OLD.", 52, 470, 230, "#ffffff", 0.9);
+  x.save(); x.translate(52, 560); x.fillStyle = "#e3262f"; x.beginPath(); x.roundRect(0, 0, 610, 110, 36); x.fill();
+  x.font = '800 74px "Open Sans"'; x.textBaseline = "middle"; x.fillStyle = "#fff"; x.fillText("DON'T IGNORE", 26, 60); x.restore();
+  x.save(); x.setLineDash([26, 18]); dtArrow(x, 560, 330, 1150, 600, -0.28, 22); x.restore();
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, V30, V31, V32, V33, V34];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
