@@ -7,7 +7,7 @@ import { dog, WARM, OUTFIT, DOG, dogHead } from "../dog-leave-house/dog.js";
 import { darkGround, etchedRetriever, etchedBowRetriever, etchedZoomRetriever, etchedClimbRetriever, ownerSeated, etchedBellyRetriever, ownerKneel, etchedLyingYawn, ownerFromBehind, etchedRearRetriever, etchedDoor, ownerAtDoor, etchedLeanRetriever, ownerLegsAtCounter, dtHeadline, dtArrow } from "./etch.js";
 
 export const FPS = 24;
-export const FRAMES = 30;
+export const FRAMES = 31;
 const RED = "#e3262f";
 const INK = "#15171d";
 const FONT = (s) => `800 ${s}px "Open Sans"`;
@@ -741,7 +741,28 @@ const V30 = (x) => {
   dtArrow(x, 1330, 1000, 1245, 735, 0.3, 24);
 };
 
-const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, V30];
+const V31 = (x) => {
+  // SAME?.. / YES. — "Mirror match": a tall gold mirror on black; the owner stands at its left, hand on hip, head tilted;
+  // in the glass the tan dog sits facing them with the same head tilt. The red arrow from YES. to the dog's tilted head.
+  darkGround(x, 31);
+  warmPool(x, 1260, 760, 700);
+  x.save(); x.strokeStyle = "rgba(239,228,204,0.22)"; x.lineWidth = 3; x.beginPath(); x.moveTo(560, 920); x.lineTo(1700, 920); x.stroke(); x.restore();
+  const mx = 1400, my = 560, w = 420, h = 640;
+  rect(x, mx - w / 2 - 30, my - h / 2 - 30, w + 60, h + 60, "#d9b24a", 36);
+  rect(x, mx - w / 2 - 12, my - h / 2 - 12, w + 24, h + 24, "#8a6a1e", 24);
+  x.save(); const g = x.createLinearGradient(mx - w / 2, my - h / 2, mx + w / 2, my + h / 2); g.addColorStop(0, "#41557f"); g.addColorStop(1, "#1f2b47"); x.fillStyle = g; x.fillRect(mx - w / 2, my - h / 2, w, h);
+  x.beginPath(); x.rect(mx - w / 2, my - h / 2, w, h); x.clip();
+  x.globalAlpha = 0.14; x.fillStyle = "#fff"; x.beginPath(); x.moveTo(mx - w / 2 + 60, my - h / 2); x.lineTo(mx - w / 2 + 170, my - h / 2); x.lineTo(mx - w / 2, my - h / 2 + 210); x.lineTo(mx - w / 2, my - h / 2 + 100); x.closePath(); x.fill(); x.globalAlpha = 1;
+  dog(x, { x: mx + 40, y: my + h / 2 - 30, s: 0.95, sit: 1, flip: true, eyes: "happy", mouth: "pant", ear: 0.5, head: 12, look: 0.1, tail: 30, rim: WARM });
+  x.restore();
+  figure(x, { tone: "hero", hair: "quiff", outfit: OUTFIT, rim: WARM, x: 960, y: 920, s: 0.7, flip: false,
+    pose: { ...STAND, tilt: 9 }, face: { eyes: "dot", mouth: "smile", look: 0.2 } });
+  bigWord(x, "SAME?..", 52, 300, 260, "#ffffff", 0.84);
+  bigWord(x, "YES.", 52, 590, 300, "#e3262f", 0.9);
+  dtArrow(x, 590, 470, 1235, 520, -0.26, 26);
+};
+
+const ALL = [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, V30, V31];
 export const draw = (x, t, frame) => {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, 1920, 1080);
