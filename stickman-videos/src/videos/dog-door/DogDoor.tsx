@@ -94,7 +94,7 @@ export const DogDoor: React.FC = () => {
         w={WIDTH}
         h={HEIGHT}
         t={t}
-        need={[s.f]}
+        need={s.fb ? [s.f, s.fb] : [s.f]}
         draw={(x, imgs) => {
           paintShot(x, imgs, t, 0, 0, WIDTH, HEIGHT);
           if (t > END_AT) endCard(x, t - END_AT);
@@ -255,7 +255,7 @@ export const makeShort = (i: number) => {
     const s = SHOTS[shotAt(toSrc(sp, tau))];
     return (
       <>
-        <PaintStage w={1080} h={1920} t={tau} need={[s.f]} draw={(x, imgs) => drawShort(x, imgs, sp, tau, caps)} />
+        <PaintStage w={1080} h={1920} t={tau} need={s.fb ? [s.f, s.fb] : [s.f]} draw={(x, imgs) => drawShort(x, imgs, sp, tau, caps)} />
         <Audio src={staticFile(`shorts/${sp.id}.voice.wav`)} />
       </>
     );

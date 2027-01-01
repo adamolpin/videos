@@ -1,0 +1,126 @@
+V35 6-minute cut: shot map. Each line uses an EXISTING V35 image (shot_NNN.jpg from V35-shots.zip). No new images.
+Format: cut line # | V35 shot | VO line | sticker (added in edit)
+
+## HOOK
+  1 | shot_001 | It's 6:40 on a dark, rainy Thursday evening. | 6:40
+  2 | shot_003 | Every pet on the block has settled in for the night. | 
+  3 | shot_004 | Except one dog. | EXCEPT ONE
+  4 | shot_005 | She's sitting in the hallway, nose to the gap under the front door. | 
+  5 | shot_006 | She's been there for twenty minutes. | 
+  6 | shot_008 | And when a car finally turns into the driveway, her whole body changes. | 
+  7 | shot_009 | Most people see this and think, that's sweet. | THAT'S SWEET
+  8 | shot_010 | Or, that's a little needy. | NEEDY?
+  9 | shot_011 | But what's actually happening inside that dog's head | 
+ 10 | shot_012 | is one of the most studied relationships in animal science. | 
+ 11 | shot_014 | Here are 5 truths about dogs who always wait by the door. | 5 TRUTHS
+
+## SETUP
+ 12 | shot_017 | Maybe your dog doesn't wait at the door. Maybe yours follows you into the bathroom. | 
+ 13 | shot_021 | Or the second you pick up your keys, your dog is suddenly at your feet. | KEYS
+ 14 | shot_024 | Or you come home and find your dog asleep on the sweatshirt you left on the bed. | 
+ 15 | shot_027 | They look like three different habits. But researchers would tell you they're really one thing. | ONE THING
+ 16 | shot_029 | And it isn't boredom. It isn't a lack of training. | NOT BOREDOM
+ 17 | shot_034 | In truth number 3, we'll see what a tiny strip of paper next to a dog's eye revealed. | TRUTH 3
+ 18 | shot_036 | And in truth number 4, we'll meet a famous dog | TRUTH 4
+ 19 | shot_037 | who seemed to know exactly when his owner was heading home. | 
+ 20 | shot_041 | But first, a dog waiting by the door is not automatically a sad dog. | NOT SAD
+
+## TRUTH 1: ATTACHMENT
+ 21 | shot_044 | Truth number 1. Your dog is attached to you, in a very specific way. | TRUTH 1
+ 22 | shot_045 | Back in 1969, a psychologist named Mary Ainsworth described a test for human babies. | 1969
+ 23 | shot_046 | It's called the Strange Situation. | STRANGE SITUATION
+ 24 | shot_051 | In 1998, researchers in Hungary ran the same test on dogs. | 1998
+ 25 | shot_053 | 51 dogs and their owners took part. | 51 DOGS
+ 26 | shot_056 | They showed distress and protest when their owner walked out. | PROTEST
+ 27 | shot_057 | And when the owner came back, they went to them. | 
+ 28 | shot_058 | Not to the stranger. To their person. | THEIR PERSON
+ 29 | shot_061 | Scientists call this attachment. | ATTACHMENT
+ 30 | shot_064 | Psychologists have a term for this. A secure base. | SECURE BASE
+ 31 | shot_065 | It means the person you return to, so you feel brave enough to explore. | 
+ 32 | shot_066 | And in 2013, researchers in Vienna showed that dogs have one too. | 2013
+ 33 | shot_067 | They gave dogs a puzzle with food inside. | PUZZLE
+ 34 | shot_069 | When the owner was there, the dogs worked on the puzzle longer. | LONGER
+ 35 | shot_072 | When a stranger sat in the owner's chair instead, it didn't have the same effect. | 
+ 36 | shot_076 | So your dog isn't waiting for just anyone. Your dog is waiting for their secure base. | SECURE BASE
+ 37 | shot_079 | But your dog doesn't just know you. Your dog's brain reacts to you. | 
+
+## TRUTH 2: SCENT
+ 38 | shot_081 | Truth number 2. Your scent is a reward signal in your dog's brain. | TRUTH 2
+ 39 | shot_084 | When you walk out the door, you leave traces of yourself everywhere. | 
+ 40 | shot_086 | In 2015, a team at Emory University wanted to know what a dog's brain does with those smells. | 2015
+ 41 | shot_088 | They trained 12 dogs to lie completely still inside an MRI scanner. | 12 DOGS
+ 42 | shot_090 | Then they let the dogs sniff five different scents, including a familiar human from the dog's own household. | 5 SCENTS
+ 43 | shot_095 | An area of the brain called the caudate | CAUDATE
+ 44 | shot_096 | is linked to reward and positive expectation. | REWARD
+ 45 | shot_097 | And it responded most strongly to the familiar human. | FAMILIAR HUMAN
+ 46 | shot_099 | That person wasn't even in the room. | NOT IN THE ROOM
+ 47 | shot_100 | It was just their smell. | JUST A SMELL
+ 48 | shot_102 | A brain area lighting up doesn't prove exactly what a dog is feeling. | 
+ 49 | shot_103 | But it does tell us your scent isn't just information to your dog. | 
+ 50 | shot_104 | It's linked to something good. | SOMETHING GOOD
+
+## TRUTH 3: TEARS
+ 51 | shot_111 | Truth number 3. Your dog's eyes change when you come home. | TRUTH 3
+ 52 | shot_113 | In 2022, a team of scientists in Japan published a study in the journal Current Biology. | 2022
+ 53 | shot_118 | They used a standard test vets use to measure tears: a small strip of paper at the edge of the eye. | 
+ 54 | shot_120 | They measured dogs' tears before and after a reunion. | 
+ 55 | shot_121 | First with their owner. | OWNER
+ 56 | shot_122 | Then with a familiar person who wasn't their owner. | 
+ 57 | shot_123 | When the owner came back, the dogs' tear volume went up. | TEARS UP
+ 58 | shot_124 | When the familiar non-owner came back, it didn't. | 
+ 59 | shot_125 | The scientists' idea is that the reunion with you may trigger a hormone called oxytocin. | OXYTOCIN
+ 60 | shot_126 | It's often linked to bonding. | BONDING
+ 61 | shot_130 | To be clear, this isn't crying the way people cry. | NOT CRYING
+ 62 | shot_131 | Their eyes just get a little wetter. | 
+ 63 | shot_132 | But it was the first time this had been shown in dogs. | FIRST TIME
+ 64 | shot_141 | So the next time you walk in and your dog stares up at you, | 
+ 65 | shot_142 | don't rush past it. | DON'T RUSH
+ 66 | shot_147 | But does your dog know you're coming? | KNOW?
+
+## TRUTH 4: TIME, NOT ESP
+ 67 | shot_148 | Truth number 4. Your dog isn't psychic. But your dog notices how long you've been gone. | TRUTH 4
+ 68 | shot_149 | In the 1990s, a small terrier in the north of England became briefly famous. | 1990s
+ 69 | shot_150 | His name was Jaytee. | JAYTEE
+ 70 | shot_151 | His owner said he seemed to know when she was coming home. | 
+ 71 | shot_156 | So in 1998, a team of psychologists decided to test it properly. | 1998
+ 72 | shot_158 | They filmed Jaytee and made his owner's return time random. | RANDOM
+ 73 | shot_161 | And under those conditions, the results didn't support the idea | 
+ 74 | shot_162 | that Jaytee could sense when his owner was heading home. | NOT SUPPORTED
+ 75 | shot_163 | Not everyone agreed, and the debate went back and forth in the journal. | 
+ 76 | shot_165 | But dogs probably don't need a sixth sense. They pick up on routine. | ROUTINE
+ 77 | shot_168 | In 2011, two researchers in Sweden filmed dogs left alone at home. | 2011
+ 78 | shot_169 | Each dog was left alone for 30 minutes, 2 hours, or 4 hours, on different days. | 30 MIN · 2 H · 4 H
+ 79 | shot_173 | After 2 or 4 hours away, the dogs greeted their owners more intensely | MORE INTENSE
+ 80 | shot_174 | than after just 30 minutes. | 
+ 81 | shot_179 | Sometimes the door is just the comfiest spot to wait for the best part of the day. | BEST PART
+ 82 | shot_180 | But not always. | 
+
+## TRUTH 5: WHEN WAITING TURNS TO PANIC
+ 83 | shot_182 | Truth number 5. For some dogs, waiting turns into panic, and it's easy to miss. | TRUTH 5
+ 84 | shot_183 | In 2020, researchers in Finland looked at anxiety in more than 13,000 pet dogs. | 13,000 DOGS
+ 85 | shot_185 | About 5% of the dogs showed separation-related behavior. | 5%
+ 86 | shot_186 | But it was based on what owners noticed. | 
+ 87 | shot_187 | And separation problems often happen when nobody's watching. | NOBODY WATCHING
+ 88 | shot_189 | In a 2010 study of 23 dogs with separation problems, researchers filmed them after their owners left. | 2010 · 23 DOGS
+ 89 | shot_190 | Most of the dogs showed signs of distress within 10 minutes. | 10 MINUTES
+ 90 | shot_194 | A calm dog by the door is usually lying down. Relaxed. Maybe asleep. | CALM
+ 91 | shot_195 | A dog in distress might be pacing, panting, scratching at the door, | DISTRESS
+ 92 | shot_196 | or barking and howling soon after you leave. | 
+ 93 | shot_198 | Set up a phone or camera, and record your dog the next time you leave. | RECORD IT
+ 94 | shot_200 | If your dog settles down, that's a good sign. | GOOD SIGN
+ 95 | shot_201 | If your dog doesn't, it's worth talking to your vet or a qualified behavior professional. | ASK FOR HELP
+ 96 | shot_202 | Separation problems can be helped. | 
+
+## ENDING
+ 97 | shot_209 | So let's go back to that rainy Thursday evening. | 
+ 98 | shot_210 | The street is quiet. Every pet is asleep. | 
+ 99 | shot_211 | Except one dog, sitting by the front door. | EXCEPT ONE
+100 | shot_213 | She's waiting for her secure base. | SECURE BASE
+101 | shot_214 | Her brain is tuned to your scent. | 
+102 | shot_215 | She's noticed you've been gone a while. | 
+103 | shot_216 | And when your key turns in the lock, her eyes may actually fill up a little. | 
+104 | shot_217 | It's not neediness. It's not a trick. It's attachment. | ATTACHMENT
+105 | shot_218 | And you're the one she chose to wait for. | 
+106 | shot_219 | So tell me in the comments. Where does your dog wait for you? | COMMENT
+107 | shot_220 | By the door, at the window, or on your bed? | 
+108 | shot_221 | And if you want another one like this, it's right here. | WATCH NEXT

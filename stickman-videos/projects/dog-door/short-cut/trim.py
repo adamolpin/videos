@@ -1,0 +1,143 @@
+# V35 6-minute cut: every line maps to an EXISTING V35 shot (shot_NNN.jpg from V35-shots.zip). Sticker text in [].
+S = [
+("HOOK", [
+(1, "It's 6:40 on a dark, rainy Thursday evening.", "6:40"),
+(3, "Every pet on the block has settled in for the night.", ""),
+(4, "Except one dog.", "EXCEPT ONE"),
+(5, "She's sitting in the hallway, nose to the gap under the front door.", ""),
+(6, "She's been there for twenty minutes.", ""),
+(8, "And when a car finally turns into the driveway, her whole body changes.", ""),
+(9, "Most people see this and think, that's sweet.", "THAT'S SWEET"),
+(10, "Or, that's a little needy.", "NEEDY?"),
+(11, "But what's actually happening inside that dog's head", ""),
+(12, "is one of the most studied relationships in animal science.", ""),
+(14, "Here are 5 truths about dogs who always wait by the door.", "5 TRUTHS"),
+]),
+("SETUP", [
+(17, "Maybe your dog doesn't wait at the door. Maybe yours follows you into the bathroom.", ""),
+(21, "Or the second you pick up your keys, your dog is suddenly at your feet.", "KEYS"),
+(24, "Or you come home and find your dog asleep on the sweatshirt you left on the bed.", ""),
+(27, "They look like three different habits. But researchers would tell you they're really one thing.", "ONE THING"),
+(29, "And it isn't boredom. It isn't a lack of training.", "NOT BOREDOM"),
+(34, "In truth number 3, we'll see what a tiny strip of paper next to a dog's eye revealed.", "TRUTH 3"),
+(36, "And in truth number 4, we'll meet a famous dog", "TRUTH 4"),
+(37, "who seemed to know exactly when his owner was heading home.", ""),
+(41, "But first, a dog waiting by the door is not automatically a sad dog.", "NOT SAD"),
+]),
+("TRUTH 1: ATTACHMENT", [
+(44, "Truth number 1. Your dog is attached to you, in a very specific way.", "TRUTH 1"),
+(45, "Back in 1969, a psychologist named Mary Ainsworth described a test for human babies.", "1969"),
+(46, "It's called the Strange Situation.", "STRANGE SITUATION"),
+(51, "In 1998, researchers in Hungary ran the same test on dogs.", "1998"),
+(53, "51 dogs and their owners took part.", "51 DOGS"),
+(56, "They showed distress and protest when their owner walked out.", "PROTEST"),
+(57, "And when the owner came back, they went to them.", ""),
+(58, "Not to the stranger. To their person.", "THEIR PERSON"),
+(61, "Scientists call this attachment.", "ATTACHMENT"),
+(64, "Psychologists have a term for this. A secure base.", "SECURE BASE"),
+(65, "It means the person you return to, so you feel brave enough to explore.", ""),
+(66, "And in 2013, researchers in Vienna showed that dogs have one too.", "2013"),
+(67, "They gave dogs a puzzle with food inside.", "PUZZLE"),
+(69, "When the owner was there, the dogs worked on the puzzle longer.", "LONGER"),
+(72, "When a stranger sat in the owner's chair instead, it didn't have the same effect.", ""),
+(76, "So your dog isn't waiting for just anyone. Your dog is waiting for their secure base.", "SECURE BASE"),
+(79, "But your dog doesn't just know you. Your dog's brain reacts to you.", ""),
+]),
+("TRUTH 2: SCENT", [
+(81, "Truth number 2. Your scent is a reward signal in your dog's brain.", "TRUTH 2"),
+(84, "When you walk out the door, you leave traces of yourself everywhere.", ""),
+(86, "In 2015, a team at Emory University wanted to know what a dog's brain does with those smells.", "2015"),
+(88, "They trained 12 dogs to lie completely still inside an MRI scanner.", "12 DOGS"),
+(90, "Then they let the dogs sniff five different scents, including a familiar human from the dog's own household.", "5 SCENTS"),
+(95, "An area of the brain called the caudate", "CAUDATE"),
+(96, "is linked to reward and positive expectation.", "REWARD"),
+(97, "And it responded most strongly to the familiar human.", "FAMILIAR HUMAN"),
+(99, "That person wasn't even in the room.", "NOT IN THE ROOM"),
+(100, "It was just their smell.", "JUST A SMELL"),
+(102, "A brain area lighting up doesn't prove exactly what a dog is feeling.", ""),
+(103, "But it does tell us your scent isn't just information to your dog.", ""),
+(104, "It's linked to something good.", "SOMETHING GOOD"),
+]),
+("TRUTH 3: TEARS", [
+(111, "Truth number 3. Your dog's eyes change when you come home.", "TRUTH 3"),
+(113, "In 2022, a team of scientists in Japan published a study in the journal Current Biology.", "2022"),
+(118, "They used a standard test vets use to measure tears: a small strip of paper at the edge of the eye.", ""),
+(120, "They measured dogs' tears before and after a reunion.", ""),
+(121, "First with their owner.", "OWNER"),
+(122, "Then with a familiar person who wasn't their owner.", ""),
+(123, "When the owner came back, the dogs' tear volume went up.", "TEARS UP"),
+(124, "When the familiar non-owner came back, it didn't.", ""),
+(125, "The scientists' idea is that the reunion with you may trigger a hormone called oxytocin.", "OXYTOCIN"),
+(126, "It's often linked to bonding.", "BONDING"),
+(130, "To be clear, this isn't crying the way people cry.", "NOT CRYING"),
+(131, "Their eyes just get a little wetter.", ""),
+(132, "But it was the first time this had been shown in dogs.", "FIRST TIME"),
+(141, "So the next time you walk in and your dog stares up at you,", ""),
+(142, "don't rush past it.", "DON'T RUSH"),
+(147, "But does your dog know you're coming?", "KNOW?"),
+]),
+("TRUTH 4: TIME, NOT ESP", [
+(148, "Truth number 4. Your dog isn't psychic. But your dog notices how long you've been gone.", "TRUTH 4"),
+(149, "In the 1990s, a small terrier in the north of England became briefly famous.", "1990s"),
+(150, "His name was Jaytee.", "JAYTEE"),
+(151, "His owner said he seemed to know when she was coming home.", ""),
+(156, "So in 1998, a team of psychologists decided to test it properly.", "1998"),
+(158, "They filmed Jaytee and made his owner's return time random.", "RANDOM"),
+(161, "And under those conditions, the results didn't support the idea", ""),
+(162, "that Jaytee could sense when his owner was heading home.", "NOT SUPPORTED"),
+(163, "Not everyone agreed, and the debate went back and forth in the journal.", ""),
+(165, "But dogs probably don't need a sixth sense. They pick up on routine.", "ROUTINE"),
+(168, "In 2011, two researchers in Sweden filmed dogs left alone at home.", "2011"),
+(169, "Each dog was left alone for 30 minutes, 2 hours, or 4 hours, on different days.", "30 MIN · 2 H · 4 H"),
+(173, "After 2 or 4 hours away, the dogs greeted their owners more intensely", "MORE INTENSE"),
+(174, "than after just 30 minutes.", ""),
+(179, "Sometimes the door is just the comfiest spot to wait for the best part of the day.", "BEST PART"),
+(180, "But not always.", ""),
+]),
+("TRUTH 5: WHEN WAITING TURNS TO PANIC", [
+(182, "Truth number 5. For some dogs, waiting turns into panic, and it's easy to miss.", "TRUTH 5"),
+(183, "In 2020, researchers in Finland looked at anxiety in more than 13,000 pet dogs.", "13,000 DOGS"),
+(185, "About 5% of the dogs showed separation-related behavior.", "5%"),
+(186, "But it was based on what owners noticed.", ""),
+(187, "And separation problems often happen when nobody's watching.", "NOBODY WATCHING"),
+(189, "In a 2010 study of 23 dogs with separation problems, researchers filmed them after their owners left.", "2010 · 23 DOGS"),
+(190, "Most of the dogs showed signs of distress within 10 minutes.", "10 MINUTES"),
+(194, "A calm dog by the door is usually lying down. Relaxed. Maybe asleep.", "CALM"),
+(195, "A dog in distress might be pacing, panting, scratching at the door,", "DISTRESS"),
+(196, "or barking and howling soon after you leave.", ""),
+(198, "Set up a phone or camera, and record your dog the next time you leave.", "RECORD IT"),
+(200, "If your dog settles down, that's a good sign.", "GOOD SIGN"),
+(201, "If your dog doesn't, it's worth talking to your vet or a qualified behavior professional.", "ASK FOR HELP"),
+(202, "Separation problems can be helped.", ""),
+]),
+("ENDING", [
+(209, "So let's go back to that rainy Thursday evening.", ""),
+(210, "The street is quiet. Every pet is asleep.", ""),
+(211, "Except one dog, sitting by the front door.", "EXCEPT ONE"),
+(213, "She's waiting for her secure base.", "SECURE BASE"),
+(214, "Her brain is tuned to your scent.", ""),
+(215, "She's noticed you've been gone a while.", ""),
+(216, "And when your key turns in the lock, her eyes may actually fill up a little.", ""),
+(217, "It's not neediness. It's not a trick. It's attachment.", "ATTACHMENT"),
+(218, "And you're the one she chose to wait for.", ""),
+(219, "So tell me in the comments. Where does your dog wait for you?", "COMMENT"),
+(220, "By the door, at the window, or on your bed?", ""),
+(221, "And if you want another one like this, it's right here.", "WATCH NEXT"),
+]),
+]
+import re
+words = sum(len(t.split()) for _, L in S for _, t, _ in L)
+shots = [n for _, L in S for n, _, _ in L]
+assert shots == sorted(shots) and len(set(shots)) == len(shots)
+print("words", words, "lines", len(shots), "est. minutes at 1.25x (V35 pace 2198 w / 12.35 min):", round(words / (2198 / 12.35), 2))
+for sec, L in S: print(sec, sum(len(t.split()) for _, t, _ in L))
+with open("V35-short-VO.txt", "w") as f:
+    for sec, L in S: f.write(" ".join(t for _, t, _ in L) + "\n\n")
+with open("V35-short-shotmap.txt", "w") as f:
+    f.write("V35 6-minute cut: shot map. Each line uses an EXISTING V35 image (shot_NNN.jpg from V35-shots.zip). No new images.\n")
+    f.write("Format: cut line # | V35 shot | VO line | sticker (added in edit)\n")
+    k = 0
+    for sec, L in S:
+        f.write(f"\n## {sec}\n")
+        for n, t, s in L:
+            k += 1; f.write(f"{k:3d} | shot_{n:03d} | {t} | {s}\n")

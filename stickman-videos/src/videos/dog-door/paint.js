@@ -210,8 +210,18 @@ export const paintShot = (x, IMGS, t, bx, by, bw, bh, opts = {}) => {
   const s = SHOTS[i];
   const u = t - s.t0;
   const img = IMGS[s.f];
-  if (img) drawView(x, img, viewOf(s, u), bx, by, bw, bh);
+  const v = viewOf(s, u);
+  if (img) drawView(x, img, v, bx, by, bw, bh);
   else { x.fillStyle = "#111"; x.fillRect(bx, by, bw, bh); }
+  // pose swap: a second still of the same shot (shot_NNN_b.jpg) snaps or quick-dissolves in on the beat (s.bt),
+  // drawn with the SAME view so the Ken Burns move runs continuously across A and B
+  if (s.fb && IMGS[s.fb] && u >= s.bt) {
+    const k = s.bd > 0 ? Math.min(1, (u - s.bt) / s.bd) : 1;
+    x.save();
+    x.globalAlpha = k;
+    drawView(x, IMGS[s.fb], v, bx, by, bw, bh);
+    x.restore();
+  }
   if (s.g) grade(x, s, u, bx, by, bw, bh);
   if (s.rain) rain(x, t, bx, by, bw, bh);
   const S = bw / 1920;
