@@ -178,7 +178,7 @@ const drawShort = (x: CanvasRenderingContext2D, imgs: Record<string, Img>, sp: S
   const big = 74 - 30 * k;
   x.save();
   x.font = `italic 800 ${big}px "Open Sans"`;
-  const lines = wrap(x, sp.hook, 940);
+  const lines = wrap(x, sp.hook, k > 0.5 ? 1010 : 940);
   const lh = big * 1.22;
   const y0 = 250 - k * 90 - ((lines.length - 1) * lh) / 2;
   const mw = Math.max(...lines.map((l) => x.measureText(l).width));
