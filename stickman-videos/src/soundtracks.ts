@@ -149,3 +149,9 @@ export { SOUND as DogSad } from "./videos/dog-sad/DogSad";
 export { SOUND as DogOlder } from "./videos/dog-older/DogOlder";
 export { SOUND as DogStop } from "./videos/dog-stop/DogStop";
 // @videos-soundtracks
+export { SOUND as DogDoor } from "./videos/dog-door/DogDoor";
+import { SHORT_SOUNDS as DOOR_SOUNDS } from "./videos/dog-door/DogDoor";
+export const ShortDoor1 = DOOR_SOUNDS.ShortDoor1;
+export const ShortDoor2 = DOOR_SOUNDS.ShortDoor2;
+export const ShortDoor3 = DOOR_SOUNDS.ShortDoor3;
+export const ShortDoor4 = DOOR_SOUNDS.ShortDoor4;

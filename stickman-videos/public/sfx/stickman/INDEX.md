@@ -49,3 +49,7 @@
 | `tag-d` | 1.88 s | -24.0 | a label lands (marimba D4) |
 | `tag-fs` | 1.88 s | -24.0 | a label lands (marimba F#4) |
 | `tag-a` | 1.88 s | -24.0 | a label lands (marimba A4) |
+| `rain` | 4.43 s | -26.0 | evening rain bed (ambience) |
+| `keys` | 0.92 s | -24.0 | keys jingle off a hook |
+| `lock` | 1.14 s | -22.0 | a key turns in a front-door lock |
+| `carin` | 3.53 s | -24.0 | a car pulls into a driveway |

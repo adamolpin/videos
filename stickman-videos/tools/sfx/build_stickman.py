@@ -593,6 +593,54 @@ def s_tag_a(rng):
     return marimba(440.0, rng)
 
 
+
+# ── V35 ambience (rain, keys, lock, car in the driveway) ─────────────────────────────────────────────────────────
+def s_rain(rng):
+    """steady evening rain: soft broadband hiss, low roof patter, scattered close drops (3.5 s bed, fades in and out)"""
+    t = tt(3.5)
+    hiss = bp(rng.standard_normal(len(t)), 1200, 7000) * 0.35
+    low = lp(rng.standard_normal(len(t)), 500) * 0.25
+    y = (hiss + low) * env(t, 0.6, 3.5 - 0.6)
+    for k in range(70):
+        c = transient(rng, 0.003, 0.0006, 2500, 8000)
+        put(y, rng.uniform(0.05, 0.25) * norm(c), int(rng.uniform(0.1, 3.3) * SR))
+    return space(rng, y, wet=0.35, dur=1.0, tau=0.35, bright=7000)
+
+
+def s_keys(rng):
+    """keys lifted off a hook: a short bright metallic jingle (several small rings)"""
+    t = tt(0.9)
+    y = np.zeros(len(t))
+    for k in range(7):
+        f = rng.uniform(2600, 5200)
+        c = K.modes(tt(0.35), [(f, 1, 0.09), (f * 1.52, 0.5, 0.06), (f * 2.3, 0.25, 0.04)], rng)
+        put(y, rng.uniform(0.3, 0.7) * norm(c), int(rng.uniform(0.0, 0.4) * SR))
+    return space(rng, y, wet=0.25, dur=0.6, tau=0.2, bright=9000)
+
+
+def s_lock(rng):
+    """a key turns in the front door: a metallic scrape-in, a deep latch clack, a tiny rattle"""
+    t = tt(0.9)
+    y = np.zeros(len(t))
+    scr = bp(rng.standard_normal(int(0.18 * SR)), 2000, 6000) * np.linspace(0.2, 0.6, int(0.18 * SR))
+    put(y, 0.4 * norm(scr), 0)
+    clack = K.modes(tt(0.25), [(420, 1, 0.05), (1250, 0.6, 0.03), (3100, 0.3, 0.02)], rng)
+    put(y, 1.0 * norm(clack), int(0.32 * SR))
+    tick = K.modes(tt(0.08), [(3800, 1, 0.01)], rng)
+    put(y, 0.3 * norm(tick), int(0.5 * SR))
+    return space(rng, y, wet=0.3, dur=0.7, tau=0.25, bright=6000)
+
+
+def s_carin(rng):
+    """a car pulls into the driveway in the rain: a low engine swell and tyre hiss that rise, then settle (2.6 s)"""
+    t = tt(2.6)
+    a = np.clip(t / 1.6, 0, 1) ** 1.5 * env(t, 0.05, 2.5)
+    eng = lp(rng.standard_normal(len(t)), 160) * 0.8 + 0.3 * np.sin(2 * np.pi * np.cumsum(38 + 6 * np.sin(2 * np.pi * 0.7 * t)) / SR)
+    tyre = bp(rng.standard_normal(len(t)), 800, 4000) * 0.35
+    y = (eng + tyre) * a
+    return space(rng, y, wet=0.3, dur=1.0, tau=0.35, bright=4000)
+
+
 SOUNDS = {
     # name: (fn, loudness target (momentary max, LUFS), seed, what for)
     "screen-on": (s_screen_on, -20, 501, "a phone screen wakes up"),
@@ -642,6 +690,10 @@ SOUNDS = {
     "tag-d": (s_tag_d, -24, 732, "a label lands (marimba D4)"),
     "tag-fs": (s_tag_fs, -24, 733, "a label lands (marimba F#4)"),
     "tag-a": (s_tag_a, -24, 734, "a label lands (marimba A4)"),
+    "rain": (s_rain, -26, 735, "evening rain bed (ambience)"),
+    "keys": (s_keys, -24, 736, "keys jingle off a hook"),
+    "lock": (s_lock, -22, 737, "a key turns in a front-door lock"),
+    "carin": (s_carin, -24, 738, "a car pulls into a driveway"),
 }
 
 

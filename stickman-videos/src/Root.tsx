@@ -43,6 +43,7 @@ import * as V_dog_tail from "./videos/dog-tail/DogTail";
 import * as V_dog_resemble from "./videos/dog-resemble/DogResemble";
 import * as V_dog_sad from "./videos/dog-sad/DogSad";
 import * as V_dog_older from "./videos/dog-older/DogOlder";
+import * as V_dog_door from "./videos/dog-door/DogDoor";
 import * as V_dog_stop from "./videos/dog-stop/DogStop";
 // @videos-imports
 
@@ -92,6 +93,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="DogResemble" component={V_dog_resemble.DogResemble} durationInFrames={V_dog_resemble.FRAMES} fps={V_dog_resemble.FPS} width={V_dog_resemble.WIDTH} height={V_dog_resemble.HEIGHT} />
       <Composition id="DogSad" component={V_dog_sad.DogSad} durationInFrames={V_dog_sad.FRAMES} fps={V_dog_sad.FPS} width={V_dog_sad.WIDTH} height={V_dog_sad.HEIGHT} />
       <Composition id="DogOlder" component={V_dog_older.DogOlder} durationInFrames={V_dog_older.FRAMES} fps={V_dog_older.FPS} width={V_dog_older.WIDTH} height={V_dog_older.HEIGHT} />
+      <Composition id="ThumbDoor" component={V_dog_door.ThumbDoor} durationInFrames={1} fps={24} width={1920} height={1080} />
+      <Composition id="DogDoor" component={V_dog_door.DogDoor} durationInFrames={V_dog_door.FRAMES} fps={V_dog_door.FPS} width={V_dog_door.WIDTH} height={V_dog_door.HEIGHT} />
+      {V_dog_door.SHORT_LIST.map((c) => (
+        <Composition key={c.id} id={c.id} component={c.C} durationInFrames={c.frames} fps={V_dog_door.SHORT_FPS} width={1080} height={1920} />
+      ))}
       <Composition id="DogStop" component={V_dog_stop.DogStop} durationInFrames={V_dog_stop.FRAMES} fps={V_dog_stop.FPS} width={V_dog_stop.WIDTH} height={V_dog_stop.HEIGHT} />
       {/* @videos-compositions */}
     </Folder>
